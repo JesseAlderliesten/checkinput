@@ -1,5 +1,12 @@
 # Changelog
 
+## checkinput 1.9.1
+
+#### Miscellaneous
+
+- Get rid of calls to
+  [`is.atomic()`](https://rdrr.io/r/base/is.recursive.html).
+
 ## checkinput 1.9.0
 
 #### Breaking changes

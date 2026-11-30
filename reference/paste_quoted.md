@@ -13,8 +13,7 @@ paste_quoted(x, collapse = ", ")
 
 - x:
 
-  Dimensionless atomic object to be converted to a single character
-  string.
+  Dimensionless object to be converted to a single character string.
 
 - collapse:
 
