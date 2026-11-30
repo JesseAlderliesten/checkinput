@@ -1,3 +1,9 @@
+# checkinput 1.9.1
+
+### Miscellaneous
+- Get rid of calls to `is.atomic()`.
+
+
 # checkinput 1.9.0
 
 ### Breaking changes

@@ -103,7 +103,7 @@ for(index_NULL in seq_along(list_input_zerolength)) {
 for(x in list(data.frame(a = 314), list(a = 314), vector(mode = "list"))) {
   expect_error(
     paste_quoted(x),
-    pattern = "is.atomic(x) || is.null(x) is not TRUE", fixed = TRUE)
+    pattern = "!is.list(x) is not TRUE", fixed = TRUE)
 }
 
 for(x in list(as.matrix(data.frame(a = 314)))) {

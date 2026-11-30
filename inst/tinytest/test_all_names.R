@@ -173,7 +173,7 @@ expect_silent(expect_true(all_names(x = "abc123")))
 ##### Non-character-vector #####
 for(x in list(NA, data.frame(a = "nco", stringsAsFactors = FALSE),
               as.matrix(data.frame(a = "nco", stringsAsFactors = FALSE)),
-              list(a = 314), list(), 314)) {
+              list(a = "abc"), list(), 314)) {
   expect_warning(
     expect_false(all_names(x = x)),
     pattern = "Input to 'x' is not a character vector: x",

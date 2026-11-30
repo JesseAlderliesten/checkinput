@@ -194,7 +194,8 @@ all_names <- function(x, allow_underscore = TRUE) {
   length_name_x <- length(substitute(x))
 
   # 'NULL' is catched later on with an informative message
-  if(!is.null(x) && (!is.atomic(x) || !is.null(dim(x)) || !is.character(x))) {
+  if(!is.null(x) &&
+     !all_characters(x, allow_empty = TRUE, allow_zerolength = TRUE, allow_NA = TRUE)) {
     warning("Input to 'x' is not a character vector: ", name_x)
     return(FALSE)
   }

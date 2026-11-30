@@ -3,8 +3,7 @@
 #' Quote elements of a vector and concatenate the result to a single character
 #' string.
 #'
-#' @param x Dimensionless atomic object to be converted to a single character
-#' string.
+#' @param x Dimensionless object to be converted to a single character string.
 #' @param collapse Non-empty [character string][is_character()] used to separate
 #' the quoted elements of `x`.
 #'
@@ -54,9 +53,7 @@
 #'
 #' @export
 paste_quoted <- function(x, collapse = ", ") {
-  # Need condition 'is.null(x)' because is.atomic(NULL) was FALSE before R 4.4.0.
-  stopifnot(is.atomic(x) || is.null(x),
-            is.null(dim(x)), is_character(collapse))
+  stopifnot(!is.list(x), is.null(dim(x)), is_character(collapse))
 
   if(!is.null(names(x))) {
     warning_text <- "'x' has names, these will be discarded."
