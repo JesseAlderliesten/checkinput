@@ -1,3 +1,9 @@
+# checkinput 1.9.1
+
+### Breaking changes
+- ...
+
+
 # checkinput 1.9.0
 
 ### Breaking changes
