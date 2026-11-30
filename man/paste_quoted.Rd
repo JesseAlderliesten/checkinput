@@ -7,8 +7,7 @@
 paste_quoted(x, collapse = ", ")
 }
 \arguments{
-\item{x}{Dimensionless atomic object to be converted to a single character
-string.}
+\item{x}{Dimensionless object to be converted to a single character string.}
 
 \item{collapse}{Non-empty \link[=is_character]{character string} used to separate
 the quoted elements of \code{x}.}
