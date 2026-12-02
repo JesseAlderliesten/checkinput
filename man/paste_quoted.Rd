@@ -25,12 +25,13 @@ string.
 Some values are handled specially to print clearer:
 \itemize{
 \item \code{NULL} is returned as \code{"'NULL'"}
-\item non-\code{NULL} zero-length objects are returned as \code{"'<class>(0)'"}, e.g.,
-\code{"'logical(0)'"}
+\item non-\code{NULL} zero-length objects are returned as \code{"'<type>(0)'"}, e.g.,
+\code{"'character(0)'"}; for \code{numeric(0)} this is \code{"'double(0)'"}
 \item \code{""} is returned as \code{'""'}
 \item logical \code{NA} is returned as \code{"'NA'"}
-\item non-logical \code{NA} is returned as \code{"'NA_<class>_'"} (e.g., \code{"'NA_real_'"};
-for \link[=factor]{factors} this is \code{"'NA_character_'"}).
+\item non-logical \code{NA} is returned as \code{"'NA_<type>_'"} (e.g., \code{"'NA_integer_'"};
+for \code{NA_real_} this is \code{"'NA_double_'"} and for \code{NA}s in \link[=factor]{factors}
+this is \code{"'NA_character_'"}).
 }
 }
 \section{Notes}{
@@ -47,9 +48,16 @@ and use \code{progutils::vect_to_char(x)} for numeric \code{x} to preserve names
 
 \examples{
 paste_quoted(c(3, 4)) # "'3', '4'"
+
+# Handling of special values
 paste_quoted(NULL) # "'NULL'"
+paste_quoted(NA_character_) # "'NA_character_'"
+paste_quoted(NA_real_) # "'NA_double_'"
+paste_quoted(numeric(0)) # "'double(0)'"
+
 # Warns about dropping names:
 paste_quoted(c(a = 3, b = 4)) # "'3', '4'"
+
 # separate '3' and '4' by a newline:
 paste_quoted(c(3, 4), collapse = "\n")
 
@@ -60,6 +68,6 @@ paste_quoted(c(3, 4), collapse = "\n")
 \code{\link[=paste0]{paste0()}};
 \code{progutils::unpaste_unquote()} for the approximate opposite of
 \code{paste_quoted()};
-\code{progutils::vect_to_char()} to preserve names of numeric \code{x}
+\code{progutils::vect_to_char()} to preserve names and round values of numeric \code{x}
 }
 \concept{functions to modify character vectors}

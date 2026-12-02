@@ -11,12 +11,13 @@
 #' Some values are handled specially to print clearer:
 #'
 #' - `NULL` is returned as `"'NULL'"`
-#' - non-`NULL` zero-length objects are returned as `"'<class>(0)'"`, e.g.,
-#'   `"'logical(0)'"`
+#' - non-`NULL` zero-length objects are returned as `"'<type>(0)'"`, e.g.,
+#'   `"'character(0)'"`; for `numeric(0)` this is `"'double(0)'"`
 #' - `""` is returned as `'""'`
 #' - logical `NA` is returned as `"'NA'"`
-#' - non-logical `NA` is returned as `"'NA_<class>_'"` (e.g., `"'NA_real_'"`;
-#'   for [factors][factor] this is `"'NA_character_'"`).
+#' - non-logical `NA` is returned as `"'NA_<type>_'"` (e.g., `"'NA_integer_'"`;
+#'   for `NA_real_` this is `"'NA_double_'"` and for `NA`s in [factors][factor]
+#'   this is `"'NA_character_'"`).
 #'
 #' @returns
 #' A character string consisting of the elements of `x` surrounded by single
@@ -39,15 +40,22 @@
 #' [paste0()];
 #' `progutils::unpaste_unquote()` for the approximate opposite of
 #' `paste_quoted()`;
-#' `progutils::vect_to_char()` to preserve names of numeric `x`
+#' `progutils::vect_to_char()` to preserve names and round values of numeric `x`
 #'
 #' @family functions to modify character vectors
 #'
 #' @examples
 #' paste_quoted(c(3, 4)) # "'3', '4'"
+#'
+#' # Handling of special values
 #' paste_quoted(NULL) # "'NULL'"
+#' paste_quoted(NA_character_) # "'NA_character_'"
+#' paste_quoted(NA_real_) # "'NA_double_'"
+#' paste_quoted(numeric(0)) # "'double(0)'"
+#'
 #' # Warns about dropping names:
 #' paste_quoted(c(a = 3, b = 4)) # "'3', '4'"
+#'
 #' # separate '3' and '4' by a newline:
 #' paste_quoted(c(3, 4), collapse = "\n")
 #'
@@ -73,14 +81,14 @@ paste_quoted <- function(x, collapse = ", ") {
     if(is.null(x)) {
       x <- "NULL"
     } else {
-      x <- paste0(class(x), "(0)")
+      x <- paste0(typeof(x), "(0)")
     }
   }
 
   bool_NA <- is.na(x) & !is.nan(x)
   if(any(bool_NA)) {
     if(!is.logical(x)) {
-      x[bool_NA] <- paste0("NA_", class(x), "_")
+      x[bool_NA] <- paste0("NA_", typeof(x), "_")
     }
   }
 

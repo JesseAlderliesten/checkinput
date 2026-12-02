@@ -2,7 +2,7 @@
 list_input <-  list("a", c("a", "b"), c("a", "b", "a"), c(3, 4))
 list_output <- list("'a'", "'a', 'b'", "'a', 'b', 'a'", "'3', '4'")
 list_input_zerolength <- list(NULL, character(0), numeric(0), logical(0), "")
-list_output_zerolength <- list("'NULL'", "'character(0)'", "'numeric(0)'",
+list_output_zerolength <- list("'NULL'", "'character(0)'", "'double(0)'",
                                "'logical(0)'", "'\"\"'")
 x_fact_ind <- c(4:6, 5L)
 x_fact <- as.factor(letters[x_fact_ind])
@@ -18,13 +18,16 @@ expect_warning(
     "'3', '4'"),
   pattern = "'x' has names, these will be discarded.\nUse progutils::vect_to_char",
   strict = TRUE, fixed = TRUE)
-# Also mentioned in the 'Note':
+# Some also mentioned in the 'Notes':
 expect_identical(paste_quoted(NULL, collapse = ", "), "'NULL'")
+expect_identical(paste_quoted(NA_character_, collapse = ", "), "'NA_character_'")
+expect_identical(paste_quoted(NA_real_, collapse = ", "), "'NA_double_'")
+expect_identical(paste_quoted(numeric(0), collapse = ", "), "'double(0)'")
 expect_identical(paste_quoted(c(3, 4), collapse = "\n"), "'3'\n'4'")
 
 
 #### Test other sections ####
-# 'Note'
+# 'Notes'
 expect_identical(paste_quoted(logical(0), collapse = ", "), "'logical(0)'")
 expect_silent(expect_identical(
   paste_quoted(c("a", "b"), collapse = ", "),
@@ -56,6 +59,9 @@ for(index in seq_along(list_input)) {
 }
 
 expect_identical(paste_quoted(x = NA, collapse = ", "), "'NA'")
+expect_identical(paste_quoted(x = NA_integer_, collapse = ", "), "'NA_integer_'")
+expect_identical(paste_quoted(x = NA_real_, collapse = ", "), "'NA_double_'")
+expect_identical(paste_quoted(x = NaN, collapse = ", "), "'NaN'")
 expect_identical(paste_quoted(x = NA_character_, collapse = ", "),
                  "'NA_character_'")
 expect_identical(paste_quoted(x = factor(NA, exclude = NULL), collapse = ", "),
