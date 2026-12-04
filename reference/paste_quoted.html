@@ -78,7 +78,7 @@ handling of some special values in <code>x</code>.</p>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p><a href="https://rdrr.io/r/base/list.html" class="external-link">Lists</a>, objects with non-<a href="https://rdrr.io/r/base/NULL.html" class="external-link">NULL</a> <a href="https://rdrr.io/r/base/dim.html" class="external-link">dimensions</a>, and
-non-<a href="https://rdrr.io/r/base/vector.html" class="external-link">vector</a> objects are converted to a character vector through
+<a href="https://rdrr.io/r/base/factor.html" class="external-link">factors</a> are converted to a character vector through
 <code><a href="https://rdrr.io/r/base/vector.html" class="external-link">as.vector(x = x, mode = "character")</a></code>, with a warning unless
 <code>x</code> is a <a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a> and the coercion occurs silently.</p>
 <p>Some values are handled specially to print clearer:</p><ul><li><p><code>NULL</code> is returned as <code>"'NULL'"</code></p></li>

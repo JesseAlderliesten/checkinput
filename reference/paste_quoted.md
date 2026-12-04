@@ -32,8 +32,8 @@ single quotes, separated by the string given in `collapse`. See
 [Lists](https://rdrr.io/r/base/list.html), objects with
 non-[NULL](https://rdrr.io/r/base/NULL.html)
 [dimensions](https://rdrr.io/r/base/dim.html), and
-non-[vector](https://rdrr.io/r/base/vector.html) objects are converted
-to a character vector through
+[factors](https://rdrr.io/r/base/factor.html) are converted to a
+character vector through
 [`as.vector(x = x, mode = "character")`](https://rdrr.io/r/base/vector.html),
 with a warning unless `x` is a
 [factor](https://rdrr.io/r/base/factor.html) and the coercion occurs

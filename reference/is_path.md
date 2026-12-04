@@ -209,7 +209,6 @@ is_path(getwd()) # TRUE
 is_path(fs::path_wd("abcd")) # TRUE
 #> [1] TRUE
 is_path(fs::path_wd("ab|cd")) # FALSE, warning about '|'
-#> Warning: Used as.vector(x, mode = "character") to convert 'x' of type character to a vector
 #> Warning: 'fs::path_wd("ab|cd")' should not contain '"', '*', '?', '|', '<' or '>':
 #> '/home/runner/work/checkinput/checkinput/docs/reference/ab|cd'
 #> [1] FALSE
@@ -225,15 +224,12 @@ is_path(fs::path_wd("abcd.gz")) # TRUE
 is_path("D:/") # TRUE
 #> [1] TRUE
 is_path(fs::path_wd("ab:cd")) # FALSE, warning about ':'
-#> Warning: Used as.vector(x, mode = "character") to convert 'x' of type character to a vector
 #> Warning: Components 9 of 'fs::path_wd("ab:cd")' should not contain ':':
 #> '/home/runner/work/checkinput/checkinput/docs/reference/ab:cd'
 #> [1] FALSE
 is_path(fs::path_wd("ab:cd.txt")) # FALSE, warning about ':'
-#> Warning: Used as.vector(x, mode = "character") to convert 'x' of type character to a vector
 #> Warning: Components 9 of 'fs::path_wd("ab:cd.txt")' should not contain ':':
 #> '/home/runner/work/checkinput/checkinput/docs/reference/ab:cd.txt'
-#> Warning: Used as.vector(x, mode = "character") to convert 'x' of type character to a vector
 #> Warning: The filename ('ab:cd.txt') in 'fs::path_wd("ab:cd.txt")' should not contain ':':
 #> '/home/runner/work/checkinput/checkinput/docs/reference/ab:cd.txt'
 #> [1] FALSE
@@ -241,12 +237,10 @@ is_path(fs::path_wd("ab:cd.txt")) # FALSE, warning about ':'
 # Other illegal characters are not allowed
 # in either paths or filenames
 is_path(fs::path_wd("ab|cd")) # FALSE, warning about '|'
-#> Warning: Used as.vector(x, mode = "character") to convert 'x' of type character to a vector
 #> Warning: 'fs::path_wd("ab|cd")' should not contain '"', '*', '?', '|', '<' or '>':
 #> '/home/runner/work/checkinput/checkinput/docs/reference/ab|cd'
 #> [1] FALSE
 is_path(fs::path_wd("ab|cd.txt")) # FALSE, warning about '|'
-#> Warning: Used as.vector(x, mode = "character") to convert 'x' of type character to a vector
 #> Warning: 'fs::path_wd("ab|cd.txt")' should not contain '"', '*', '?', '|', '<' or '>':
 #> '/home/runner/work/checkinput/checkinput/docs/reference/ab|cd.txt'
 #> [1] FALSE
