@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">checkinput</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.9.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -76,14 +76,10 @@ valid filename.</p>
     <p><code>is_path()</code> is intended to be used to check for valid paths before creating a
 directory or a file. Therefore it imposes the following restrictions:</p><ul><li><p><code>x</code> should be a non-empty <a href="all_characters.html">character string</a></p></li>
 <li><p><code>x</code> should end in a slash if it is only a volume name: <code>C:\</code>, <strong>not</strong> <code>C:</code></p></li>
-<li><p><code>x</code> should <strong>not</strong> be a relative path of the form <code>D:path</code> or <code>d:path</code>:
-such paths are not guaranteed to work with functions like <code><a href="https://rdrr.io/r/base/files.html" class="external-link">file.create()</a></code>.
-Use <code>D:./path</code> or <code>d:./path</code> instead</p></li>
 <li><p><code>x</code> should <strong>not</strong> contain the characters <code>"</code>, <code>*</code>, <code>?</code>, <code>|</code>, <code>&lt;</code>, <code>&gt;</code>, nor
-any of the control characters (<code>[:cntrl:]</code>, with ASCII octal codes <code>000</code>
-through <code>037</code> and <code>177</code>, see <code><a href="https://rdrr.io/r/base/regex.html" class="external-link">help("regex")</a></code></p></li>
-<li><p><code>x</code> should <strong>not</strong> contain colons (<code>:</code>) after the first path component
-(Windows only allows colons to indicate volume names like <code>C:\</code>)</p></li>
+any of the control characters (<code>[:cntrl:]</code>, see <a href="https://rdrr.io/r/base/regex.html" class="external-link">regex</a>)</p></li>
+<li><p><code>x</code> should <strong>not</strong> contain colons (<code>:</code>) other than to indicate volume names
+like <code>C:\</code>)</p></li>
 <li><p>path components (i.e., parts separated by file separators <code>/</code> or <code>\\</code>)
 should <strong>not</strong> be the Windows-reserved terms <code>CON</code>, <code>PRN</code>, <code>AUX</code>, <code>NUL</code>,
 <code>COM&lt;non-zero digit&gt;</code>, <code>LPT&lt;non-zero digit&gt;</code>, case-insensitive variants of
@@ -96,9 +92,8 @@ and <code>".."</code> that are allowed as first component to indicate the
 implementation does not distinguish those from each other), the part after
 the last slash is considered the filename, which <strong>should</strong> adhere to the
 restrictions listed above (although it <strong>may</strong> contain the Windows-reserved
-terms listed above), and in addition should <strong>not</strong> contain a colon (<code>:</code>),
-<strong>nor</strong> start with a space or a hyphen (<code>-</code>), <strong>nor</strong> end with a slash or
-backslash</p></li>
+terms listed above), and in addition should <strong>not</strong> start with a space or a
+hyphen (<code>-</code>), <strong>nor</strong> end with a slash or backslash</p></li>
 </ul><p>These restrictions on <code>x</code> consider characters and path components that are
 <strong>not</strong> allowed in Windows and thus would lead to an error when used to
 create a directory or file; characters that are silently removed in Windows
@@ -107,8 +102,8 @@ returned path when used to create a directory; and characters that might give
 problems when used in the shell.</p>
 <p><code>is_path()</code> is lenient with respect to file separators, i.e., <code>/</code> or <code>\\</code>:</p><ul><li><p><code>x</code> does <strong>not</strong> have to contain any file separator if <code>require_sep</code> is
 <code>FALSE</code>, such that <code>is_path(x, require_sep = FALSE)</code> can be used to check
-that filename <code>x</code> only contains allowed characters given that <code>x</code> ends in
-a file extension</p></li>
+that <code>x</code> ending in a file extension only contains characters allowed in a
+filename</p></li>
 <li><p><code>x</code> might contain trailing file separators if it does <strong>not</strong> end in a
 file extension, although these trailing file separators might be ignored
 or removed in some operations, e.g., they are removed by <code><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path()</a></code> and
@@ -227,6 +222,7 @@ in the vignette <em>Git and GitHub</em> of package
 <span class="r-in"><span><span class="fu">is_path</span><span class="op">(</span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/path.html" class="external-link">path_wd</a></span><span class="op">(</span><span class="st">"abcd"</span><span class="op">)</span><span class="op">)</span> <span class="co"># TRUE</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-in"><span><span class="fu">is_path</span><span class="op">(</span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/path.html" class="external-link">path_wd</a></span><span class="op">(</span><span class="st">"ab|cd"</span><span class="op">)</span><span class="op">)</span> <span class="co"># FALSE, warning about '|'</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Used as.vector(x, mode = "character") to convert 'x' of type character to a vector</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>'fs::path_wd("ab|cd")' should not contain '"', '*', '?', '|', '&lt;' or '&gt;':</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> '/home/runner/work/checkinput/checkinput/docs/reference/ab|cd'</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
@@ -242,12 +238,15 @@ in the vignette <em>Git and GitHub</em> of package
 <span class="r-in"><span><span class="fu">is_path</span><span class="op">(</span><span class="st">"D:/"</span><span class="op">)</span> <span class="co"># TRUE</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-in"><span><span class="fu">is_path</span><span class="op">(</span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/path.html" class="external-link">path_wd</a></span><span class="op">(</span><span class="st">"ab:cd"</span><span class="op">)</span><span class="op">)</span> <span class="co"># FALSE, warning about ':'</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Used as.vector(x, mode = "character") to convert 'x' of type character to a vector</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Components 9 of 'fs::path_wd("ab:cd")' should not contain ':':</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> '/home/runner/work/checkinput/checkinput/docs/reference/ab:cd'</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-in"><span><span class="fu">is_path</span><span class="op">(</span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/path.html" class="external-link">path_wd</a></span><span class="op">(</span><span class="st">"ab:cd.txt"</span><span class="op">)</span><span class="op">)</span> <span class="co"># FALSE, warning about ':'</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Used as.vector(x, mode = "character") to convert 'x' of type character to a vector</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Components 9 of 'fs::path_wd("ab:cd.txt")' should not contain ':':</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> '/home/runner/work/checkinput/checkinput/docs/reference/ab:cd.txt'</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Used as.vector(x, mode = "character") to convert 'x' of type character to a vector</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The filename ('ab:cd.txt') in 'fs::path_wd("ab:cd.txt")' should not contain ':':</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> '/home/runner/work/checkinput/checkinput/docs/reference/ab:cd.txt'</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
@@ -255,10 +254,12 @@ in the vignette <em>Git and GitHub</em> of package
 <span class="r-in"><span><span class="co"># Other illegal characters are not allowed</span></span></span>
 <span class="r-in"><span><span class="co"># in either paths or filenames</span></span></span>
 <span class="r-in"><span><span class="fu">is_path</span><span class="op">(</span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/path.html" class="external-link">path_wd</a></span><span class="op">(</span><span class="st">"ab|cd"</span><span class="op">)</span><span class="op">)</span> <span class="co"># FALSE, warning about '|'</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Used as.vector(x, mode = "character") to convert 'x' of type character to a vector</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>'fs::path_wd("ab|cd")' should not contain '"', '*', '?', '|', '&lt;' or '&gt;':</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> '/home/runner/work/checkinput/checkinput/docs/reference/ab|cd'</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-in"><span><span class="fu">is_path</span><span class="op">(</span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/path.html" class="external-link">path_wd</a></span><span class="op">(</span><span class="st">"ab|cd.txt"</span><span class="op">)</span><span class="op">)</span> <span class="co"># FALSE, warning about '|'</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Used as.vector(x, mode = "character") to convert 'x' of type character to a vector</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>'fs::path_wd("ab|cd.txt")' should not contain '"', '*', '?', '|', '&lt;' or '&gt;':</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> '/home/runner/work/checkinput/checkinput/docs/reference/ab|cd.txt'</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>

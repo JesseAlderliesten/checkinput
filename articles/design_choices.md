@@ -14,8 +14,10 @@ about `x` is deferred to
 [`stopifnot()`](https://rdrr.io/r/base/stopifnot.html) in which calls to
 functions from **checkinput** are typically wrapped when they are used
 inside other functions. Errors **are** thrown about invalid input to
-arguments other than `x`, e.g., when values other than `TRUE` or `FALSE`
-are used for argument `allow_NA`.
+arguments other than `x`, e.g., when a value other than `TRUE` or
+`FALSE` is used for argument `allow_NA`. In addition, the utility
+function `make_natural(x)` throws an error if `x` is **not** a natural
+number according to `is_natural(x)` or `all_natural(x)`.
 
 The default arguments make functions of **checkinput** more restrictive
 than the equivalent functions in base **R** because the functions of

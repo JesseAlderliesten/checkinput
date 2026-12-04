@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">checkinput</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.9.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -124,15 +124,9 @@
 <span><span class="co">#&gt;   is_nonnegative(age) is not TRUE</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="design-choices">Design choices<a class="anchor" aria-label="anchor" href="#design-choices"></a>
-</h2>
-<p>The check functions of <strong>checkinput</strong> return either <code>TRUE</code> or <code>FALSE</code> and do <strong>not</strong> throw errors for any input to <code>x</code>. Errors <strong>are</strong> thrown about invalid input to arguments other than <code>x</code>, e.g., when values other than <code>TRUE</code> or <code>FALSE</code> are used for argument <code>allow_NA</code>. This is explained in the <a href="https://jessealderliesten.github.io/checkinput/articles/design_choices.html">vignette about design choices</a>: <code><a href="articles/design_choices.html">vignette("design_choices", package = "checkinput")</a></code>. That vignette also shows how to get a named boolean vector indicating for each element of <code>x</code> if it is <code>TRUE</code> or <code>FALSE</code> according to the check functions.</p>
-<p><strong>checkinput</strong> also contains a <a href="https://jessealderliesten.github.io/checkinput/articles/type_coercion.html">vignette about type coercion</a> in relation to checking function input:<br><code><a href="articles/type_coercion.html">vignette("type_coercion", package = "checkinput")</a></code>.</p>
-</div>
-<div class="section level2">
 <h2 id="function-overview">Function overview<a class="anchor" aria-label="anchor" href="#function-overview"></a>
 </h2>
-<p>The check functions in <strong>checkinput</strong> can be divided into groups based on the kind of <strong>input</strong> for which they return <code>TRUE</code>:</p>
+<p><strong>checkinput</strong> contains check functions that can be divided into groups based on the kind of <strong>input</strong> to <code>x</code> for which they return <code>TRUE</code>:</p>
 <ul>
 <li>zero-length values: <code><a href="reference/is_zerolength.html">is_zerolength()</a></code>
 </li>
@@ -143,13 +137,21 @@
 <li>numbers: <code><a href="reference/is_number.html">is_number()</a></code>, <code><a href="reference/is_number.html">all_numbers()</a></code>, <code><a href="reference/is_number.html">is_nonnegative()</a></code>, <code><a href="reference/is_number.html">all_nonnegative()</a></code>, <code><a href="reference/is_number.html">is_positive()</a></code>, <code><a href="reference/is_natural.html">is_natural()</a></code>, <code><a href="reference/is_natural.html">all_natural()</a></code>
 </li>
 </ul>
-<p>Besides these check functions, <strong>checkinput</strong> contains utility-functions:</p>
+<p>The check functions return either <code>TRUE</code> or <code>FALSE</code> and do <strong>not</strong> throw errors for any input to <code>x</code>. Errors <strong>are</strong> thrown about invalid input to other arguments, e.g., when a value other than <code>TRUE</code> or <code>FALSE</code> is used for argument <code>allow_NA</code>. In addition, check functions <code><a href="reference/all_names.html">all_names()</a></code> and <code><a href="reference/is_path.html">is_path()</a></code> issue warnings when they return <code>FALSE</code>, indicating what feature of the input led them to return <code>FALSE</code>.</p>
+<p><strong>checkinput</strong> also contains utility-functions:</p>
 <ul>
 <li>
 <code><a href="reference/is_natural.html">make_natural()</a></code> which returns a natural number if the input is nearly equal to such a number</li>
 <li>
 <code><a href="reference/paste_quoted.html">paste_quoted()</a></code> to concatenate input to a character string with quoted elements</li>
 </ul>
+<p><code>make_natural(x)</code> <strong>does</strong> throw an error if <code>x</code> is not a natural number according to <code>is_natural(x)</code> or <code>all_natural(x)</code>. In addition, <code><a href="reference/paste_quoted.html">paste_quoted()</a></code> issues a warning if <code>x</code> contains names or dimnames, or has to be coerced to a character vector.</p>
+</div>
+<div class="section level2">
+<h2 id="vignettes">Vignettes<a class="anchor" aria-label="anchor" href="#vignettes"></a>
+</h2>
+<p><strong>checkinput</strong> contains a <a href="https://jessealderliesten.github.io/checkinput/articles/design_choices.html">vignette explaining the design choices</a>, which also shows how to get a named boolean vector indicating for each element of <code>x</code> if it is <code>TRUE</code> or <code>FALSE</code> according to the check functions:<br><code><a href="articles/design_choices.html">vignette("design_choices", package = "checkinput")</a></code>.</p>
+<p><strong>checkinput</strong> also contains a <a href="https://jessealderliesten.github.io/checkinput/articles/type_coercion.html">vignette about type coercion</a> in relation to checking function input:<br><code><a href="articles/type_coercion.html">vignette("type_coercion", package = "checkinput")</a></code>.</p>
 </div>
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
@@ -162,7 +164,7 @@
 <div class="sourceCode" id="cb6"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>To cite package <span class="st">'checkinput'</span> <span class="cf">in</span> publications use<span class="sc">:</span></span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  Alderliesten <span class="fu">J</span> (<span class="dv">2026</span>). _checkinput<span class="sc">:</span> Check Function Input_. R package</span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  version <span class="dv">1</span>.<span class="fl">9.1</span>, <span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>github.com<span class="sc">/</span>JesseAlderliesten<span class="sc">/</span>checkinput<span class="sc">&gt;</span>.</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  version <span class="dv">1</span>.<span class="fl">10.0</span>, <span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>github.com<span class="sc">/</span>JesseAlderliesten<span class="sc">/</span>checkinput<span class="sc">&gt;</span>.</span>
 <span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a></span>
 <span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>A BibTeX entry <span class="cf">for</span> LaTeX users is</span>
 <span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a></span>
@@ -170,7 +172,7 @@
 <span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>    title <span class="ot">=</span> {checkinput<span class="sc">:</span> Check Function Input},</span>
 <span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>    author <span class="ot">=</span> {Jesse Alderliesten},</span>
 <span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>    year <span class="ot">=</span> {<span class="dv">2026</span>},</span>
-<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>    note <span class="ot">=</span> {R package version <span class="dv">1</span>.<span class="fl">9.1</span>},</span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>    note <span class="ot">=</span> {R package version <span class="dv">1</span>.<span class="fl">10.0</span>},</span>
 <span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a>    url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>github.com<span class="sc">/</span>JesseAlderliesten<span class="sc">/</span>checkinput},</span>
 <span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>  }</span></code></pre></div>
 </div>
@@ -182,7 +184,7 @@
 <div class="section level2">
 <h2 id="similar-packages">Similar packages<a class="anchor" aria-label="anchor" href="#similar-packages"></a>
 </h2>
-<p>Functions of <strong>checkinput</strong> use arguments to determine if special values like <code>NA</code> and zero-length values should be allowed, making them more flexible than functions in similar R packages that require different functions to include these special values. Nevertheless, the following similar packages are worth looking into:</p>
+<p>With the functions of <strong>checkinput</strong> you can use arguments to specify if special values like <code>NA</code> and zero-length values should be allowed. In contrast, functions in similar R packages require different functions to include such special values, making them less flexible. Nevertheless, the following similar packages are worth looking into:</p>
 <ul>
 <li>
 <a href="https://CRAN.R-project.org/package=arkhe" class="external-link"><strong>arkhe</strong></a>: tools for cleaning rectangular data</li>
@@ -197,9 +199,9 @@
 <li>
 <a href="https://CRAN.R-project.org/package=erify" class="external-link"><strong>erify</strong></a>: check arguments and generate readable error messages</li>
 <li>
-<a href="https://rlang.r-lib.org/" class="external-link"><strong>rlang</strong></a>: Functions for Base Types and Core R and ‘Tidyverse’ Features</li>
+<a href="https://rlang.r-lib.org/" class="external-link"><strong>rlang</strong></a>: functions for base types and core R and ‘tidyverse’ features</li>
 <li>
-<a href="https://testthat.r-lib.org/reference/index.html" class="external-link"><strong>testthat</strong></a>: Unit Testing for R</li>
+<a href="https://testthat.r-lib.org/reference/index.html" class="external-link"><strong>testthat</strong></a>: unit testing for R</li>
 </ul>
 </div>
 </div>

@@ -9,7 +9,7 @@ string."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">checkinput</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.9.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -61,7 +61,7 @@ string.</p>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>Dimensionless object to be converted to a single character string.</p></dd>
+<dd><p>Object to be converted to a single character string.</p></dd>
 
 
 <dt id="arg-collapse">collapse<a class="anchor" aria-label="anchor" href="#arg-collapse"></a></dt>
@@ -77,50 +77,77 @@ handling of some special values in <code>x</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Some values are handled specially to print clearer:</p><ul><li><p><code>NULL</code> is returned as <code>"'NULL'"</code></p></li>
-<li><p>non-<code>NULL</code> zero-length objects are returned as <code>"'&lt;class&gt;(0)'"</code>, e.g.,
-<code>"'logical(0)'"</code></p></li>
-<li><p><code>""</code> is returned as <code>'""'</code></p></li>
+    <p><a href="https://rdrr.io/r/base/list.html" class="external-link">Lists</a>, objects with non-<a href="https://rdrr.io/r/base/NULL.html" class="external-link">NULL</a> <a href="https://rdrr.io/r/base/dim.html" class="external-link">dimensions</a>, and
+non-<a href="https://rdrr.io/r/base/vector.html" class="external-link">vector</a> objects are converted to a character vector through
+<code><a href="https://rdrr.io/r/base/vector.html" class="external-link">as.vector(x = x, mode = "character")</a></code>, with a warning unless
+<code>x</code> is a <a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a> and the coercion occurs silently.</p>
+<p>Some values are handled specially to print clearer:</p><ul><li><p><code>NULL</code> is returned as <code>"'NULL'"</code></p></li>
+<li><p>non-<code>NULL</code> zero-length objects are returned as <code>"'&lt;type&gt;(0)'"</code>, e.g.,
+<code>"'character(0)'"</code>; for <code>numeric(0)</code> this is <code>"'double(0)'"</code> and for
+<code>"factor()"</code> this is <code>integer(0)</code></p></li>
 <li><p>logical <code>NA</code> is returned as <code>"'NA'"</code></p></li>
-<li><p>non-logical <code>NA</code> is returned as <code>"'NA_&lt;class&gt;_'"</code> (e.g., <code>"'NA_real_'"</code>;
-for <a href="https://rdrr.io/r/base/factor.html" class="external-link">factors</a> this is <code>"'NA_character_'"</code>).</p></li>
+<li><p>non-logical <code>NA</code> is returned as <code>"'NA_&lt;type&gt;_'"</code> (e.g., <code>"'NA_integer_'"</code>;
+for <code>NA_real_</code> this is <code>"'NA_double_'"</code> and for <code>NA</code>s in <a href="https://rdrr.io/r/base/factor.html" class="external-link">factors</a>
+this is <code>"'NA_character_'"</code>)</p></li>
+<li><p><code>""</code> is returned as <code>'""'</code></p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="notes">Notes<a class="anchor" aria-label="anchor" href="#notes"></a></h2>
 
 
-<p>An error is thrown if multiple arguments are provided because then <code>x</code>
-probably was accidentally not <a href="https://rdrr.io/r/base/c.html" class="external-link">combined</a>. For example, the call
-<code>paste_quoted("a", "b")</code> will return the error <code>unused argument ("b")</code>. The
-probably intended call is <code>paste_quoted(c("a", "b"))</code>, returning <code>"'a', 'b'"</code>.</p>
-<p><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a> of <code>x</code> are dropped by <code>paste_quoted()</code>, with a
-<a href="https://rdrr.io/r/base/warning.html" class="external-link">warning</a>. Use <code><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname()</a></code> on named <code>x</code> to prevent such warnings
-and use <code>progutils::vect_to_char(x)</code> for numeric <code>x</code> to preserve names.</p>
+<p><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a> and <a href="https://rdrr.io/r/base/dimnames.html" class="external-link">dimnames</a> of <code>x</code> are dropped, with a
+<a href="https://rdrr.io/r/base/warning.html" class="external-link">warning</a> suggesting to use
+<a href="https://jessealderliesten.github.io/progutils/reference/vect_to_char.html" class="external-link"><code>progutils::vect_to_char(x)</code></a>
+to preserve names. Use <code><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname()</a></code> on named <code>x</code> to prevent such warnings.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="https://rdrr.io/r/base/toString.html" class="external-link">toString()</a></code> which is shorthand for <code>paste(x, collapse = ", ")</code>;
-<code><a href="https://rdrr.io/r/base/Quotes.html" class="external-link">Quotes</a></code> and <code><a href="https://rdrr.io/r/base/sQuote.html" class="external-link">sQuote()</a></code> for documentation on quotes;
+    <div class="dont-index"><p><code><a href="https://rdrr.io/r/base/Quotes.html" class="external-link">Quotes</a></code> and <code><a href="https://rdrr.io/r/base/sQuote.html" class="external-link">sQuote()</a></code> for documentation on quotes;
+<code><a href="https://rdrr.io/r/base/toString.html" class="external-link">toString()</a></code> which is shorthand for <code>paste(x, collapse = ", ")</code>;
 <code><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0()</a></code>;
-<code>progutils::unpaste_unquote()</code> for the approximate opposite of
+<a href="https://jessealderliesten.github.io/progutils/reference/unpaste_unquote" class="external-link"><code>progutils::unpaste_unquote()</code></a>
+for the approximate opposite of
 <code>paste_quoted()</code>;
-<code>progutils::vect_to_char()</code> to preserve names of numeric <code>x</code></p></div>
+<a href="https://jessealderliesten.github.io/progutils/reference/vect_to_char.html" class="external-link"><code>progutils::vect_to_char(x)</code></a>
+to preserve names and round values of numeric <code>x</code></p></div>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">paste_quoted</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span> <span class="co"># "'3', '4'"</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "'3', '4'"</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Handling of special values</span></span></span>
 <span class="r-in"><span><span class="fu">paste_quoted</span><span class="op">(</span><span class="cn">NULL</span><span class="op">)</span> <span class="co"># "'NULL'"</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "'NULL'"</span>
+<span class="r-in"><span><span class="fu">paste_quoted</span><span class="op">(</span><span class="cn">NA_character_</span><span class="op">)</span> <span class="co"># "'NA_character_'"</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "'NA_character_'"</span>
+<span class="r-in"><span><span class="fu">paste_quoted</span><span class="op">(</span><span class="cn">NA_real_</span><span class="op">)</span> <span class="co"># "'NA_double_'"</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "'NA_double_'"</span>
+<span class="r-in"><span><span class="fu">paste_quoted</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span><span class="op">)</span> <span class="co"># "'double(0)'"</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "'double(0)'"</span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Warns about dropping names:</span></span></span>
 <span class="r-in"><span><span class="fu">paste_quoted</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">3</span>, b <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span> <span class="co"># "'3', '4'"</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>'x' has names, these will be discarded.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> Use progutils::vect_to_char() instead of paste_quoted() to preserve names of numeric 'x'.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>'x' has names, these will be discarded. Use progutils::vect_to_char(x)</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> instead of paste_quoted(x) to preserve names of 'x'.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "'3', '4'"</span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># separate '3' and '4' by a newline:</span></span></span>
-<span class="r-in"><span><span class="fu">paste_quoted</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">4</span><span class="op">)</span>, collapse <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">paste_quoted</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">4</span><span class="op">)</span>, collapse <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span> <span class="co"># "'3'\n'4'"</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "'3'\n'4'"</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># data frames and matrices in 'x' lead to warnings about discarding</span></span></span>
+<span class="r-in"><span><span class="co"># dimnames and using as.vector(x, mode = "character")</span></span></span>
+<span class="r-in"><span><span class="va">x_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3.14</span>, <span class="fl">6.28</span><span class="op">)</span>, b <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">paste_quoted</span><span class="op">(</span><span class="va">x_df</span><span class="op">)</span> <span class="co"># "'c(3.14, 6.28)', '1:2'"</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>'x' has dimnames, these will be discarded.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Used as.vector(x, mode = "character") to convert 'x' of type list to a vector</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "'c(3.14, 6.28)', '1:2'"</span>
+<span class="r-in"><span><span class="fu">paste_quoted</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">x_df</span><span class="op">)</span><span class="op">)</span> <span class="co"># "'3.14', '6.28', '1', '2'"</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>'x' has dimnames, these will be discarded.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Used as.vector(x, mode = "character") to convert 'x' of type double to a vector</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "'3.14', '6.28', '1', '2'"</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

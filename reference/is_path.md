@@ -36,18 +36,12 @@ restrictions:
 - `x` should end in a slash if it is only a volume name: `C:\`, **not**
   `C:`
 
-- `x` should **not** be a relative path of the form `D:path` or
-  `d:path`: such paths are not guaranteed to work with functions like
-  [`file.create()`](https://rdrr.io/r/base/files.html). Use `D:./path`
-  or `d:./path` instead
-
 - `x` should **not** contain the characters `"`, `*`, `?`, `|`, `<`,
-  `>`, nor any of the control characters (`[:cntrl:]`, with ASCII octal
-  codes `000` through `037` and `177`, see
-  [`help("regex")`](https://rdrr.io/r/base/regex.html)
+  `>`, nor any of the control characters (`[:cntrl:]`, see
+  [regex](https://rdrr.io/r/base/regex.html))
 
-- `x` should **not** contain colons (`:`) after the first path component
-  (Windows only allows colons to indicate volume names like `C:\`)
+- `x` should **not** contain colons (`:`) other than to indicate volume
+  names like `C:\`)
 
 - path components (i.e., parts separated by file separators `/` or `\\`)
   should **not** be the Windows-reserved terms `CON`, `PRN`, `AUX`,
@@ -66,8 +60,8 @@ restrictions:
   the part after the last slash is considered the filename, which
   **should** adhere to the restrictions listed above (although it
   **may** contain the Windows-reserved terms listed above), and in
-  addition should **not** contain a colon (`:`), **nor** start with a
-  space or a hyphen (`-`), **nor** end with a slash or backslash
+  addition should **not** start with a space or a hyphen (`-`), **nor**
+  end with a slash or backslash
 
 These restrictions on `x` consider characters and path components that
 are **not** allowed in Windows and thus would lead to an error when used
@@ -81,8 +75,8 @@ that might give problems when used in the shell.
 
 - `x` does **not** have to contain any file separator if `require_sep`
   is `FALSE`, such that `is_path(x, require_sep = FALSE)` can be used to
-  check that filename `x` only contains allowed characters given that
-  `x` ends in a file extension
+  check that `x` ending in a file extension only contains characters
+  allowed in a filename
 
 - `x` might contain trailing file separators if it does **not** end in a
   file extension, although these trailing file separators might be
@@ -215,6 +209,7 @@ is_path(getwd()) # TRUE
 is_path(fs::path_wd("abcd")) # TRUE
 #> [1] TRUE
 is_path(fs::path_wd("ab|cd")) # FALSE, warning about '|'
+#> Warning: Used as.vector(x, mode = "character") to convert 'x' of type character to a vector
 #> Warning: 'fs::path_wd("ab|cd")' should not contain '"', '*', '?', '|', '<' or '>':
 #> '/home/runner/work/checkinput/checkinput/docs/reference/ab|cd'
 #> [1] FALSE
@@ -230,12 +225,15 @@ is_path(fs::path_wd("abcd.gz")) # TRUE
 is_path("D:/") # TRUE
 #> [1] TRUE
 is_path(fs::path_wd("ab:cd")) # FALSE, warning about ':'
+#> Warning: Used as.vector(x, mode = "character") to convert 'x' of type character to a vector
 #> Warning: Components 9 of 'fs::path_wd("ab:cd")' should not contain ':':
 #> '/home/runner/work/checkinput/checkinput/docs/reference/ab:cd'
 #> [1] FALSE
 is_path(fs::path_wd("ab:cd.txt")) # FALSE, warning about ':'
+#> Warning: Used as.vector(x, mode = "character") to convert 'x' of type character to a vector
 #> Warning: Components 9 of 'fs::path_wd("ab:cd.txt")' should not contain ':':
 #> '/home/runner/work/checkinput/checkinput/docs/reference/ab:cd.txt'
+#> Warning: Used as.vector(x, mode = "character") to convert 'x' of type character to a vector
 #> Warning: The filename ('ab:cd.txt') in 'fs::path_wd("ab:cd.txt")' should not contain ':':
 #> '/home/runner/work/checkinput/checkinput/docs/reference/ab:cd.txt'
 #> [1] FALSE
@@ -243,10 +241,12 @@ is_path(fs::path_wd("ab:cd.txt")) # FALSE, warning about ':'
 # Other illegal characters are not allowed
 # in either paths or filenames
 is_path(fs::path_wd("ab|cd")) # FALSE, warning about '|'
+#> Warning: Used as.vector(x, mode = "character") to convert 'x' of type character to a vector
 #> Warning: 'fs::path_wd("ab|cd")' should not contain '"', '*', '?', '|', '<' or '>':
 #> '/home/runner/work/checkinput/checkinput/docs/reference/ab|cd'
 #> [1] FALSE
 is_path(fs::path_wd("ab|cd.txt")) # FALSE, warning about '|'
+#> Warning: Used as.vector(x, mode = "character") to convert 'x' of type character to a vector
 #> Warning: 'fs::path_wd("ab|cd.txt")' should not contain '"', '*', '?', '|', '<' or '>':
 #> '/home/runner/work/checkinput/checkinput/docs/reference/ab|cd.txt'
 #> [1] FALSE

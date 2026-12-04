@@ -38,7 +38,7 @@ handle such names correctly. For example, not all operations on [data
 frames](https://rdrr.io/r/base/data.frame.html) will preserve duplicated
 column names.
 
-### Syntactically valid names
+### Syntactically invalid names
 
 Syntactically invalid names are not allowed by `all_names()` because
 operations involving syntactically invalid names might, by definition,
@@ -65,7 +65,7 @@ even though they are not adjusted by
 [reserved](https://rdrr.io/r/base/Reserved.html) words.
 
 Names containing underscores (`_`) are by default **allowed** by
-`all_names()` because names containing underscores are not syntactically
+`all_names()` because underscores do not make names syntactically
 invalid. However, setting `allow_underscore` to `FALSE` to **not** allow
 such names is useful to check that names do not contain underscores, for
 example if several names will be concatenated to create an ID-tag,
@@ -109,19 +109,17 @@ which is used throughout the [tidyverse](https://tidyverse.org/):
 - adjustments to make duplicated names unique:
 
   - `make.names(x, unique = TRUE)` appends a dot followed by a number
+    but does **not** adjust the first member of a duplicate:  
+    `make.names(c("a", "b", "c", "b", "a"), unique = TRUE)` returns  
+    `c("a", "b", "c", "b.1", "a.1")`
 
   - `vctrs::vec_as_names(x, repair = "universal")` appends three dots
-    followed by a number.
-
-  [`make.names()`](https://rdrr.io/r/base/make.names.html) does **not**
-  adjust the first instance of a duplicate, whereas
-  [`vctrs::vec_as_names()`](https://vctrs.r-lib.org/reference/vec_as_names.html)
-  **does** adjust it:
-  `make.names(c("a", "b", "c", "b", "a"), unique = TRUE)` returns
-  `c("a", "b", "c", "b.1", "a.1")`, whereas
-  `vctrs::vec_as_names(c("a", "b", "c", "b", "a"), repair = "universal")`
-  returns `c("a...1", "b...2", "c", "b...4", "a...5")`, with
-  `...<number>` indicating the position in the vector
+    followed by a number and **does** adjust the first member of a
+    duplicate:  
+    `vctrs::vec_as_names(c("a", "b", "c", "b", "a"), repair = "universal")`
+    returns  
+    `c("a...1", "b...2", "c", "b...4", "a...5")`, with `...<number>`
+    indicating the position in the vector
 
 - adjustments to make [reserved](https://rdrr.io/r/base/Reserved.html)
   words valid:
@@ -273,17 +271,16 @@ all_names(x = "abc_def", allow_underscore = FALSE)
 #> Use '"abc_def" <- make.names("abc_def", unique = TRUE, allow_ = FALSE)' to create unique,
 #> syntactically valid names without underscores!
 #> [1] FALSE
-all_names(x = "abc_def", allow_underscore = TRUE) # TRUE
+# TRUE because 'allow_underscore' is TRUE
+all_names(x = "abc_def", allow_underscore = TRUE)
 #> [1] TRUE
 
-# pass names() or colnames() used on an object
-# without (column) names to all_names():
+# FALSE because names() on an object without names returns NULL:
 all_names(x = names(1:3)) # FALSE
-#> Warning: 'x' (names(1:3)) is NULL: did you use names() or colnames() on an object without
-#> (column) names and passed the result to all_names()?
+#> Warning: Input to 'x' is not a character vector: 'NULL'
 #> [1] FALSE
 
 all_names(13) # FALSE: 'x' is not a character vector
-#> Warning: Input to 'x' is not a character vector: 13
+#> Warning: Input to 'x' is not a character vector: '13'
 #> [1] FALSE
 ```

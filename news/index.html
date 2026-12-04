@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">checkinput</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.9.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,6 +43,18 @@
       <small>Source: <a href="https://github.com/JesseAlderliesten/checkinput/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.10.0" id="checkinput-1100">checkinput 1.10.0<a class="anchor" aria-label="anchor" href="#checkinput-1100"></a></h2>
+<div class="section level4">
+<h4 id="breaking-changes-1-10-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-10-0"></a></h4>
+<ul><li>
+<code><a href="../reference/all_names.html">all_names()</a></code>: <code>NULL</code> and <code>character(0)</code> input to <code>x</code> get the same warning as non-character input.</li>
+<li>
+<code><a href="../reference/is_path.html">is_path()</a></code>: no longer warn about relative path of the form <code>D:path</code> or <code>d:path</code>: the alternatives <code>D:./path</code> or <code>d:./path</code> suggested by the ‘Note’ in <code><a href="https://rdrr.io/r/base/files.html" class="external-link">file.create()</a></code> are themselves not valid according to <code><a href="../reference/is_path.html">is_path()</a></code>.</li>
+<li>
+<code><a href="../reference/paste_quoted.html">paste_quoted()</a></code>: lists (including data frames) and matrices are valid input to <code>x</code>. Use the <code>type</code> instead of the <code>class</code> for zero-length input and <code>NA</code>s, consistent with <code>progutils::vect_to_char()</code>. Update warning messages. Remove obsolete part of documentation about error on extraneous arguments.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.9.1" id="checkinput-191">checkinput 1.9.1<a class="anchor" aria-label="anchor" href="#checkinput-191"></a></h2>
 <div class="section level4">

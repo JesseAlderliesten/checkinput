@@ -11,7 +11,7 @@ were adjusted or automatically created."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">checkinput</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.9.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -92,7 +92,7 @@ names.</p>
 </div>
 
 <div class="section">
-<h3 id="syntactically-valid-names">Syntactically valid names<a class="anchor" aria-label="anchor" href="#syntactically-valid-names"></a></h3>
+<h3 id="syntactically-invalid-names">Syntactically invalid names<a class="anchor" aria-label="anchor" href="#syntactically-invalid-names"></a></h3>
 
 
 <p>Syntactically invalid names are not allowed by <code>all_names()</code> because
@@ -110,7 +110,7 @@ on a stricter check that would not allow these characters.</p>
 are not allowed by <code>all_names()</code>, nor by <code><a href="https://vctrs.r-lib.org/reference/vec_as_names.html" class="external-link">vctrs::vec_as_names()</a></code>, even though
 they are not adjusted by <code><a href="https://rdrr.io/r/base/make.names.html" class="external-link">make.names()</a></code>: they are <a href="https://rdrr.io/r/base/Reserved.html" class="external-link">reserved</a> words.</p>
 <p>Names containing underscores (<code>_</code>) are by default <strong>allowed</strong> by <code>all_names()</code>
-because names containing underscores are not syntactically invalid. However,
+because underscores do not make names syntactically invalid. However,
 setting <code>allow_underscore</code> to <code>FALSE</code> to <strong>not</strong> allow such names is useful
 to check that names do not contain underscores, for example if several names
 will be concatenated to create an ID-tag, separating the names by underscores.</p>
@@ -142,17 +142,13 @@ confused with <a href="https://rdrr.io/r/base/UseMethod.html" class="external-li
 even though that practice is not strictly followed in base <span style="R">R</span>, e.g., in
 the function name <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame()</a></code>.</p></li>
 </ul></li>
-<li><p>adjustments to make duplicated names unique:</p><ul><li><p><code>make.names(x, unique = TRUE)</code> appends a dot followed by a number</p></li>
+<li><p>adjustments to make duplicated names unique:</p><ul><li><p><code>make.names(x, unique = TRUE)</code> appends a dot followed by a number but
+does <strong>not</strong> adjust the first member of a duplicate:<br><code>make.names(c("a", "b", "c", "b", "a"), unique = TRUE)</code> returns<br><code>c("a", "b", "c", "b.1", "a.1")</code></p></li>
 <li><p><code>vctrs::vec_as_names(x, repair = "universal")</code> appends three dots
-followed by a number.</p></li>
-</ul><p><code><a href="https://rdrr.io/r/base/make.names.html" class="external-link">make.names()</a></code> does <strong>not</strong> adjust the first instance of a duplicate,
-whereas <code><a href="https://vctrs.r-lib.org/reference/vec_as_names.html" class="external-link">vctrs::vec_as_names()</a></code> <strong>does</strong> adjust it:
-<code>make.names(c("a", "b", "c", "b", "a"), unique = TRUE)</code> returns
-<code>c("a", "b", "c", "b.1", "a.1")</code>, whereas
-<code>vctrs::vec_as_names(c("a", "b", "c", "b", "a"), repair = "universal")</code>
-returns
-<code>c("a...1", "b...2", "c", "b...4", "a...5")</code>, with <code>...&lt;number&gt;</code> indicating
-the position in the vector</p></li>
+followed by a number and <strong>does</strong> adjust the first member of a duplicate:<br><code>vctrs::vec_as_names(c("a", "b", "c", "b", "a"), repair = "universal")</code>
+returns<br><code>c("a...1", "b...2", "c", "b...4", "a...5")</code>, with <code>...&lt;number&gt;</code>
+indicating the position in the vector</p></li>
+</ul></li>
 <li><p>adjustments to make <a href="https://rdrr.io/r/base/Reserved.html" class="external-link">reserved</a> words valid:</p><ul><li><p><code><a href="https://rdrr.io/r/base/make.names.html" class="external-link">make.names()</a></code> appends a dot</p></li>
 <li><p><code>vctrs::vec_as_names(x, repair = "universal")</code> prepends a dot</p></li>
 </ul></li>
@@ -277,18 +273,17 @@ old and new names are provided.</p>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> Use '"abc_def" &lt;- make.names("abc_def", unique = TRUE, allow_ = FALSE)' to create unique,</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> syntactically valid names without underscores!</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
-<span class="r-in"><span><span class="fu">all_names</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"abc_def"</span>, allow_underscore <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="co"># TRUE</span></span></span>
+<span class="r-in"><span><span class="co"># TRUE because 'allow_underscore' is TRUE</span></span></span>
+<span class="r-in"><span><span class="fu">all_names</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"abc_def"</span>, allow_underscore <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># pass names() or colnames() used on an object</span></span></span>
-<span class="r-in"><span><span class="co"># without (column) names to all_names():</span></span></span>
+<span class="r-in"><span><span class="co"># FALSE because names() on an object without names returns NULL:</span></span></span>
 <span class="r-in"><span><span class="fu">all_names</span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span> <span class="co"># FALSE</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>'x' (names(1:3)) is NULL: did you use names() or colnames() on an object without</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> (column) names and passed the result to all_names()?</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Input to 'x' is not a character vector: 'NULL'</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">all_names</span><span class="op">(</span><span class="fl">13</span><span class="op">)</span> <span class="co"># FALSE: 'x' is not a character vector</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Input to 'x' is not a character vector: 13</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Input to 'x' is not a character vector: '13'</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

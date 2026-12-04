@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">checkinput</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.9.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -91,9 +91,12 @@ throw errors for any input to <code>x</code>: throwing an error about
 <code>x</code> is deferred to <code><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot()</a></code> in which calls to
 functions from <strong>checkinput</strong> are typically wrapped when
 they are used inside other functions. Errors <strong>are</strong> thrown
-about invalid input to arguments other than <code>x</code>, e.g., when
-values other than <code>TRUE</code> or <code>FALSE</code> are used for
-argument <code>allow_NA</code>.</p>
+about invalid input to arguments other than <code>x</code>, e.g., when a
+value other than <code>TRUE</code> or <code>FALSE</code> is used for
+argument <code>allow_NA</code>. In addition, the utility function
+<code>make_natural(x)</code> throws an error if <code>x</code> is
+<strong>not</strong> a natural number according to
+<code>is_natural(x)</code> or <code>all_natural(x)</code>.</p>
 <p>The default arguments make functions of <strong>checkinput</strong>
 more restrictive than the equivalent functions in base
 <strong>R</strong> because the functions of <strong>checkinput</strong>

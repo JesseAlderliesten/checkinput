@@ -1,5 +1,25 @@
 # Changelog
 
+## checkinput 1.10.0
+
+#### Breaking changes
+
+- [`all_names()`](https://jessealderliesten.github.io/checkinput/reference/all_names.md):
+  `NULL` and `character(0)` input to `x` get the same warning as
+  non-character input.
+- [`is_path()`](https://jessealderliesten.github.io/checkinput/reference/is_path.md):
+  no longer warn about relative path of the form `D:path` or `d:path`:
+  the alternatives `D:./path` or `d:./path` suggested by the ‘Note’ in
+  [`file.create()`](https://rdrr.io/r/base/files.html) are themselves
+  not valid according to
+  [`is_path()`](https://jessealderliesten.github.io/checkinput/reference/is_path.md).
+- [`paste_quoted()`](https://jessealderliesten.github.io/checkinput/reference/paste_quoted.md):
+  lists (including data frames) and matrices are valid input to `x`. Use
+  the `type` instead of the `class` for zero-length input and `NA`s,
+  consistent with `progutils::vect_to_char()`. Update warning messages.
+  Remove obsolete part of documentation about error on extraneous
+  arguments.
+
 ## checkinput 1.9.1
 
 #### Miscellaneous
