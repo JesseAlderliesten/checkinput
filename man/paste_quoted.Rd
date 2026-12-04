@@ -23,7 +23,7 @@ string.
 }
 \details{
 \link[=is.list]{Lists}, objects with non-\link{NULL} \link[=dim]{dimensions}, and
-non-\link[=is.vector]{vector} objects are converted to a character vector through
+\link[=factor]{factors} are converted to a character vector through
 \code{\link[=as.vector]{as.vector(x = x, mode = "character")}}, with a warning unless
 \code{x} is a \link{factor} and the coercion occurs silently.
 

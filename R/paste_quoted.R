@@ -9,7 +9,7 @@
 #'
 #' @details
 #' [Lists][is.list()], objects with non-[NULL] [dimensions][dim()], and
-#' non-[vector][is.vector()] objects are converted to a character vector through
+#' [factors][factor()] are converted to a character vector through
 #' [`as.vector(x = x, mode = "character")`][as.vector()], with a warning unless
 #' `x` is a [factor] and the coercion occurs silently.
 #'
@@ -90,7 +90,7 @@ paste_quoted <- function(x, collapse = ", ") {
     }
   }
 
-  if(is.list(x) || !is.null(dim(x)) || !is.vector(x = x)) {
+  if(is.list(x) || !is.null(dim(x)) || is.factor(x = x)) {
     if(!is.null(dimnames(x))) {
       warning("'x' has dimnames, these will be discarded.")
     }
