@@ -12,14 +12,10 @@
 #'
 #' - `x` should be a non-empty [character string][is_character()]
 #' - `x` should end in a slash if it is only a volume name: `C:\`, **not** `C:`
-#' - `x` should **not** be a relative path of the form `D:path` or `d:path`:
-#'   such paths are not guaranteed to work with functions like `file.create()`.
-#'   Use `D:./path` or `d:./path` instead
 #' - `x` should **not** contain the characters `"`, `*`, `?`, `|`, `<`, `>`, nor
-#'   any of the control characters (`[:cntrl:]`, with ASCII octal codes `000`
-#'   through `037` and `177`, see `help("regex")`
-#' - `x` should **not** contain colons (`:`) after the first path component
-#'   (Windows only allows colons to indicate volume names like `C:\`)
+#'   any of the control characters (`[:cntrl:]`, see [regex])
+#' - `x` should **not** contain colons (`:`) other than to indicate volume names
+#'   like `C:\`)
 #' - path components (i.e., parts separated by file separators `/` or `\\`)
 #'   should **not** be the Windows-reserved terms `CON`, `PRN`, `AUX`, `NUL`,
 #'   `COM<non-zero digit>`, `LPT<non-zero digit>`, case-insensitive variants of
@@ -32,9 +28,8 @@
 #'   implementation does not distinguish those from each other), the part after
 #'   the last slash is considered the filename, which **should** adhere to the
 #'   restrictions listed above (although it **may** contain the Windows-reserved
-#'   terms listed above), and in addition should **not** contain a colon (`:`),
-#'   **nor** start with a space or a hyphen (`-`), **nor** end with a slash or
-#'   backslash
+#'   terms listed above), and in addition should **not** start with a space or a
+#'   hyphen (`-`), **nor** end with a slash or backslash
 #'
 #' These restrictions on `x` consider characters and path components that are
 #' **not** allowed in Windows and thus would lead to an error when used to
@@ -47,8 +42,8 @@
 #'
 #' -  `x` does **not** have to contain any file separator if `require_sep` is
 #'   `FALSE`, such that `is_path(x, require_sep = FALSE)` can be used to check
-#'   that filename `x` only contains allowed characters given that `x` ends in
-#'   a file extension
+#'   that `x` ending in a file extension only contains characters allowed in a
+#'   filename
 #' - `x` might contain trailing file separators if it does **not** end in a
 #'   file extension, although these trailing file separators might be ignored
 #'   or removed in some operations, e.g., they are removed by [file.path()] and
@@ -181,16 +176,8 @@ is_path <- function(x, require_sep = TRUE) {
   # Path should end in a slash if it is only a volume name.
   if(grepl(pattern = "^.:$", x = x)) {
     path_ok <- FALSE
-    warning(arg_name, "(", x, ") should end in a slash if it is only a volume",
+    warning(arg_name, " (", x, ") should end in a slash if it is only a volume",
             "name:\n", fs::path(x))
-  }
-
-  # Path with a colon as second character should be followed
-  # by a character that is not a path separator
-  if(grepl(pattern = "^.:[^/\\]+", x = x)) {
-    path_ok <- FALSE
-    warning("The form of relative path ", arg_name, " is invalid:\n",
-            paste_quoted(x))
   }
 
   # Notes:

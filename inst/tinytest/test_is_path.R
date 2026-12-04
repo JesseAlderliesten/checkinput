@@ -5,6 +5,7 @@ windows_reserved <- c(windows_reserved, tolower(windows_reserved))
 illegal_chars <- c('"', "*", "?", "|", "<", ">")
 warn_windows_reserved <- "should not contain Windows-reserved names"
 warn_space_dot <- "should not end with ' ' or '.'"
+warn_not_end_slash <- "should not end with a slash or backslash"
 
 
 #### Test the examples ####
@@ -78,16 +79,25 @@ expect_silent(expect_true(is_path("d:\\ab")))
 expect_warning(
   expect_false(is_path("D:", require_sep = FALSE)),
   pattern = "should end in a slash", fixed = TRUE)
+expect_silent(
+  expect_true(is_path("D:abc", require_sep = FALSE))
+)
+
 expect_warning(
-  expect_false(is_path("D:abc", require_sep = FALSE)),
-  pattern = "form of relative path", fixed = TRUE)
+  expect_false(is_path("D:./abc", require_sep = FALSE)),
+  pattern = warn_space_dot, fixed = TRUE, strict = TRUE
+)
+expect_warning(
+  expect_false(is_path("D:.\\abc", require_sep = FALSE)),
+  pattern = warn_space_dot, fixed = TRUE, strict = TRUE
+)
 
 expect_warning(
   expect_false(is_path("d:", require_sep = FALSE)),
   pattern = "should end in a slash", fixed = TRUE)
-expect_warning(
-  expect_false(is_path("d:abc", require_sep = FALSE)),
-  pattern = "form of relative path", fixed = TRUE)
+expect_silent(
+  expect_true(is_path("d:abc", require_sep = FALSE))
+)
 
 ##### Illegal characters #####
 for(illegal_char in illegal_chars) {
@@ -157,19 +167,19 @@ for(windows_name in windows_reserved) {
 }
 
 # 'COM', 'COM0', 'LPT' and 'LPT0' are allowed as filename and as path component
-for(Windows_allowed in c("COM", "COM0", "LPT", "LPT0")) {
+for(windows_allowed in c("COM", "COM0", "LPT", "LPT0")) {
   expect_true(
-    is_path(Windows_allowed, require_sep = FALSE))
+    is_path(windows_allowed, require_sep = FALSE))
 
   expect_true(
-    is_path(fs::path_wd("subdir", Windows_allowed, "filename.txt")))
+    is_path(fs::path_wd("subdir", windows_allowed, "filename.txt")))
 
   expect_true(
-    is_path(fs::path_wd("subdir", paste0(Windows_allowed, ".txt"),
+    is_path(fs::path_wd("subdir", paste0(windows_allowed, ".txt"),
                         "filename.txt")))
 
   expect_true(
-    is_path(fs::path_wd("subdir", paste0(Windows_allowed, ".txt"))))
+    is_path(fs::path_wd("subdir", paste0(windows_allowed, ".txt"))))
 }
 
 ##### Spaces and dots #####
@@ -218,7 +228,7 @@ expect_warning(
 # Path components should not end with a dot
 expect_warning(
   expect_false(is_path("ab.", require_sep = FALSE)),
-  pattern = "should not end with ' ' or '.'", fixed = TRUE)
+  pattern = warn_space_dot, fixed = TRUE)
 
 expect_warning(
   expect_false(is_path(fs::path("ab.", "def"), require_sep = FALSE)),
@@ -293,22 +303,20 @@ path_in <- fs::path_wd("subdir", "filename.txt")
 if(endsWith(path_in, suffix = "/")) {
   expect_warning(
     expect_false(is_path(path_in, require_sep = FALSE)),
-    pattern = "should not end with a slash or backslash",
-    strict = TRUE, fixed = TRUE)
+    pattern = warn_not_end_slash, strict = TRUE, fixed = TRUE)
 } else {
   expect_warning(
     expect_false(is_path(paste0(path_in, "/"), require_sep = FALSE)),
-    pattern = "should not end with a slash or backslash",
-    strict = TRUE, fixed = TRUE)
+    pattern = warn_not_end_slash, strict = TRUE, fixed = TRUE)
 }
 
 expect_warning(
   expect_false(is_path(paste0(fs::path_wd("subdir", "filename.txt"), "/"))),
-  pattern = "should not end with a slash or backslash", strict = TRUE, fixed = TRUE)
+  pattern = warn_not_end_slash, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_false(is_path(paste0(fs::path_wd("subdir", "filename.txt"), "\\"))),
-  pattern = "should not end with a slash or backslash", strict = TRUE, fixed = TRUE)
+  pattern = warn_not_end_slash, strict = TRUE, fixed = TRUE)
 
 ##### Non-character input #####
 expect_warning(
@@ -328,5 +336,6 @@ expect_warning(
 
 
 #### Cleaning up ####
-rm(control_char, illegal_char, illegal_chars, warn_space_dot,
-   warn_windows_reserved, Windows_allowed, windows_name, windows_reserved)
+rm(control_char, illegal_char, illegal_chars, path_in, warn_not_end_slash,
+   warn_space_dot, warn_windows_reserved, windows_allowed, windows_name,
+   windows_reserved)

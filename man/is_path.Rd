@@ -25,14 +25,10 @@ directory or a file. Therefore it imposes the following restrictions:
 \itemize{
 \item \code{x} should be a non-empty \link[=is_character]{character string}
 \item \code{x} should end in a slash if it is only a volume name: \verb{C:\\}, \strong{not} \verb{C:}
-\item \code{x} should \strong{not} be a relative path of the form \code{D:path} or \code{d:path}:
-such paths are not guaranteed to work with functions like \code{file.create()}.
-Use \code{D:./path} or \code{d:./path} instead
 \item \code{x} should \strong{not} contain the characters \verb{"}, \code{*}, \verb{?}, \code{|}, \code{<}, \code{>}, nor
-any of the control characters (\verb{[:cntrl:]}, with ASCII octal codes \code{000}
-through \code{037} and \code{177}, see \code{help("regex")}
-\item \code{x} should \strong{not} contain colons (\code{:}) after the first path component
-(Windows only allows colons to indicate volume names like \verb{C:\\})
+any of the control characters (\verb{[:cntrl:]}, see \link{regex})
+\item \code{x} should \strong{not} contain colons (\code{:}) other than to indicate volume names
+like \verb{C:\\})
 \item path components (i.e., parts separated by file separators \code{/} or \verb{\\\\})
 should \strong{not} be the Windows-reserved terms \code{CON}, \code{PRN}, \code{AUX}, \code{NUL},
 \verb{COM<non-zero digit>}, \verb{LPT<non-zero digit>}, case-insensitive variants of
@@ -45,9 +41,8 @@ and \code{".."} that are allowed as first component to indicate the
 implementation does not distinguish those from each other), the part after
 the last slash is considered the filename, which \strong{should} adhere to the
 restrictions listed above (although it \strong{may} contain the Windows-reserved
-terms listed above), and in addition should \strong{not} contain a colon (\code{:}),
-\strong{nor} start with a space or a hyphen (\code{-}), \strong{nor} end with a slash or
-backslash
+terms listed above), and in addition should \strong{not} start with a space or a
+hyphen (\code{-}), \strong{nor} end with a slash or backslash
 }
 
 These restrictions on \code{x} consider characters and path components that are
@@ -61,8 +56,8 @@ problems when used in the shell.
 \itemize{
 \item \code{x} does \strong{not} have to contain any file separator if \code{require_sep} is
 \code{FALSE}, such that \code{is_path(x, require_sep = FALSE)} can be used to check
-that filename \code{x} only contains allowed characters given that \code{x} ends in
-a file extension
+that \code{x} ending in a file extension only contains characters allowed in a
+filename
 \item \code{x} might contain trailing file separators if it does \strong{not} end in a
 file extension, although these trailing file separators might be ignored
 or removed in some operations, e.g., they are removed by \code{\link[=file.path]{file.path()}} and
