@@ -128,11 +128,13 @@ expect_true(all_names(x = "abc_def", allow_underscore = TRUE))
 
 expect_warning(
   expect_false(all_names(x = names(1:3))),
-  pattern = "'x' (names(1:3)) is NULL", strict = TRUE, fixed = TRUE)
+  pattern = "Input to 'x' is not a character vector: 'NULL'",
+  strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_false(all_names(13)),
-  pattern = "'x' is not a character vector: 13", strict = TRUE, fixed = TRUE)
+  pattern = "Input to 'x' is not a character vector: '13'",
+  strict = TRUE, fixed = TRUE)
 
 
 #### Test documentation ####
@@ -176,19 +178,25 @@ for(x in list(NA, data.frame(a = "nco", stringsAsFactors = FALSE),
               list(a = "abc"), list(), 314)) {
   expect_warning(
     expect_false(all_names(x = x)),
-    pattern = "Input to 'x' is not a character vector: x",
+    pattern = "Input to 'x' is not a character vector:",
     strict = TRUE, fixed = TRUE)
 }
+
+expect_warning(
+  expect_false(all_names(x = NA_character_)),
+  pattern = paste0(warn_syntax, "'NA_character_'"),
+  strict = TRUE, fixed = TRUE)
 
 ##### Zero-length values #####
 expect_warning(
   expect_false(all_names(x = NULL)),
-  pattern = "'x' (NULL) is NULL: did you use names() or colnames() on an object without",
+  pattern = "Input to 'x' is not a character vector: 'NULL'",
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_false(all_names(x = character(0))),
-  pattern = "x has length zero but is not NULL", strict = TRUE, fixed = TRUE)
+  pattern = "Input to 'x' is not a character vector: 'character(0)'",
+  strict = TRUE, fixed = TRUE)
 
 ##### Duplicated values #####
 expect_warning(

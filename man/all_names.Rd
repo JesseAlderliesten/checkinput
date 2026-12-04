@@ -31,7 +31,7 @@ all operations on \link[=data.frame]{data frames} will preserve duplicated colum
 names.
 }
 
-\subsection{Syntactically valid names}{
+\subsection{Syntactically invalid names}{
 
 Syntactically invalid names are not allowed by \code{all_names()} because
 operations involving syntactically invalid names might, by definition, give
@@ -51,7 +51,7 @@ are not allowed by \code{all_names()}, nor by \code{vctrs::vec_as_names()}, even
 they are not adjusted by \code{\link[=make.names]{make.names()}}: they are \link{reserved} words.
 
 Names containing underscores (\verb{_}) are by default \strong{allowed} by \code{all_names()}
-because names containing underscores are not syntactically invalid. However,
+because underscores do not make names syntactically invalid. However,
 setting \code{allow_underscore} to \code{FALSE} to \strong{not} allow such names is useful
 to check that names do not contain underscores, for example if several names
 will be concatenated to create an ID-tag, separating the names by underscores.
@@ -88,19 +88,16 @@ the function name \code{\link[=data.frame]{data.frame()}}.
 }
 \item adjustments to make duplicated names unique:
 \itemize{
-\item \code{make.names(x, unique = TRUE)} appends a dot followed by a number
+\item \code{make.names(x, unique = TRUE)} appends a dot followed by a number but
+does \strong{not} adjust the first member of a duplicate:\cr
+\code{make.names(c("a", "b", "c", "b", "a"), unique = TRUE)} returns\cr
+\code{c("a", "b", "c", "b.1", "a.1")}
 \item \code{vctrs::vec_as_names(x, repair = "universal")} appends three dots
-followed by a number.
-}
-
-\code{make.names()} does \strong{not} adjust the first instance of a duplicate,
-whereas \code{vctrs::vec_as_names()} \strong{does} adjust it:
-\code{make.names(c("a", "b", "c", "b", "a"), unique = TRUE)} returns
-\code{c("a", "b", "c", "b.1", "a.1")}, whereas
+followed by a number and \strong{does} adjust the first member of a duplicate:\cr
 \code{vctrs::vec_as_names(c("a", "b", "c", "b", "a"), repair = "universal")}
-returns
-\code{c("a...1", "b...2", "c", "b...4", "a...5")}, with \verb{...<number>} indicating
-the position in the vector
+returns\cr\code{c("a...1", "b...2", "c", "b...4", "a...5")}, with \verb{...<number>}
+indicating the position in the vector
+}
 \item adjustments to make \link{reserved} words valid:
 \itemize{
 \item \code{make.names()} appends a dot
@@ -198,10 +195,10 @@ all_names(x = c("e.2", "a.1b", ".TRUE", "..22c", "a...2",
 
 # FALSE: underscores:
 all_names(x = "abc_def", allow_underscore = FALSE)
-all_names(x = "abc_def", allow_underscore = TRUE) # TRUE
+# TRUE because 'allow_underscore' is TRUE
+all_names(x = "abc_def", allow_underscore = TRUE)
 
-# pass names() or colnames() used on an object
-# without (column) names to all_names():
+# FALSE because names() on an object without names returns NULL:
 all_names(x = names(1:3)) # FALSE
 
 all_names(13) # FALSE: 'x' is not a character vector

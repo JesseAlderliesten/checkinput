@@ -117,6 +117,7 @@ do.call(
   rbind,
   lapply(
     list("NULL" = NULL, "TRUE" = TRUE, "1L" = 1L, "1.2" = 1.2,
+         "NA_real_" = NA_real_, "numeric(0)" = numeric(0),
          "complex" = complex(), "character" = character(), "list" = list(),
          "factor" = factor()),
     function(x) {c(class = class(x), mode = mode(x), type = typeof(x))}

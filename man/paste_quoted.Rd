@@ -7,7 +7,7 @@
 paste_quoted(x, collapse = ", ")
 }
 \arguments{
-\item{x}{Dimensionless object to be converted to a single character string.}
+\item{x}{Object to be converted to a single character string.}
 
 \item{collapse}{Non-empty \link[=is_character]{character string} used to separate
 the quoted elements of \code{x}.}
@@ -22,44 +22,62 @@ Quote elements of a vector and concatenate the result to a single character
 string.
 }
 \details{
+\link[=is.list]{Lists}, objects with non-\link{NULL} \link[=dim]{dimensions}, and
+non-\link[=is.vector]{vector} objects are converted to a character vector through
+\code{\link[=as.vector]{as.vector(x = x, mode = "character")}}, with a warning unless
+\code{x} is a \link{factor} and the coercion occurs silently.
+
 Some values are handled specially to print clearer:
 \itemize{
 \item \code{NULL} is returned as \code{"'NULL'"}
-\item non-\code{NULL} zero-length objects are returned as \code{"'<class>(0)'"}, e.g.,
-\code{"'logical(0)'"}
-\item \code{""} is returned as \code{'""'}
+\item non-\code{NULL} zero-length objects are returned as \code{"'<type>(0)'"}, e.g.,
+\code{"'character(0)'"}; for \code{numeric(0)} this is \code{"'double(0)'"} and for
+\code{"factor()"} this is \code{integer(0)}
 \item logical \code{NA} is returned as \code{"'NA'"}
-\item non-logical \code{NA} is returned as \code{"'NA_<class>_'"} (e.g., \code{"'NA_real_'"};
-for \link[=factor]{factors} this is \code{"'NA_character_'"}).
+\item non-logical \code{NA} is returned as \code{"'NA_<type>_'"} (e.g., \code{"'NA_integer_'"};
+for \code{NA_real_} this is \code{"'NA_double_'"} and for \code{NA}s in \link[=factor]{factors}
+this is \code{"'NA_character_'"})
+\item \code{""} is returned as \code{'""'}
 }
 }
 \section{Notes}{
 
-An error is thrown if multiple arguments are provided because then \code{x}
-probably was accidentally not \link[=c]{combined}. For example, the call
-\code{paste_quoted("a", "b")} will return the error \verb{unused argument ("b")}. The
-probably intended call is \code{paste_quoted(c("a", "b"))}, returning \code{"'a', 'b'"}.
-
-\link{names} of \code{x} are dropped by \code{paste_quoted()}, with a
-\link{warning}. Use \code{\link[=unname]{unname()}} on named \code{x} to prevent such warnings
-and use \code{progutils::vect_to_char(x)} for numeric \code{x} to preserve names.
+\link{names} and \link{dimnames} of \code{x} are dropped, with a
+\link{warning} suggesting to use
+\href{https://jessealderliesten.github.io/progutils/reference/vect_to_char.html}{\code{progutils::vect_to_char(x)}}
+to preserve names. Use \code{\link[=unname]{unname()}} on named \code{x} to prevent such warnings.
 }
 
 \examples{
 paste_quoted(c(3, 4)) # "'3', '4'"
+
+# Handling of special values
 paste_quoted(NULL) # "'NULL'"
+paste_quoted(NA_character_) # "'NA_character_'"
+paste_quoted(NA_real_) # "'NA_double_'"
+paste_quoted(numeric(0)) # "'double(0)'"
+
 # Warns about dropping names:
 paste_quoted(c(a = 3, b = 4)) # "'3', '4'"
+
 # separate '3' and '4' by a newline:
-paste_quoted(c(3, 4), collapse = "\n")
+paste_quoted(c(3, 4), collapse = "\n") # "'3'\n'4'"
+
+# data frames and matrices in 'x' lead to warnings about discarding
+# dimnames and using as.vector(x, mode = "character")
+x_df <- data.frame(a = c(3.14, 6.28), b = 1:2)
+paste_quoted(x_df) # "'c(3.14, 6.28)', '1:2'"
+paste_quoted(as.matrix(x_df)) # "'3.14', '6.28', '1', '2'"
 
 }
 \seealso{
-\code{\link[=toString]{toString()}} which is shorthand for \code{paste(x, collapse = ", ")};
 \code{\link{Quotes}} and \code{\link[=sQuote]{sQuote()}} for documentation on quotes;
+\code{\link[=toString]{toString()}} which is shorthand for \code{paste(x, collapse = ", ")};
 \code{\link[=paste0]{paste0()}};
-\code{progutils::unpaste_unquote()} for the approximate opposite of
+\href{https://jessealderliesten.github.io/progutils/reference/unpaste_unquote}{\code{progutils::unpaste_unquote()}}
+for the approximate opposite of
 \code{paste_quoted()};
-\code{progutils::vect_to_char()} to preserve names of numeric \code{x}
+\href{https://jessealderliesten.github.io/progutils/reference/vect_to_char.html}{\code{progutils::vect_to_char(x)}}
+to preserve names and round values of numeric \code{x}
 }
 \concept{functions to modify character vectors}

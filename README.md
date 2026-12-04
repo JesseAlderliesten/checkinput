@@ -93,27 +93,10 @@ try(list_hobbies(name = "", age = -1, hobbies = hobbies_baby))
 #>   is_nonnegative(age) is not TRUE
 ```
 
-## Design choices
-
-The check functions of **checkinput** return either `TRUE` or `FALSE`
-and do **not** throw errors for any input to `x`. Errors **are** thrown
-about invalid input to arguments other than `x`, e.g., when values other
-than `TRUE` or `FALSE` are used for argument `allow_NA`. This is
-explained in the [vignette about design
-choices](https://jessealderliesten.github.io/checkinput/articles/design_choices.html):
-`vignette("design_choices", package = "checkinput")`. That vignette also
-shows how to get a named boolean vector indicating for each element of
-`x` if it is `TRUE` or `FALSE` according to the check functions.
-
-**checkinput** also contains a [vignette about type
-coercion](https://jessealderliesten.github.io/checkinput/articles/type_coercion.html)
-in relation to checking function input:\
-`vignette("type_coercion", package = "checkinput")`.
-
 ## Function overview
 
-The check functions in **checkinput** can be divided into groups based
-on the kind of **input** for which they return `TRUE`:
+**checkinput** contains check functions that can be divided into groups
+based on the kind of **input** to `x` for which they return `TRUE`:
 
 - zero-length values: `is_zerolength()`
 - logical values: `is_logical()`
@@ -122,13 +105,38 @@ on the kind of **input** for which they return `TRUE`:
 - numbers: `is_number()`, `all_numbers()`, `is_nonnegative()`,
   `all_nonnegative()`, `is_positive()`, `is_natural()`, `all_natural()`
 
-Besides these check functions, **checkinput** contains
-utility-functions:
+The check functions return either `TRUE` or `FALSE` and do **not** throw
+errors for any input to `x`. Errors **are** thrown about invalid input
+to other arguments, e.g., when a value other than `TRUE` or `FALSE` is
+used for argument `allow_NA`. In addition, check functions `all_names()`
+and `is_path()` issue warnings when they return `FALSE`, indicating what
+feature of the input led them to return `FALSE`.
+
+**checkinput** also contains utility-functions:
 
 - `make_natural()` which returns a natural number if the input is nearly
   equal to such a number
 - `paste_quoted()` to concatenate input to a character string with
   quoted elements
+
+`make_natural(x)` **does** throw an error if `x` is not a natural number
+according to `is_natural(x)` or `all_natural(x)`. In addition,
+`paste_quoted()` issues a warning if `x` contains names or dimnames, or
+has to be coerced to a character vector.
+
+## Vignettes
+
+**checkinput** contains a [vignette explaining the design
+choices](https://jessealderliesten.github.io/checkinput/articles/design_choices.html),
+which also shows how to get a named boolean vector indicating for each
+element of `x` if it is `TRUE` or `FALSE` according to the check
+functions:\
+`vignette("design_choices", package = "checkinput")`.
+
+**checkinput** also contains a [vignette about type
+coercion](https://jessealderliesten.github.io/checkinput/articles/type_coercion.html)
+in relation to checking function input:\
+`vignette("type_coercion", package = "checkinput")`.
 
 ## License
 
@@ -140,7 +148,7 @@ License](LICENSE.md).
     To cite package 'checkinput' in publications use:
 
       Alderliesten J (2026). _checkinput: Check Function Input_. R package
-      version 1.9.1, <https://github.com/JesseAlderliesten/checkinput>.
+      version 1.10.0, <https://github.com/JesseAlderliesten/checkinput>.
 
     A BibTeX entry for LaTeX users is
 
@@ -148,7 +156,7 @@ License](LICENSE.md).
         title = {checkinput: Check Function Input},
         author = {Jesse Alderliesten},
         year = {2026},
-        note = {R package version 1.9.1},
+        note = {R package version 1.10.0},
         url = {https://github.com/JesseAlderliesten/checkinput},
       }
 
@@ -160,11 +168,11 @@ have suggestions to improve **checkinput**.
 
 ## Similar packages
 
-Functions of **checkinput** use arguments to determine if special values
-like `NA` and zero-length values should be allowed, making them more
-flexible than functions in similar R packages that require different
-functions to include these special values. Nevertheless, the following
-similar packages are worth looking into:
+With the functions of **checkinput** you can use arguments to specify if
+special values like `NA` and zero-length values should be allowed. In
+contrast, functions in similar R packages require different functions to
+include such special values, making them less flexible. Nevertheless,
+the following similar packages are worth looking into:
 
 - [**arkhe**](https://CRAN.R-project.org/package=arkhe): tools for
   cleaning rectangular data
@@ -178,7 +186,7 @@ similar packages are worth looking into:
   function arguments
 - [**erify**](https://CRAN.R-project.org/package=erify): check arguments
   and generate readable error messages
-- [**rlang**](https://rlang.r-lib.org/): Functions for Base Types and
-  Core R and ‘Tidyverse’ Features
-- [**testthat**](https://testthat.r-lib.org/reference/index.html): Unit
-  Testing for R
+- [**rlang**](https://rlang.r-lib.org/): functions for base types and
+  core R and ‘tidyverse’ features
+- [**testthat**](https://testthat.r-lib.org/reference/index.html): unit
+  testing for R

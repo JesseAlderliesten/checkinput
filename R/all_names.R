@@ -15,7 +15,7 @@
 #' all operations on [data frames][data.frame()] will preserve duplicated column
 #' names.
 #'
-#' ## Syntactically valid names
+#' ## Syntactically invalid names
 #' Syntactically invalid names are not allowed by `all_names()` because
 #' operations involving syntactically invalid names might, by definition, give
 #' undocumented results.
@@ -34,7 +34,7 @@
 #' they are not adjusted by [make.names()]: they are [reserved] words.
 #'
 #' Names containing underscores (`_`) are by default **allowed** by `all_names()`
-#' because names containing underscores are not syntactically invalid. However,
+#' because underscores do not make names syntactically invalid. However,
 #' setting `allow_underscore` to `FALSE` to **not** allow such names is useful
 #' to check that names do not contain underscores, for example if several names
 #' will be concatenated to create an ID-tag, separating the names by underscores.
@@ -65,18 +65,15 @@
 #'     even though that practice is not strictly followed in base \R, e.g., in
 #'     the function name [data.frame()].
 #' - adjustments to make duplicated names unique:
-#'   - `make.names(x, unique = TRUE)` appends a dot followed by a number
+#'   - `make.names(x, unique = TRUE)` appends a dot followed by a number but
+#'     does **not** adjust the first member of a duplicate:\cr
+#'     `make.names(c("a", "b", "c", "b", "a"), unique = TRUE)` returns\cr
+#'     `c("a", "b", "c", "b.1", "a.1")`
 #'   - `vctrs::vec_as_names(x, repair = "universal")` appends three dots
-#'     followed by a number.
-#'
-#'   `make.names()` does **not** adjust the first instance of a duplicate,
-#'   whereas `vctrs::vec_as_names()` **does** adjust it:
-#'   `make.names(c("a", "b", "c", "b", "a"), unique = TRUE)` returns
-#'   `c("a", "b", "c", "b.1", "a.1")`, whereas
-#'   `vctrs::vec_as_names(c("a", "b", "c", "b", "a"), repair = "universal")`
-#'   returns
-#'   `c("a...1", "b...2", "c", "b...4", "a...5")`, with `...<number>` indicating
-#'   the position in the vector
+#'     followed by a number and **does** adjust the first member of a duplicate:\cr
+#'     `vctrs::vec_as_names(c("a", "b", "c", "b", "a"), repair = "universal")`
+#'     returns\cr`c("a...1", "b...2", "c", "b...4", "a...5")`, with `...<number>`
+#'     indicating the position in the vector
 #' - adjustments to make [reserved] words valid:
 #'   - `make.names()` appends a dot
 #'   - `vctrs::vec_as_names(x, repair = "universal")` prepends a dot
@@ -178,10 +175,10 @@
 #'
 #' # FALSE: underscores:
 #' all_names(x = "abc_def", allow_underscore = FALSE)
-#' all_names(x = "abc_def", allow_underscore = TRUE) # TRUE
+#' # TRUE because 'allow_underscore' is TRUE
+#' all_names(x = "abc_def", allow_underscore = TRUE)
 #'
-#' # pass names() or colnames() used on an object
-#' # without (column) names to all_names():
+#' # FALSE because names() on an object without names returns NULL:
 #' all_names(x = names(1:3)) # FALSE
 #'
 #' all_names(13) # FALSE: 'x' is not a character vector
@@ -193,27 +190,10 @@ all_names <- function(x, allow_underscore = TRUE) {
   name_x <- deparse1(substitute(x))
   length_name_x <- length(substitute(x))
 
-  # 'NULL' is catched later on with an informative message
-  if(!is.null(x) &&
-     !all_characters(x, allow_empty = TRUE, allow_zerolength = TRUE, allow_NA = TRUE)) {
-    warning("Input to 'x' is not a character vector: ", name_x)
+  # 'NA_character_' and empty strings are catched below as syntactically invalid
+  if(!all_characters(x, allow_empty = TRUE, allow_NA = TRUE)) {
+    warning("Input to 'x' is not a character vector: ", paste_quoted(x))
     return(FALSE)
-  }
-
-  # Notes:
-  # - Checking for zero-length 'x' should be done before removing any invalid
-  #   or suspicious names because that can also lead to zero-length 'x'.
-  warn_text_zerolength <- character(0)
-  if(length(x) == 0L) {
-    if(is.null(x)) {
-      # Catch calls like all_names(colnames(letters[1:3])),
-      # where colnames(letters[1:3]) gives NULL
-      warn_text_zerolength <- paste0(
-        "'x' (", name_x, ") is NULL: did you use names() or colnames() on an",
-        " object without\n(column) names and passed the result to all_names()?")
-    } else {
-      warn_text_zerolength <- "x has length zero but is not NULL"
-    }
   }
 
   bool_dupl <- FALSE
@@ -318,8 +298,6 @@ all_names <- function(x, allow_underscore = TRUE) {
     warn_text <- paste("Names", paste(warn_text, collapse = "; and "))
   }
 
-  warn_text <- paste(c(warn_text_zerolength, warn_text), collapse = " and ")
-
   if(suggest_make_names) {
     note_dots <- paste(c("only dots", "two dots followed by digits")[
       c(any(bool_onlydots), any(bool_patterndots))], collapse = ", or ")
@@ -356,9 +334,9 @@ all_names <- function(x, allow_underscore = TRUE) {
     }
   }
 
-  # Another early return occurs if 'x' is not a character vector and not NULL.
-  if(length(warn_text) > 1L || nchar(warn_text) > 0L) {
-    warning(x = warn_text)
+  # Another early return occurs if 'x' is not a character vector
+  if(length(warn_text) > 0L) {
+    warning(warn_text)
     return(FALSE)
   }
 

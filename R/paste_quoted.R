@@ -3,20 +3,27 @@
 #' Quote elements of a vector and concatenate the result to a single character
 #' string.
 #'
-#' @param x Dimensionless object to be converted to a single character string.
+#' @param x Object to be converted to a single character string.
 #' @param collapse Non-empty [character string][is_character()] used to separate
 #' the quoted elements of `x`.
 #'
 #' @details
+#' [Lists][is.list()], objects with non-[NULL] [dimensions][dim()], and
+#' non-[vector][is.vector()] objects are converted to a character vector through
+#' [`as.vector(x = x, mode = "character")`][as.vector()], with a warning unless
+#' `x` is a [factor] and the coercion occurs silently.
+#'
 #' Some values are handled specially to print clearer:
 #'
 #' - `NULL` is returned as `"'NULL'"`
-#' - non-`NULL` zero-length objects are returned as `"'<class>(0)'"`, e.g.,
-#'   `"'logical(0)'"`
-#' - `""` is returned as `'""'`
+#' - non-`NULL` zero-length objects are returned as `"'<type>(0)'"`, e.g.,
+#'   `"'character(0)'"`; for `numeric(0)` this is `"'double(0)'"` and for
+#'   `"factor()"` this is `integer(0)`
 #' - logical `NA` is returned as `"'NA'"`
-#' - non-logical `NA` is returned as `"'NA_<class>_'"` (e.g., `"'NA_real_'"`;
-#'   for [factors][factor] this is `"'NA_character_'"`).
+#' - non-logical `NA` is returned as `"'NA_<type>_'"` (e.g., `"'NA_integer_'"`;
+#'   for `NA_real_` this is `"'NA_double_'"` and for `NA`s in [factors][factor]
+#'   this is `"'NA_character_'"`)
+#' - `""` is returned as `'""'`
 #'
 #' @returns
 #' A character string consisting of the elements of `x` surrounded by single
@@ -24,63 +31,80 @@
 #' handling of some special values in `x`.
 #'
 #' @section Notes:
-#' An error is thrown if multiple arguments are provided because then `x`
-#' probably was accidentally not [combined][c()]. For example, the call
-#' `paste_quoted("a", "b")` will return the error `unused argument ("b")`. The
-#' probably intended call is `paste_quoted(c("a", "b"))`, returning `"'a', 'b'"`.
-#'
-#' [names][names()] of `x` are dropped by `paste_quoted()`, with a
-#' [warning][warning()]. Use [unname()] on named `x` to prevent such warnings
-#' and use `progutils::vect_to_char(x)` for numeric `x` to preserve names.
+#' [names][names()] and [dimnames][dimnames()] of `x` are dropped, with a
+#' [warning][warning()] suggesting to use
+#' [`progutils::vect_to_char(x)`](
+#' https://jessealderliesten.github.io/progutils/reference/vect_to_char.html)
+#' to preserve names. Use [unname()] on named `x` to prevent such warnings.
 #'
 #' @seealso
-#' [toString()] which is shorthand for `paste(x, collapse = ", ")`;
 #' [`Quotes`] and [sQuote()] for documentation on quotes;
+#' [toString()] which is shorthand for `paste(x, collapse = ", ")`;
 #' [paste0()];
-#' `progutils::unpaste_unquote()` for the approximate opposite of
+#' [`progutils::unpaste_unquote()`](
+#' https://jessealderliesten.github.io/progutils/reference/unpaste_unquote)
+#' for the approximate opposite of
 #' `paste_quoted()`;
-#' `progutils::vect_to_char()` to preserve names of numeric `x`
+#' [`progutils::vect_to_char(x)`](
+#' https://jessealderliesten.github.io/progutils/reference/vect_to_char.html)
+#' to preserve names and round values of numeric `x`
 #'
 #' @family functions to modify character vectors
 #'
 #' @examples
 #' paste_quoted(c(3, 4)) # "'3', '4'"
+#'
+#' # Handling of special values
 #' paste_quoted(NULL) # "'NULL'"
+#' paste_quoted(NA_character_) # "'NA_character_'"
+#' paste_quoted(NA_real_) # "'NA_double_'"
+#' paste_quoted(numeric(0)) # "'double(0)'"
+#'
 #' # Warns about dropping names:
 #' paste_quoted(c(a = 3, b = 4)) # "'3', '4'"
+#'
 #' # separate '3' and '4' by a newline:
-#' paste_quoted(c(3, 4), collapse = "\n")
+#' paste_quoted(c(3, 4), collapse = "\n") # "'3'\n'4'"
+#'
+#' # data frames and matrices in 'x' lead to warnings about discarding
+#' # dimnames and using as.vector(x, mode = "character")
+#' x_df <- data.frame(a = c(3.14, 6.28), b = 1:2)
+#' paste_quoted(x_df) # "'c(3.14, 6.28)', '1:2'"
+#' paste_quoted(as.matrix(x_df)) # "'3.14', '6.28', '1', '2'"
 #'
 #' @export
 paste_quoted <- function(x, collapse = ", ") {
-  stopifnot(!is.list(x), is.null(dim(x)), is_character(collapse))
+  stopifnot(is_character(collapse))
 
-  if(!is.null(names(x))) {
-    warning_text <- "'x' has names, these will be discarded."
-    if(is.numeric(x)) {
-      warning_text <- paste0(warning_text,
-                             "\nUse progutils::vect_to_char() instead of",
-                             " paste_quoted() to preserve names of numeric 'x'.")
-    }
-    warning(warning_text)
-  }
-
-  if(is.factor(x)) {
-    x <- as.character(x)
+  if(!is.null(names(x)) && is.null(dimnames(x))) {
+    warning("'x' has names, these will be discarded. Use",
+            " progutils::vect_to_char(x)\ninstead of",
+            " paste_quoted(x) to preserve names of 'x'.")
   }
 
   if(length(x) == 0L) {
     if(is.null(x)) {
       x <- "NULL"
     } else {
-      x <- paste0(class(x), "(0)")
+      x <- paste0(typeof(x), "(0)")
     }
+  }
+
+  if(is.list(x) || !is.null(dim(x)) || !is.vector(x = x)) {
+    if(!is.null(dimnames(x))) {
+      warning("'x' has dimnames, these will be discarded.")
+    }
+    if(!is.factor(x)) {
+      warning("Used as.vector(x, mode = \"character\") to convert 'x' of type ",
+              typeof(x), " to a vector")
+    }
+    x <- as.vector(x = x, mode = "character")
   }
 
   bool_NA <- is.na(x) & !is.nan(x)
   if(any(bool_NA)) {
     if(!is.logical(x)) {
-      x[bool_NA] <- paste0("NA_", class(x), "_")
+      x[bool_NA] <- paste0("NA_", typeof(x), "_")
     }
   }
 
