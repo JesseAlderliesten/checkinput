@@ -121,7 +121,8 @@ feature of the input led them to return `FALSE`.
 
 `make_natural(x)` **does** throw an error if `x` is not a natural number
 according to `is_natural(x)` or `all_natural(x)`. In addition,
-`paste_quoted()` issues a warning if `x` contains names.
+`paste_quoted()` issues a warning if `x` contains names or dimnames, or
+has to be coerced to a character vector.
 
 ## Vignettes
 
