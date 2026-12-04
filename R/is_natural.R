@@ -71,7 +71,8 @@
 #'
 #' @section Programming Notes:
 #' `make_natural(x, ..., all = FALSE)` and `make_natural(x, ..., all = TRUE)`
-#' throw an error if `x` is not natural according to `is_natural(x, ...)` or
+#' throw an [error][stop()] if `x` is not natural according to
+#' `is_natural(x, ...)` or
 #' `all_natural(x, ...)`, respectively. Therefore, their result can be assigned
 #' to `x` without the need to use [stopifnot()].
 #'

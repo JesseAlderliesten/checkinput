@@ -119,7 +119,8 @@ in some definitions of a natural number. Arguments \code{allow_zerolength},
 \section{Programming Notes}{
 
 \code{make_natural(x, ..., all = FALSE)} and \code{make_natural(x, ..., all = TRUE)}
-throw an error if \code{x} is not natural according to \code{is_natural(x, ...)} or
+throw an \link[=stop]{error} if \code{x} is not natural according to
+\code{is_natural(x, ...)} or
 \code{all_natural(x, ...)}, respectively. Therefore, their result can be assigned
 to \code{x} without the need to use \code{\link[=stopifnot]{stopifnot()}}.
 
