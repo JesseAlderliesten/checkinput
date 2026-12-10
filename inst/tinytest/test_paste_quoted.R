@@ -1,36 +1,55 @@
 #### Create objects to use in tests ####
 list_input <-  list("a", c("a", "b"), c("a", "b", "a"), c(3, 4))
-list_output <- list("'a'", "'a', 'b'", "'a', 'b', 'a'", "'3', '4'")
+list_output <- "'a', 'c(\"a\", \"b\")', 'c(\"a\", \"b\", \"a\")', 'c(3, 4)'"
+list_unnamed_output <- list("'a'", "'a', 'b'", "'a', 'b', 'a'", "'3', '4'")
 list_input_zerolength <- list(NULL, character(0), numeric(0), logical(0), "")
-list_output_zerolength <- list("'NULL'", "'character(0)'", "'double(0)'",
+list_output_zerolength <- list("'NULL'", "'character(0)'", "'numeric(0)'",
                                "'logical(0)'", "'\"\"'")
-x_df <- data.frame(a = c(3.14, 6.28), b = 1:2)
-x_df_out <- "'c(3.14, 6.28)', '1:2'"
+x <- c(a = 3, b = NA)
+x_df <- data.frame(a = c(3.14, 6.28), b = 1:2, row.names = LETTERS[1:2])
+x_df_out <- "'a = c(3.14, 6.28)', 'b = 1:2'"
 x_fact_ind <- c(4:6, 5L)
 x_fact <- as.factor(letters[x_fact_ind])
 x_fact_int <- as.factor(x_fact_ind)
 x_fact_num <- as.factor(x_fact_ind / 16)
+x_list <- list(a = c(A = 3.14, B = 6.28), b = c(C = 1L, D = 2L))
 
 
 #### Test the examples ####
-expect_identical(paste_quoted(c(3, 4), collapse = ", "), "'3', '4'")
-expect_warning(
-  expect_identical(
-    paste_quoted(c(a = 3, b = 4), collapse = ", "),
-    "'3', '4'"),
-  pattern = "'x' has names, these will be discarded. Use progutils::vect_to_char",
-  strict = TRUE, fixed = TRUE)
+expect_identical(paste_quoted(x, collapse = ", "), "'a: 3', 'b: NA_real_'")
+expect_identical(
+  paste_quoted(x, sep = " = ", collapse = "\n"), "'a = 3'\n'b = NA_real_'"
+)
+expect_identical(paste_quoted(x, use_names = FALSE, collapse = ", "),
+                 "'3', 'NA_real_'")
 
 expect_identical(paste_quoted(NULL, collapse = ", "), "'NULL'")
+expect_identical(paste_quoted(logical(0), collapse = ", "), "'logical(0)'")
+expect_identical(paste_quoted(numeric(0), collapse = ", "), "'numeric(0)'")
+expect_identical(paste_quoted(character(0), collapse = ", "), "'character(0)'")
+expect_identical(paste_quoted(NA, collapse = ", "), "'NA'")
+expect_identical(paste_quoted(NA_real_, collapse = ", "), "'NA_real_'")
 expect_identical(paste_quoted(NA_character_, collapse = ", "), "'NA_character_'")
-expect_identical(paste_quoted(NA_real_, collapse = ", "), "'NA_double_'")
-expect_identical(paste_quoted(numeric(0), collapse = ", "), "'double(0)'")
-expect_identical(paste_quoted(c(3, 4), collapse = "\n"), "'3'\n'4'")
 
+expect_message(
+  message(paste_quoted(x_list, collapse = ">", sep = "~")),
+  pattern = "'a = c(\"A~3.14\", \"B~6.28\")'>'b = c(\"C~1\", \"D~2\")'",
+  strict = TRUE, fixed = TRUE
+)
+
+expect_message(
+  message(paste_quoted(x_df, collapse = ">")),
+  pattern = "'a = c(3.14, 6.28)'>'b = 1:2'",
+  strict = TRUE, fixed = TRUE
+)
+
+expect_message(
+  message(paste_quoted(as.matrix(x_df), collapse = ">", sep = "~")),
+  pattern = "'a = c(\"A~3.14\", \"B~6.28\")'>'b = c(\"A~1\", \"B~2\")'",
+  strict = TRUE, fixed = TRUE
+)
 
 #### Test other sections ####
-x <- c("a", "b")
-
 # See also
 expect_identical(toString(x), paste0(x, collapse = ", "))
 
@@ -42,102 +61,135 @@ expect_identical(
 )
 
 #### Tests ####
+expect_identical(
+  paste_quoted(unname(x), collapse = ", "),
+  paste_quoted(x, use_names = FALSE, collapse = ", ")
+)
+expect_identical(paste_quoted(c(3L, NA)), "'3', 'NA_integer_'")
+expect_identical(paste_quoted(c(3, NA)), "'3', 'NA_real_'")
+
+expect_identical(
+  paste_quoted(x = list_input),
+  "'a', 'c(\"a\", \"b\")', 'c(\"a\", \"b\", \"a\")', 'c(3, 4)'"
+)
+
 for(index in seq_along(list_input)) {
-  expect_identical(paste_quoted(x = list_input[[index]], collapse = ", "),
-                   list_output[[index]])
-  expect_identical(paste_quoted(x = factor(list_input[[index]], exclude = NULL),
-                                collapse = ", "),
-                   list_output[[index]])
+  expect_identical(
+    paste_quoted(x = list_input[[index]], collapse = ", "),
+    list_unnamed_output[[index]]
+  )
+  expect_identical(
+    paste_quoted(x = factor(list_input[[index]], exclude = NULL), collapse = ", "),
+    list_unnamed_output[[index]]
+  )
 }
 
 expect_identical(paste_quoted(x = NA, collapse = ", "), "'NA'")
 expect_identical(paste_quoted(x = NA_integer_, collapse = ", "), "'NA_integer_'")
-expect_identical(paste_quoted(x = NA_real_, collapse = ", "), "'NA_double_'")
+expect_identical(paste_quoted(x = NA_real_, collapse = ", "), "'NA_real_'")
 expect_identical(paste_quoted(x = NaN, collapse = ", "), "'NaN'")
-expect_identical(paste_quoted(x = NA_character_, collapse = ", "),
-                 "'NA_character_'")
-expect_identical(paste_quoted(x = factor(NA, exclude = NULL), collapse = ", "),
-                 "'NA_character_'")
+expect_identical(
+  paste_quoted(x = NA_character_, collapse = ", "), "'NA_character_'"
+)
+# Would prefer "'NA_character_'"?
+expect_identical(
+  paste_quoted(x = factor(NA, exclude = NULL), collapse = ", "),
+  "'NA_character_'"
+)
 expect_identical(
   paste_quoted(x = factor(NA_character_, exclude = NULL), collapse = ", "),
-                 "'NA_character_'")
+  "'NA_character_'"
+)
 
 expect_identical(paste_quoted(x = NULL, collapse = ", "), "'NULL'")
-expect_identical(paste_quoted(x = as.factor(NULL), collapse = ", "),
-                 "'integer(0)'")
+expect_identical(
+  paste_quoted(x = as.factor(NULL), collapse = ", "),
+  "'structure(integer(0), levels = character(0), class = \"factor\")'"
+)
 expect_identical(paste_quoted(logical(0), collapse = ", "), "'logical(0)'")
 expect_silent(expect_identical(
   paste_quoted(c("a", "", "c", NA_character_), collapse = ", "),
-                               "'a', '\"\"', 'c', 'NA_character_'"))
+  "'a', '\"\"', 'c', 'NA_character_'"
+))
 
-expect_silent(expect_identical(paste_quoted(x = x_fact, collapse = ", "),
-                               "'d', 'e', 'f', 'e'"))
-expect_silent(expect_identical(paste_quoted(x = x_fact_int, collapse = ", "),
-                               "'4', '5', '6', '5'"))
-expect_silent(expect_identical(paste_quoted(x = x_fact_num, collapse = ", "),
-                               "'0.25', '0.3125', '0.375', '0.3125'"))
-
-expect_error(
-  paste_quoted(3, 4, collapse = ", "),
-  pattern = "unused argument (4)", fixed = TRUE)
-
-expect_error(
-  paste_quoted(c(3, 4), 5:6, collapse = ", "),
-  pattern = "unused argument (5:6)", fixed = TRUE)
-
-expect_error(
-  paste_quoted(c(3, 4), 5:6, 7, collapse = ", "),
-  pattern = "unused arguments (5:6, 7)", fixed = TRUE)
-
-expect_error(
-  paste_quoted(c(3, 4), h = 5, 7, collapse = ", "),
-  pattern = "unused arguments (h = 5, 7)", fixed = TRUE)
+expect_silent(expect_identical(
+  paste_quoted(x = x_fact, collapse = ", "), "'d', 'e', 'f', 'e'"
+))
+expect_silent(expect_identical(
+  paste_quoted(x = x_fact_int, collapse = ", "), "'4', '5', '6', '5'"
+))
+expect_silent(expect_identical(
+  paste_quoted(x = x_fact_num, collapse = ", "),
+  "'0.25', '0.3125', '0.375', '0.3125'"
+))
 
 for(index_NULL in seq_along(list_input_zerolength)) {
   expect_silent(expect_identical(
     paste_quoted(list_input_zerolength[[index_NULL]], collapse = ", "),
-    list_output_zerolength[[index_NULL]]))
+    list_output_zerolength[[index_NULL]]
+  ))
 }
 
 for(x in list(x_df, as.list(x_df))) {
-  expect_warning(
-    expect_identical(paste_quoted(x), x_df_out),
-    pattern = "as.vector(x, mode = \"character\") to convert 'x' of type list",
-    strict = TRUE, fixed = TRUE)
+  expect_silent(expect_identical(paste_quoted(x), x_df_out))
 }
 
-expect_warning(
-  expect_identical(paste_quoted(x_df), x_df_out),
-  pattern = "'x' has dimnames, these will be discarded",
-  strict = TRUE, fixed = TRUE)
+expect_silent(expect_identical(paste_quoted(vector(mode = "list")), "'list()'"))
 
-expect_warning(
-  expect_identical(paste_quoted(as.list(x_df)), x_df_out),
-  pattern = "'x' has names, these will be discarded. Use progutils::vect_to_char(x)",
-  strict = TRUE, fixed = TRUE)
+expect_silent(expect_identical(
+  paste_quoted(as.matrix(x_df)),
+  "'a = c(\"A: 3.14\", \"B: 6.28\")', 'b = c(\"A: 1\", \"B: 2\")'"
+))
 
-expect_silent(expect_identical(paste_quoted(vector(mode = "list")), "'list(0)'"))
+expect_silent(expect_identical(
+  paste_quoted(unname(as.matrix(x_df))),
+  "'c(3.14, 6.28)', 'c(1, 2)'"
+))
 
-expect_warning(
-  expect_identical(paste_quoted(as.matrix(x_df)), "'3.14', '6.28', '1', '2'"),
-  pattern = "'x' has dimnames, these will be discarded.",
-  strict = TRUE, fixed = TRUE)
+expect_silent(expect_identical(
+  paste_quoted(as.matrix(x_df), use_names = FALSE),
+  "'c(3.14, 6.28)', 'c(1, 2)'"
+))
 
-expect_warning(
-  expect_identical(paste_quoted(as.matrix(x_df)), "'3.14', '6.28', '1', '2'"),
-  pattern = "as.vector(x, mode = \"character\") to convert 'x' of type double",
-  strict = TRUE, fixed = TRUE)
+##### Arguments that should result in an error #####
+expect_error(
+  paste_quoted(x, sep = c("a", "b")),
+  pattern = "is_character(sep) is not TRUE", fixed = TRUE)
+
+expect_error(
+  paste_quoted(x, sep = ""),
+  pattern = "is_character(sep) is not TRUE", fixed = TRUE)
+
+expect_error(
+  paste_quoted(x, sep = character(0)),
+  pattern = "is_character(sep) is not TRUE", fixed = TRUE)
+
+expect_error(
+  paste_quoted(c(3, 4), sep = 1),
+  pattern = "is_character(sep) is not TRUE", fixed = TRUE)
 
 expect_error(
   paste_quoted(c(3, 4), collapse = c("a", "b")),
   pattern = "is_character(collapse) is not TRUE", fixed = TRUE)
 
 expect_error(
+  paste_quoted(c(3, 4), collapse = ""),
+  pattern = "is_character(collapse) is not TRUE", fixed = TRUE)
+
+expect_error(
   paste_quoted(c(3, 4), collapse = 1),
   pattern = "is_character(collapse) is not TRUE", fixed = TRUE)
+
+expect_error(
+  paste_quoted(x, use_names = NA),
+  pattern = "is_logical(use_names) is not TRUE", fixed = TRUE)
+
+expect_error(
+  paste_quoted(x, use_names = 1),
+  pattern = "is_logical(use_names) is not TRUE", fixed = TRUE)
 
 
 #### Remove objects used in tests ####
 rm(collapse, index, index_NULL, list_input, list_input_zerolength, list_output,
-   list_output_zerolength, x, x_df, x_df_out, x_fact, x_fact_ind, x_fact_int,
-   x_fact_num)
+   list_output_zerolength, list_unnamed_output, x, x_df, x_df_out, x_fact,
+   x_fact_ind, x_fact_int, x_fact_num, x_list)

@@ -4,80 +4,70 @@
 \alias{paste_quoted}
 \title{Quote and Concatenate to a String}
 \usage{
-paste_quoted(x, collapse = ", ")
+paste_quoted(x, sep = ": ", collapse = ", ", use_names = TRUE)
 }
 \arguments{
-\item{x}{Object to be converted to a single character string.}
+\item{x}{object to be converted to a single character string.}
 
-\item{collapse}{Non-empty \link[=is_character]{character string} used to separate
+\item{sep}{non-empty \link[=is_character]{character string} used to separate the
+names and the values if \code{x} has names and \code{use_names} is \code{TRUE}.}
+
+\item{collapse}{non-empty \link[=is_character]{character string} used to separate
 the quoted elements of \code{x}.}
+
+\item{use_names}{\code{TRUE} or \code{FALSE}: should names and column names be included
+in the returned values? See 'Details'.}
 }
 \value{
 A character string consisting of the elements of \code{x} surrounded by single
-quotes, separated by the string given in \code{collapse}. See 'Details' on the
-handling of some special values in \code{x}.
+quotes, separated by the string given in \code{collapse}.
+
+See 'Details' of \code{\link[=format_to_print]{format_to_print()}} on the modification of some values in
+\code{x} to print them clearer, and on the handling of names and column names.
 }
 \description{
 Quote elements of a vector and concatenate the result to a single character
 string.
 }
-\details{
-\link[=is.list]{Lists}, objects with non-\link{NULL} \link[=dim]{dimensions}, and
-\link[=factor]{factors} are converted to a character vector through
-\code{\link[=as.vector]{as.vector(x = x, mode = "character")}}, with a warning unless
-\code{x} is a \link{factor} and the coercion occurs silently.
-
-Some values are handled specially to print clearer:
-\itemize{
-\item \code{NULL} is returned as \code{"'NULL'"}
-\item non-\code{NULL} zero-length objects are returned as \code{"'<type>(0)'"}, e.g.,
-\code{"'character(0)'"}; for \code{numeric(0)} this is \code{"'double(0)'"} and for
-\code{"factor()"} this is \code{integer(0)}
-\item logical \code{NA} is returned as \code{"'NA'"}
-\item non-logical \code{NA} is returned as \code{"'NA_<type>_'"} (e.g., \code{"'NA_integer_'"};
-for \code{NA_real_} this is \code{"'NA_double_'"} and for \code{NA}s in \link[=factor]{factors}
-this is \code{"'NA_character_'"})
-\item \code{""} is returned as \code{'""'}
-}
-}
-\section{Notes}{
-
-\link{names} and \link{dimnames} of \code{x} are dropped, with a
-\link{warning} suggesting to use
-\href{https://jessealderliesten.github.io/progutils/reference/vect_to_char.html}{\code{progutils::vect_to_char(x)}}
-to preserve names. Use \code{\link[=unname]{unname()}} on named \code{x} to prevent such warnings.
-}
-
 \examples{
-paste_quoted(c(3, 4)) # "'3', '4'"
+x <- c(a = 3, b = NA)
+paste_quoted(x) # "'a: 3', 'b: NA_real_'"
+paste_quoted(x, sep = " = ", collapse = "\n")
+# "'a = 3'\n'b = NA_real_'"
+paste_quoted(x, use_names = FALSE) # "'3', 'NA_real_'"
 
 # Handling of special values
-paste_quoted(NULL) # "'NULL'"
+paste_quoted(NULL) # "'\"NULL\"'"
+paste_quoted(logical(0)) # "'logical(0)'"
+paste_quoted(numeric(0)) # "'numeric(0)'"
+paste_quoted(character(0)) # "'character(0)'"
+paste_quoted(NA) # "'NA'"
+paste_quoted(NA_real_) # "'NA_real_'"
 paste_quoted(NA_character_) # "'NA_character_'"
-paste_quoted(NA_real_) # "'NA_double_'"
-paste_quoted(numeric(0)) # "'double(0)'"
 
-# Warns about dropping names:
-paste_quoted(c(a = 3, b = 4)) # "'3', '4'"
+x_list <- list(a = c(A = 3.14, B = 6.28), b = c(C = 1L, D = 2L))
+message(paste_quoted(x_list, collapse = ">", sep = "~"))
 
-# separate '3' and '4' by a newline:
-paste_quoted(c(3, 4), collapse = "\n") # "'3'\n'4'"
+# Data frames: column names are followed by ' = ',
+# columns are separated by 'collapse',
+# while rownames of data frames are dropped.
+x_df <- data.frame(a = c(3.14, 6.28), b = 1:2,
+                   row.names = LETTERS[1:2])
+message(paste_quoted(x_df, collapse = ">"))
 
-# data frames and matrices in 'x' lead to warnings about discarding
-# dimnames and using as.vector(x, mode = "character")
-x_df <- data.frame(a = c(3.14, 6.28), b = 1:2)
-paste_quoted(x_df) # "'c(3.14, 6.28)', '1:2'"
-paste_quoted(as.matrix(x_df)) # "'3.14', '6.28', '1', '2'"
+# Matrices: column names are followed by ' = ', columns
+# columns are separated by 'collapse', while
+# rownames are separated from the values by 'sep'.
+message(paste_quoted(as.matrix(x_df), collapse = ">", sep = "~"))
 
 }
 \seealso{
-\code{\link{Quotes}} and \code{\link[=sQuote]{sQuote()}} for documentation on quotes;
-\code{\link[=toString]{toString()}} which is shorthand for \code{paste(x, collapse = ", ")};
-\code{\link[=paste0]{paste0()}};
+\code{\link[=format_to_print]{format_to_print()}} used by \code{paste_quoted()};
 \href{https://jessealderliesten.github.io/progutils/reference/unpaste_unquote}{\code{progutils::unpaste_unquote()}}
-for the approximate opposite of
-\code{paste_quoted()};
-\href{https://jessealderliesten.github.io/progutils/reference/vect_to_char.html}{\code{progutils::vect_to_char(x)}}
-to preserve names and round values of numeric \code{x}
+for the approximate opposite of \code{paste_quoted()}
+
+\code{\link[=paste0]{paste0()}}, \code{\link[=toString]{toString()}}, and \href{https://jessealderliesten.github.io/progutils/reference/vect_to_char.html}{\code{progutils::vect_to_char(x)}}
+for other ways of processing values before printing them
+
+\code{\link{Quotes}} and \code{\link[=sQuote]{sQuote()}} for documentation on quotes
 }
-\concept{functions to modify character vectors}
