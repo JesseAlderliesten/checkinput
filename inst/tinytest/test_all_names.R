@@ -9,7 +9,7 @@ x_dupl <- c(".X", "X.", "ab", "a.", "A.X", "X.X")
 x_invld <- c("", x_invld_caught)
 x_invld_empty_q <- "'\"\"' \\(i.e., an empty string)"
 x_invld_mn_made <- make.names(names = x_invld_caught)
-# paste0(paste_quoted(x_invld[-1], collapse = ", "), ", ", x_invld_empty_q)
+# is paste0(paste_quoted(x_invld[-1], collapse = ", "), ", ", x_invld_empty_q)
 x_invld_q <- paste0("'.1a', '_0', '_0A', '_A', '_A0', '1a._', 'for', 'NA',",
                     " 'a-b', 'a1\\$', 'a1._#', 'ab#cd', 'c/d', '\\\"\\\"'",
                     " \\(i.e., an empty string)")
@@ -48,9 +48,9 @@ x_mknm_true_q <- paste_quoted(x_mknm_true, collapse = ", ")
 # Partly from help(vctrs::vec_as_names) and their test suite
 x_mknm_true_vcsnm <- c(
   # or vctrs::vec_as_names(as.character(c(1:3)), repair = "universal")
-  make.names(rep("..", 4L), unique = TRUE)[-1L], # c("...1", "...2", "...3")
+  make.names(rep("..", 4L), unique = TRUE)[-1L], # is c("...1", "...2", "...3")
   # or vctrs::vec_as_names(rep("if", 2L), repair = "universal")
-  make.names(rep("&if<=", 3L), unique = TRUE)[-1L], # c(".if...1", ".if...2")
+  make.names(rep("&if<=", 3L), unique = TRUE)[-1L], # is c(".if...1", ".if...2")
   "a...2", "X...11")
 x_mknm_true_vcsnm_q <- paste_quoted(x_mknm_true_vcsnm, collapse = ", ")
 x_mknm_vcsnm <- "X0...11"

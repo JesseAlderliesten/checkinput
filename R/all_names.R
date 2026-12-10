@@ -27,7 +27,7 @@
 #' names containing accented letters like `é` and letters that are only present
 #' in some alphabets like the German Eszett are allowed by `all_names()` if
 #' these characters are encoded in the used locale. See the 'Programming Notes'
-#' on a stricter check that would not allow these characters.
+#' on a stricter check that would **not** allow these characters.
 #'
 #' Names that consist of only dots, or consist of two dots followed by a number,
 #' are not allowed by `all_names()`, nor by `vctrs::vec_as_names()`, even though
@@ -36,8 +36,9 @@
 #' Names containing underscores (`_`) are by default **allowed** by `all_names()`
 #' because underscores do not make names syntactically invalid. However,
 #' setting `allow_underscore` to `FALSE` to **not** allow such names is useful
-#' to check that names do not contain underscores, for example if several names
-#' will be concatenated to create an ID-tag, separating the names by underscores.
+#' to check that names do not contain underscores, for example before
+#' concatenating several names to create an ID-tag, separating the names by
+#' underscores.
 #'
 #' ## Suspicious names
 #' Suspicious names are not allowed by `all_names()`. A suspicious name is a
