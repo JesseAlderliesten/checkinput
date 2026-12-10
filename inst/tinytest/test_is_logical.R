@@ -6,7 +6,7 @@ false_true <- list(FALSE, TRUE)
 expect_true(is_logical(x = TRUE))
 expect_true(is_logical(x = NA, allow_NA = TRUE))
 
-for(x in list(c(TRUE, TRUE), 1, NA)) {
+for(x in list(c(TRUE, TRUE), 2, NA)) {
   expect_false(is_logical(x = x, allow_NA = FALSE))
 }
 

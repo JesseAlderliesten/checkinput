@@ -177,6 +177,10 @@ is_natural(numeric(0), allow_zerolength = TRUE)  # TRUE
 is_natural(logical(0), allow_zerolength = TRUE)  # FALSE: wrong type
 is_natural(NULL, allow_zerolength = TRUE)        # FALSE: wrong type
 
+# Data frames and matrices return FALSE
+all_natural(data.frame(1:3)) # FALSE
+all_natural(matrix(1:3)) # FALSE
+
 # make_natural()
 make_natural(5 + 1e-9) # 5L
 try(make_natural(5 + 1e-7)) # error: checkinput::is_natural(5 + 1e-07) is not TRUE

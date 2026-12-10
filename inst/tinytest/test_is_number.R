@@ -26,6 +26,9 @@ expect_false(is_number(x = NA_character_, allow_NA = TRUE))
 expect_false(is_number(x = NaN, allow_NA = TRUE, allow_NaN = FALSE))
 expect_true(is_number(x = NaN, allow_NA = FALSE, allow_NaN = TRUE))
 
+expect_false(all_numbers(matrix(2)))
+expect_false(all_numbers(data.frame(2)))
+
 expect_true(is_nonnegative(x = 3))
 expect_true(is_nonnegative(x = 0))
 expect_true(all_nonnegative(x = c(3, 0)))

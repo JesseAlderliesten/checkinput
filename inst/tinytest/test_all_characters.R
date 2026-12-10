@@ -8,11 +8,13 @@ expect_true(all_characters(x = c("a", "b")))
 expect_true(is_character(x = NA_character_, allow_NA = TRUE))
 expect_false(is_character(x = NA, allow_NA = TRUE))
 
-for(x in list(c("a", "b"), 1, NA_character_)) {
+for(x in list(c("a", "b"), 2, NA_character_)) {
   expect_false(is_character(x = x))
 }
 
-expect_false(is_character(x = factor("n")))
+expect_false(is_character(x = factor("a")))
+expect_false(all_characters(x = matrix("a")))
+expect_false(all_characters(x = data.frame("a")))
 
 
 #### Tests ####

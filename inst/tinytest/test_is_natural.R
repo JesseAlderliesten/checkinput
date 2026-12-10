@@ -58,6 +58,9 @@ expect_true(is_natural(numeric(0), allow_zerolength = TRUE))
 expect_false(is_natural(logical(0), allow_zerolength = TRUE))
 expect_false(is_natural(NULL, allow_zerolength = TRUE))
 
+expect_false(all_natural(data.frame(1:3)))
+expect_false(all_natural(matrix(1:3)))
+
 expect_identical(make_natural(5 + 1e-9), 5L)
 expect_error(make_natural(x = 5 + 1e-7),
              pattern = "checkinput::is_natural(5 + 1e-07)", fixed = TRUE)

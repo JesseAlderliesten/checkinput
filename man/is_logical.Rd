@@ -33,8 +33,8 @@ allowed values.
 \examples{
 is_logical(TRUE) # TRUE
 is_logical(c(TRUE, TRUE)) # FALSE: incorrect length
-is_logical(1) # FALSE: incorrect type
-is_logical(NA) # FALSE: default 'allow_NA' is FALSE
+is_logical(2) # FALSE: incorrect type
+is_logical(NA, allow_NA = FALSE) # FALSE
 is_logical(NA, allow_NA = TRUE) # TRUE
 is_logical(NA_character_, allow_NA = TRUE) # FALSE: incorrect type
 is_logical(matrix(TRUE)) # FALSE: has non-NULL dimensions

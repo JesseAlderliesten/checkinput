@@ -49,11 +49,13 @@ returns \code{TRUE} for \code{x} with length larger than zero. Both functions re
 is_character("a") # TRUE
 is_character(c("a", "b")) # FALSE: incorrect length
 all_characters(c("a", "b")) # TRUE
-is_character(1) # FALSE: incorrect type
+is_character(2) # FALSE: incorrect type
 is_character(NA_character_, allow_NA = FALSE) # FALSE
 is_character(NA_character_, allow_NA = TRUE) # TRUE
 is_character(NA, allow_NA = TRUE) # FALSE: incorrect type
-is_character(factor("n")) # FALSE: incorrect type
+is_character(factor("a")) # FALSE: incorrect type
+all_characters(matrix("a")) # FALSE: has non-NULL dimensions
+all_characters(data.frame("a")) # FALSE: has non-NULL dimensions
 
 }
 \seealso{

@@ -1,7 +1,7 @@
 #' Check that x Contains Numbers
 #'
-#' Check that `x` is a vector of the correct length with [numbers][is.numeric()]
-#' of the correct sign.
+#' Check that `x` is a [numeric][is.numeric()] vector of the correct length with
+#' numbers of the correct [sign].
 #'
 #' @inheritParams is_logical x allow_zerolength allow_NA
 #' @param allow_NaN `TRUE` or `FALSE`: allow [`NaN`] in `x`?
@@ -51,16 +51,19 @@
 #' all_numbers(x = c(1, 2)) # TRUE
 #' is_number(x = "a") # FALSE: incorrect type
 #'
-#' is_number(x = numeric(0)) # FALSE: incorrect length
+#' is_number(x = numeric(0), allow_zerolength = FALSE) # FALSE
 #' is_number(x = numeric(0), allow_zerolength = TRUE) # TRUE
 #'
-#' is_number(x = NA_real_) # FALSE
+#' is_number(x = NA_real_, allow_NA = FALSE) # FALSE
 #' is_number(x = NA_real_, allow_NA = TRUE) # TRUE
 #' # FALSE: incorrect type:
 #' is_number(x = NA_character_, allow_NA = TRUE)
 #' # FALSE, need allow_NaN = TRUE to allow NaN:
 #' is_number(x = NaN, allow_NA = TRUE)
 #' is_number(x = NaN, allow_NaN = TRUE) # TRUE
+#'
+#' all_numbers(matrix(2)) # FALSE: has non-NULL dimensions
+#' all_numbers(data.frame(2)) # FALSE: has non-NULL dimensions
 #'
 #' is_nonnegative(x = 3) # TRUE
 #' is_nonnegative(x = 0) # TRUE
