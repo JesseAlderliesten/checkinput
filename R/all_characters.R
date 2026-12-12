@@ -8,7 +8,7 @@
 #'
 #' @details
 #' `is_character()` and `all_characters()` return `TRUE` for empty strings
-#' (`""`) if `allow_empty` is `TRUE`, and for `NA_character_` if `allow_NA` is
+#' (`""`) if `allow_empty` is `TRUE`, and for [`NA_character_`] if `allow_NA` is
 #' `TRUE`. They return `FALSE` for [factor]s, see the last `Example`.
 #'
 #' `is_character()` returns `TRUE` for `x` with length one and `all_characters()`
