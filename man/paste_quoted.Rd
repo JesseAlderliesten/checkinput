@@ -15,8 +15,8 @@ names and the values if \code{x} has names and \code{use_names} is \code{TRUE}.}
 \item{collapse}{non-empty \link[=is_character]{character string} used to separate
 the quoted elements of \code{x}.}
 
-\item{use_names}{\code{TRUE} or \code{FALSE}: should names and column names be included
-in the returned values? See 'Details'.}
+\item{use_names}{\code{TRUE} or \code{FALSE}: should names be included in the returned
+values? See 'Details'.}
 }
 \value{
 A character string consisting of the elements of \code{x} surrounded by single

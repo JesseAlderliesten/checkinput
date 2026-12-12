@@ -12,33 +12,36 @@ format_to_print(x, sep = ": ", use_names = TRUE)
 \item{sep}{non-empty \link[=is_character]{character string} used to separate the
 names and the values if \code{x} has names and \code{use_names} is \code{TRUE}.}
 
-\item{use_names}{\code{TRUE} or \code{FALSE}: should names and column names be included
-in the returned values? See 'Details'.}
+\item{use_names}{\code{TRUE} or \code{FALSE}: should names be included in the returned
+values? See 'Details'.}
 }
 \value{
-\code{x}, possibly coerced to a character vector of class \link{noquote} with modified
+\code{x} of class \link{noquote}, possibly coerced to a character vector with modified
 elements to print them clearer in messages.
 }
 \description{
 Format Values to Print Clearer
 }
 \details{
-If \code{use_names} is \code{TRUE}, \link[=is.list]{list}-elements, column names of
-\link[=data.frame]{data frames}, and column names of \link[=matrix]{matrices} are
-followed by \code{=}, while other names of \code{x} and row names of \link[=matrix]{matrices}
-(but not of data frames, those are dropped) are separated from the values in
-\code{x} by \code{sep}.
+\code{x} is returned as an object of class \code{\link{noquote}} which does \strong{not} show
+quotes when \link[=print]{printed} but retains the original \link{type} of \code{x}.
+
+If \code{use_names} is \code{TRUE}, \link{names} of \link{list}-elements and
+\link[=colnames]{column names} of \link[=data.frame]{data frames} and
+\link[=matrix]{matrices} are followed by \code{=}, while other names of \code{x} and
+\link[=rownames]{row names} of matrices (but not of data frames, those are
+dropped) are separated from the values in \code{x} by the \code{sep}.
 
 Empty quotes (\code{""}), zero-length objects, and \code{\link{NA}}s (but not \code{\link{NaN}}s) are
 modified to show which kind of object is involved when used in
 \link[=message]{messages}, \link[=warning]{warnings}, or \link[=stop]{error messages},
 instead of showing an empty line for empty quotes or zero-length objects, or
-showing \code{NA} for any type of \code{NA}. These modifications return \code{x} as a
-\code{\link[=noquote]{noquote()}} object which does \strong{not} show quotes when printed.
+showing \code{NA} for any type of \code{NA}.
 
-\link[=factor]{Factors} are coerced to vectors through \code{\link[=as.vector]{as.vector()}}, which might
-lead to \strong{wrong} type of zero-length objects and \code{NA}s, see the examples.
-The handling of factors \strong{might change} in future releases.
+\link[=factor]{Factors} are coerced to character vectors through \code{\link[=as.character]{as.character()}}
+before being handled, which might lead to \strong{wrong} type of zero-length
+objects and \code{NA}s, see the examples. The handling of factors \strong{might change}
+in future releases.
 }
 \examples{
 x <- c(a = 3, b = NA)

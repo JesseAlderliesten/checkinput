@@ -3,29 +3,32 @@
 #' @param x object to format
 #' @param sep non-empty [character string][is_character()] used to separate the
 #' names and the values if `x` has names and `use_names` is `TRUE`.
-#' @param use_names `TRUE` or `FALSE`: should names and column names be included
-#' in the returned values? See 'Details'.
+#' @param use_names `TRUE` or `FALSE`: should names be included in the returned
+#' values? See 'Details'.
 #'
 #' @details
-#' If `use_names` is `TRUE`, [list][is.list()]-elements, column names of
-#' [data frames][data.frame()], and column names of [matrices][matrix()] are
-#' followed by `=`, while other names of `x` and row names of [matrices][matrix()]
-#' (but not of data frames, those are dropped) are separated from the values in
-#' `x` by `sep`.
+#' `x` is returned as an object of class [`noquote`] which does **not** show
+#' quotes when [printed][print()] but retains the original [type] of `x`.
+#'
+#' If `use_names` is `TRUE`, [names] of [list]-elements and
+#' [column names][colnames] of [data frames][data.frame()] and
+#' [matrices][matrix()] are followed by `=`, while other names of `x` and
+#' [row names][rownames()] of matrices (but not of data frames, those are
+#' dropped) are separated from the values in `x` by the `sep`.
 #'
 #' Empty quotes (`""`), zero-length objects, and [`NA`]s (but not [`NaN`]s) are
 #' modified to show which kind of object is involved when used in
 #' [messages][message()], [warnings][warning()], or [error messages][stop()],
 #' instead of showing an empty line for empty quotes or zero-length objects, or
-#' showing `NA` for any type of `NA`. These modifications return `x` as a
-#' [noquote()] object which does **not** show quotes when printed.
+#' showing `NA` for any type of `NA`.
 #'
-#' [Factors][factor()] are coerced to vectors through [as.vector()], which might
-#' lead to **wrong** type of zero-length objects and `NA`s, see the examples.
-#' The handling of factors **might change** in future releases.
+#' [Factors][factor()] are coerced to character vectors through [as.character()]
+#' before being handled, which might lead to **wrong** type of zero-length
+#' objects and `NA`s, see the examples. The handling of factors **might change**
+#' in future releases.
 #'
 #' @returns
-#' `x`, possibly coerced to a character vector of class [noquote] with modified
+#' `x` of class [noquote], possibly coerced to a character vector with modified
 #' elements to print them clearer in messages.
 #'
 #' @seealso
@@ -96,8 +99,7 @@ format_to_print <- function(x, sep = ": ", use_names = TRUE) {
 
   if(is_zerolength(x)) {
     if(is.null(x)) {
-      # To prevent the error:
-      # 'attempt to set an attribute on NULL'
+      # To prevent the error: 'attempt to set an attribute on NULL'
       return(noquote("NULL"))
     }
     return(noquote(deparse(x)))
@@ -124,7 +126,7 @@ format_to_print <- function(x, sep = ": ", use_names = TRUE) {
     # invalid factor level, NA generated' in the assignment 'x[bool_NA] <- ...'
     # later on for factors with 'NA' in its values but not in its levels, e.g.,
     # when 'x <- addNA(x)' was not called.
-    x <- as.vector(x)
+    x <- as.character(x)
   }
 
   if(is.double(x)) {
@@ -134,15 +136,13 @@ format_to_print <- function(x, sep = ": ", use_names = TRUE) {
   }
 
   if(any(bool_NA)) {
-    x[bool_NA] <- switch(
-      typeof(x),
-      "logical" = noquote("NA"),
-      "double" = noquote("NA_real_"),
-      noquote(paste0("NA_", typeof(x), "_"))
+    x[bool_NA] <- switch(typeof(x),
+                         "logical" = "NA",
+                         "double" = "NA_real_",
+                         paste0("NA_", typeof(x), "_")
     )
   }
 
-  # To do: should this be adjusted now that x is of class 'noquote'?
   if(is.character(x)) {
     bool_zchar <- !nzchar(x)
     if(any(bool_zchar)) {
