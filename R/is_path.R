@@ -160,8 +160,7 @@
 #' @export
 is_path <- function(x, require_sep = TRUE) {
   stopifnot(is_logical(require_sep))
-  arg_deparsed <- deparse1(substitute(x))
-  arg_name <- paste_quoted(arg_deparsed)
+  arg_name <- paste_quoted(deparse1(substitute(x)))
 
   if(!is_character(x)) {
     warning(arg_name,
