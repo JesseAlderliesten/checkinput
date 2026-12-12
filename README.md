@@ -116,6 +116,7 @@ feature of the input led them to return `FALSE`.
 
 - `make_natural()` which returns a natural number if the input is nearly
   equal to such a number
+- `format_to_print()` to format values to print clearer
 - `paste_quoted()` to concatenate input to a character string with
   quoted elements
 
