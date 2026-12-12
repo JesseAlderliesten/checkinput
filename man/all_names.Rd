@@ -2,90 +2,83 @@
 % Please edit documentation in R/all_names.R
 \name{all_names}
 \alias{all_names}
-\title{Check that x Contains Syntactically Valid, Unadjusted Names}
+\title{Check that x Contains Unique, Syntactically Valid, Unadjusted Names}
 \usage{
-all_names(x, allow_underscore = TRUE)
+all_names(x)
 }
 \arguments{
 \item{x}{object to check.}
-
-\item{allow_underscore}{\code{TRUE} or \code{FALSE}: allow underscores?}
 }
 \value{
 \code{TRUE} or \code{FALSE}, indicating if \code{x} is a character vector that consists of
-unique, syntactically valid names that do \strong{not} consist of only dots or of
-two dots followed by a number, and do \strong{not} suggest they were adjusted or
-automatically created.
+unique, syntactically valid names that do \strong{not} suggest they were adjusted
+or automatically created.
 }
 \description{
-Check that \code{x} is a \link[=is.character]{character vector} with
-\link[=make.unique]{unique}, syntactically valid names that do not suggest they
-were adjusted or automatically created.
+Check that \code{x} is a character vector with unique, syntactically valid names
+that do not suggest they were adjusted or automatically created.
 }
 \details{
-\subsection{Duplicated names}{
+\subsection{Character}{
 
-\link[=duplicated]{Duplicated} names are not allowed by \code{all_names()} because \R
-functions are not guaranteed to handle such names correctly. For example, not
-all operations on \link[=data.frame]{data frames} will preserve duplicated column
+\code{x} should be a \link[=is.character]{character vector}: otherwise the names are
+not syntactically valid.
+}
+
+\subsection{Unique names}{
+
+The names in \code{x} should be unique (see \code{\link[=make.unique]{make.unique()}}): \R functions are not
+guaranteed to handle non-unique names correctly. For example, not all
+operations on \link[=data.frame]{data frames} will preserve duplicated column
 names.
 }
 
-\subsection{Syntactically invalid names}{
+\subsection{Syntactically valid names}{
 
-Syntactically invalid names are not allowed by \code{all_names()} because
-operations involving syntactically invalid names might, by definition, give
-undocumented results.
+The names in \code{x} should be \link[=make.names]{syntactically valid}: operations
+involving syntactically invalid names might, by definition, give undocumented
+results.
 
-\link[=make.names]{Syntactically valid} names only consist of letters, numbers,
-dots and underscores; start with a letter, or with a dot not followed by a
-number; and are not \link{reserved} words such as \code{\link{for}} or \code{\link{NA}}. The
-definition of \strong{letter} depends on the current \link[=locales]{locale}, such that
-names containing accented letters like \code{é} and letters that are only present
-in some alphabets like the German Eszett are allowed by \code{all_names()} if
-these characters are encoded in the used locale. See the 'Programming Notes'
-on a stricter check that would \strong{not} allow these characters.
-
-Names that consist of only dots, or consist of two dots followed by a number,
-are not allowed by \code{all_names()}, nor by \code{vctrs::vec_as_names()}, even though
-they are not adjusted by \code{\link[=make.names]{make.names()}}: they are \link{reserved} words.
-
-Names containing underscores (\verb{_}) are by default \strong{allowed} by \code{all_names()}
-because underscores do not make names syntactically invalid. However,
-setting \code{allow_underscore} to \code{FALSE} to \strong{not} allow such names is useful
-to check that names do not contain underscores, for example before
-concatenating several names to create an ID-tag, separating the names by
-underscores.
+Syntactically valid names only consist of letters, numbers, dots and
+underscores; start with a letter, or with a dot not followed by a number; and
+are \strong{not} \link{reserved} words such as \code{\link{for}}, \code{\link{NA}}, only dots, or two dots
+followed by a number (the latter two are \strong{not} adjusted by \code{\link[=make.names]{make.names()}}).
+The definition of \strong{letter} depends on the used \link[=locales]{locale}, such that
+accented letters like \code{é} and letters like the German Eszett, that is only
+present in some alphabets, are allowed by \code{all_names()} if they are encoded
+in the used locale. See the 'Programming Notes' on a stricter check
+that would \strong{not} allow these characters to make a locale-independent check.
 }
 
-\subsection{Suspicious names}{
+\subsection{Unsuspicious names}{
 
-Suspicious names are not allowed by \code{all_names()}. A suspicious name is a
-syntactically valid name that contains a pattern suggesting it originally was
-syntactically invalid or not unique and has been \strong{adjusted} into a
-\link[=make.unique]{unique}, syntactically valid, name. Such adjustments usually
-occur silently, for example when data is read into \R, such that it should
-\strong{not} be assumed that column names after reading data into \R are the same
-as the column names before reading data into \R. The identification of
-suspicious names is partly based on the assumption that names originally did
-not contain dots, see the first item in the list below.
+Names in \code{x} should not be suspicious: suspicious names might have arisen
+from names have silently been adjusted, for example when data was read into
+\R.
 
-\code{all_names()} \strong{tries} to recognise adjustments made by \code{\link[=make.names]{make.names()}},
-which is used by \code{\link[=data.frame]{data.frame()}}, \code{\link[utils:read.csv]{utils::read.csv()}}, and
-\code{data.table::fread(x, header = TRUE, check.names = TRUE)}; and adjustments
-made by \code{vctrs::vec_as_names(x, repair = "universal")}, which is used
-throughout the \href{https://tidyverse.org/}{tidyverse}:
+A suspicious name is a syntactically valid name that contains a pattern
+suggesting it originally was not unique or not syntactically valid and has
+been \strong{adjusted} into a \link[=make.unique]{unique} syntactically valid name.
+
+\code{all_names()} \strong{tries} to recognise suspicious names that have been adjusted
+by \code{\link[=make.names]{make.names()}}, which is used by \code{\link[=data.frame]{data.frame()}}, \code{\link[utils:read.csv]{utils::read.csv()}}, and
+\code{data.table::fread(x, header = TRUE, check.names = TRUE)}; and suspicious
+names that have been adjusted by made by
+\code{vctrs::vec_as_names(x, repair = "universal")} which is used throughout the
+\href{https://tidyverse.org/}{tidyverse}. Recognition of suspicious names is
+partly based on the assumption that names originally did not contain any
+dots, see the first item in the list below.
 \itemize{
 \item adjustments to replace invalid characters (i.e., characters that are not a
 letter, number, dot or underscore):
 \itemize{
 \item \code{make.names()} and \code{vctrs::vec_as_names(x, repair = "universal")} replace
 such characters with a dot. Their identification by \code{all_names()} is
-based on the assumption that names originally did \strong{not} contain dots,
-which is good practice preventing names containing a dot from being
+based on the assumption that names originally did \strong{not} contain any
+dots, which is good practice preventing names containing a dot from being
 confused with \link[=UseMethod]{methods} used on \link[=is.object]{classed objects},
-even though that practice is not strictly followed in base \R, e.g., in
-the function name \code{\link[=data.frame]{data.frame()}}.
+even though that practice is not strictly followed in base \R, e.g., as
+shown by the function name \code{\link[=data.frame]{data.frame()}}.
 }
 \item adjustments to make duplicated names unique:
 \itemize{
@@ -96,8 +89,8 @@ does \strong{not} adjust the first member of a duplicate:\cr
 \item \code{vctrs::vec_as_names(x, repair = "universal")} appends three dots
 followed by a number and \strong{does} adjust the first member of a duplicate:\cr
 \code{vctrs::vec_as_names(c("a", "b", "c", "b", "a"), repair = "universal")}
-returns\cr\code{c("a...1", "b...2", "c", "b...4", "a...5")}, with \verb{...<number>}
-indicating the position in the vector
+returns\cr\code{c("a...1", "b...2", "c", "b...4", "a...5")}, with the added
+number indicating the position in the vector
 }
 \item adjustments to make \link{reserved} words valid:
 \itemize{
@@ -121,7 +114,7 @@ for unnamed columns if the names were syntactically invalid and therefore
 got \code{X} put in front of them.
 }
 
-It is \strong{not} checked if a complete sequence of suspicious names is
+It is \strong{not} required that a complete sequence of suspicious names is
 present, e.g., \code{V3} will be flagged as suspicious even if \code{V1} and \code{V2} are
 absent.
 }
@@ -129,19 +122,22 @@ absent.
 }
 \section{Programming Notes}{
 
-\subsection{regex patterns}{
+\subsection{Regular expressions}{
 
-The patterns used to identify suspicious names are created using
-\link[base:regex]{regular expressions} with the following elements:
+The \link[base:regex]{regular expressions} used to identify suspicious names are
+created using the following elements:
 \itemize{
-\item require a pattern to start at the beginning of a string (\code{^}) or reach the
-end of a string (\code{$})
-\item specify characters that should be present: a dot (\verb{\\\\.} or, if \code{fixed} is
-\code{TRUE}, \code{.}), an underscore (\verb{_}), any digit (\verb{[0-9]}), digits one to nine
-(\verb{[1-9]}), characters \code{V} or \code{X})
-\item indicate presence: present zero or more times (\code{*}); present one or more
-times (\code{+})
+\item \code{^} and \code{$} to require a pattern to start at the beginning of a string or
+reach the end of a string, respectively
+\item \code{*} or \code{+} to indicate the preceding symbol should be present zero or more
+times, or one or more times, respectively
+\item specify characters that should be present: a dot (\verb{[.]}, \verb{\\\\.} or, if
+\code{fixed} is \code{TRUE}, \code{.}), any digit (\verb{[0-9]}), digits one to nine (\verb{[1-9]}),
+characters \code{V} or \code{X}
 }
+
+For example, a check that \code{x} contains only letters, numbers, dots and
+underscores could be written as \code{grepl(pattern = "^[[:alnum:]._]+$", x = x)}.
 
 Multiple patterns can be combined using \code{|}, the normal operator indicating
 \link[=|]{logical OR}.
@@ -149,16 +145,17 @@ Multiple patterns can be combined using \code{|}, the normal operator indicating
 
 \subsection{Locales}{
 
-A conservative check for names that are \link[=make.names]{syntactically valid} on
-all locales would
+A conservative check for names that are \link[=make.names]{syntactically valid}
+on all locales would
 \href{https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html#tag_03_265}{only allow}
-digits, unaccented letters from the
+unaccented letters from the
 \href{https://en.wikipedia.org/wiki/ISO_basic_Latin_alphabet}{basic Latin alphabet},
-dots and underscores.
+digits, dots and underscores.
 Implementations of such a conservative check should use a literal string like
-\verb{[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz]} instead of
-shorthands like \verb{[:alnum:]} or \verb{[0-9A-Za-z]} that also depend on the locale,
-see the section 'Extended Regular Expressions' in \link{regex}.
+\verb{[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz._]} instead
+of named character classes like \verb{[:alnum:]._} or \verb{[0-9A-Za-z._]} that also
+depend on the locale, see the section 'Extended Regular Expressions' in
+\link{regex}.
 
 See \link{Encoding}, \link{locales}, \code{\link[=validUTF8]{validUTF8()}}, section 'Details' of
 \code{help("Comparison")}, section
@@ -166,19 +163,21 @@ See \link{Encoding}, \link{locales}, \code{\link[=validUTF8]{validUTF8()}}, sect
 in the 'R Installation and Administration manual', and the Wikipedia articles
 about \href{https://en.wikipedia.org/wiki/ASCII}{ASCII} and
 \href{https://en.wikipedia.org/wiki/UTF-8}{UTF-8} for background on encodings and
-character sets; and \code{\link[=iconv]{iconv()}} on conversions between encodings.
+character sets; and \link{regex} about regular expressions.
 
-See
-package \href{https://CRAN.R-project.org/package=stringi}{\strong{stringi}} that
-provides facilities to process character strings;
-\code{tools::showNonASCII()} to show non-ASCII bytes;
-and \code{janitor::make_clean_names()} to transliterate non-ASCII characters.
+See \code{\link[=iconv]{iconv()}} on conversions between encodings;
+package \href{https://CRAN.R-project.org/package=stringi}{\strong{stringi}} for
+facilities to process character strings;
+\code{tools::showNonASCII()} to show non-ASCII bytes; and
+\href{https://sfirke.github.io/janitor/reference/make_clean_names.html}{\code{janitor::make_clean_names()}}
+to transliterate non-ASCII characters.
 }
 }
 
 \examples{
-all_names(x = c("a", "b2a")) # TRUE
-all_names(x = c("a", "b2a", "a")) # FALSE: duplicated name
+valid_names <- c("a", "b2a")
+all_names(x = valid_names) # TRUE
+all_names(x = c(valid_names, valid_names[1L])) # FALSE: duplicated name
 
 invalid_names <- c("a", "ab#cd", "", "for", "..", "..23")
 # Syntactically invalid names: the character '#' makes names
@@ -190,17 +189,14 @@ all_names(x = invalid_names) # FALSE
 # (but make.names() does not adjust ".." or "..23"):
 all_names(x = make.names(invalid_names)) # FALSE
 
-# FALSE: suspicious names
+# Suspicious names generate FALSE:
 all_names(x = c("e.2", "a.1b", ".TRUE", "..22c", "a...2",
                 "V3", "X.2", "X0...11", "X0.3", "X3"))
 
-# FALSE: underscores:
-all_names(x = "abc_def", allow_underscore = FALSE)
-# TRUE because 'allow_underscore' is TRUE
-all_names(x = "abc_def", allow_underscore = TRUE)
+all_names(x = "abc_def") # TRUE: 'all_names()' allows underscores
 
 # FALSE because names() on an object without names returns NULL:
-all_names(x = names(1:3)) # FALSE
+all_names(x = names(1:3))
 
 all_names(13) # FALSE: 'x' is not a character vector
 
@@ -210,9 +206,13 @@ Section 'Details' of \code{\link[=make.names]{make.names()}}, section 'Names and
 \code{\link[=Quotes]{Quotes()}}, and the \href{https://CRAN.R-project.org/doc/manuals/R-FAQ.html#What-are-valid-names_003f}{\R FAQ about valid names}
 on the syntactical validity of names.
 
-\code{\link[=names]{names()}} to get or set object names; \code{janitor::make_clean_names()} to adjust
-names; \code{rlang::names_inform_repair()} for a method to report name changes if
-old and new names are provided.
+\link{Reserved} for the reserved words in \R that are not allowed as names.
+
+\code{\link[=names]{names()}} to get or set object names; \code{\link[=make.unique]{make.unique()}} to make unique names;
+\href{https://sfirke.github.io/janitor/reference/make_clean_names.html}{\code{janitor::make_clean_names()}}
+to adjust names;
+\href{https://rlang.r-lib.org/reference/names_inform_repair.html}{\code{rlang::names_inform_repair()}}
+for a method to report name changes if old and new names are provided.
 
 Other collections of checks on type and length:
 \code{\link[=all_characters]{all_characters()}},

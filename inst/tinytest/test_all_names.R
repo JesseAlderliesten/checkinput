@@ -1,5 +1,6 @@
 #### Create objects to use in tests ####
 ##### Sets #####
+y <- "b#"
 x_invld_caught <- c(
   ".1a", "_0", "_0A", "_A", "_A0", "1a._", # invalid start
   "for", "NA", # reserved words
@@ -7,14 +8,13 @@ x_invld_caught <- c(
 x_csv_df <- c("V1", "V234")
 x_dupl <- c(".X", "X.", "ab", "a.", "A.X", "X.X")
 x_invld <- c("", x_invld_caught)
-x_invld_empty_q <- "'\"\"' \\(i.e., an empty string)"
 x_invld_mn_made <- make.names(names = x_invld_caught)
-# is paste0(paste_quoted(x_invld[-1], collapse = ", "), ", ", x_invld_empty_q)
-x_invld_q <- paste0("'.1a', '_0', '_0A', '_A', '_A0', '1a._', 'for', 'NA',",
-                    " 'a-b', 'a1\\$', 'a1._#', 'ab#cd', 'c/d', '\\\"\\\"'",
-                    " \\(i.e., an empty string)")
+# is paste0(paste_quoted(x_invld[-1], collapse = ", "), ", ", "'\"\"'")
+x_invld_q <- paste0("'\"\"', '.1a', '_0', '_0A', '_A', '_A0', '1a._', 'for',",
+                    " 'NA', 'a-b', 'a1\\$', 'a1._#', 'ab#cd', 'c/d'")
 
-# Output of vctrs::vec_as_names(names = x_invld_caught, repair = "universal_quiet")
+# Output of
+# vctrs::vec_as_names(names = x_invld_caught, repair = "universal_quiet")
 x_invld_vcsnm_repaired <- c("..1a", "._0", "._0A", "._A", "._A0", "..1a._",
                             ".for", ".NA", "a.b", "a1.", "a1._.", "ab.cd", "c.d")
 x_mknm <- c(
@@ -43,7 +43,7 @@ x_mknm_false <- make.names(
 # "a..1", "a..2", "A.X.1", "A.X.2", "X.X.1", "X.X.2", "Xa.1", "Xa.2")
 x_mknm_true <- make.names(names = rep(x = x_dupl, each = 3L), unique = TRUE)
 x_mknm_true <- c(make.names(rep(TRUE, 2L), unique = TRUE)[-1L],
-              x_mknm_true[!(x_mknm_true %in% x_dupl)], "c..1", "c..314")
+                 x_mknm_true[!(x_mknm_true %in% x_dupl)], "c..1", "c..314")
 x_mknm_true_q <- paste_quoted(x_mknm_true, collapse = ", ")
 # Partly from help(vctrs::vec_as_names) and their test suite
 x_mknm_true_vcsnm <- c(
@@ -73,43 +73,36 @@ x_vld_undersc <- c("g_hi", "V_", "V0_3", "V1V_", "V2_34V", "VV_1", "VV_234")
 ##### Messages and warnings #####
 use_mknm <- ".\nUse '.+ <- make.names\\(.+, unique = TRUE)"
 use_mknm_mult <- ".\nUse 'make.names\\(.+, unique = TRUE)"
-use_mknm_undersc <- paste0(
-  ".\nUse '.+ <- make.names\\(.+, unique = TRUE, allow_ = FALSE)' to create",
-  " unique,\nsyntactically valid names without underscores")
-use_mknm_undersc_mult <- paste0(
-  ".\nUse 'make.names\\(.+, unique = TRUE, allow_ = FALSE)' to create",
-  " unique,\nsyntactically valid names without underscores")
-warn_dots <- "consist of only dots, which is a reserved word: "
-warn_dots_pattern <- paste0("consist of two dots followed by digits, which is",
-                            " a reserved word: ")
-warn_dupl <- "are duplicated: "
+warn_dots <- paste0("consist of only dots or of two dots followed by a number,",
+                    " which are reserved words: ")
+warn_dupl <- "occur more than once: "
 warn_suspicious <- "Names are suspicious: "
 warn_syntax <- "are syntactically invalid: "
-warn_undersc <- paste0("contain underscores \\(which are not allowed if",
-                       " 'allow_underscore' is FALSE):\n")
 note_mknm_dots <- paste0("\n\\(it does not adjust names that consist of only",
-                         " dots, or two dots followed by digits)")
+                         " dots or of two dots followed by a number)")
 
 
 #### Test the examples ####
-expect_true(all_names(x = c("a", "b2a"), allow_underscore = TRUE))
+valid_names <- c("a", "b2a")
+expect_true(all_names(x = valid_names))
 expect_warning(
-  expect_false(all_names(x = c("a", "b2a", "a"), allow_underscore = TRUE)),
-  pattern = paste0(warn_dupl, "'a'", use_mknm_mult), strict = TRUE, fixed = FALSE)
+  expect_false(all_names(x = c(valid_names, valid_names[1L]))),
+  pattern = paste0(warn_dupl, "'a'", use_mknm_mult),
+  strict = TRUE, fixed = FALSE)
 
 invalid_names <- c("a", "ab#cd", "", "for", "..", "..23")
 expect_warning(
-  expect_false(all_names(x = invalid_names, allow_underscore = TRUE)),
+  expect_false(all_names(x = invalid_names)),
   pattern = paste0(
-    "Names are syntactically invalid: 'ab#cd', 'for', ", x_invld_empty_q,
-    "; and ", warn_dots, "'..'; and ", warn_dots_pattern, "'..23'", use_mknm,
+    "Names are syntactically invalid: 'ab#cd', '\"\"', 'for'; and ",
+    warn_dots, "'..', '..23'", use_mknm,
     "' to create unique, syntactically valid names", note_mknm_dots),
   strict = TRUE, fixed = FALSE)
 
 expect_warning(
   expect_false(all_names(x = make.names(invalid_names))),
-  pattern = paste0(warn_dots, "'..'; and ", warn_dots_pattern,
-                   "'..23'; and are suspicious: 'ab.cd', 'X', 'for.'"),
+  pattern = paste0(warn_dots,
+                   "'..', '..23'; and are suspicious: 'ab.cd', 'X', 'for.'"),
   strict = TRUE, fixed = FALSE)
 
 x_susp_example <- c("e.2", "a.1b", ".TRUE", "..22c", "a...2",
@@ -120,11 +113,7 @@ expect_warning(
                    paste_quoted(x_susp_example, collapse = ", ")),
   strict = TRUE, fixed = TRUE)
 
-expect_warning(
-  expect_false(all_names(x = "abc_def", allow_underscore = FALSE)),
-  pattern = paste0("Names ", warn_undersc, "'abc_def'", use_mknm_undersc),
-  strict = TRUE, fixed = FALSE)
-expect_true(all_names(x = "abc_def", allow_underscore = TRUE))
+expect_silent(expect_true(all_names(x = "abc_def")))
 
 expect_warning(
   expect_false(all_names(x = names(1:3))),
@@ -157,7 +146,7 @@ expect_silent(expect_identical(make.names(x_susp_undersc), x_susp_undersc))
 # suspicious names
 expect_warning(
   expect_false(all_names("..")),
-  pattern = paste0(warn_dots, "'..'"), strict = TRUE, fixed = TRUE)
+  pattern = paste0("^Names ", warn_dots, "'..'!$"), strict = TRUE)
 
 # Catch using a dot (i.e., 'any character') instead of a literal dot to create
 # bool_susp_csv
@@ -205,52 +194,40 @@ expect_warning(
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = c(x_invld, x_invld[c(2, 3)]),
-                         allow_underscore = TRUE)),
+  expect_false(all_names(x = c(x_invld, x_invld[c(2, 3)]))),
   pattern = paste0(warn_dupl, paste_quoted(x_invld[c(2, 3)], collapse = ", "),
                    "; and ", warn_syntax, x_invld_q, use_mknm_mult),
   strict = TRUE, fixed = FALSE)
 
 expect_warning(
   expect_false(all_names(x = c(x_susp_dot, x_susp_dot[c(2, 3)]))),
-  pattern = paste0(warn_dupl, paste_quoted(x_susp_dot[c(2, 3)], collapse = ", "),
+  pattern = paste0(warn_dupl,
+                   paste_quoted(x_susp_dot[c(2, 3)], collapse = ", "),
                    "; and are suspicious: ",
                    paste_quoted(x_susp_dot, collapse = ", ")),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = c(x_vld_undersc, x_vld_undersc[c(2, 3)]),
-                         allow_underscore = TRUE)),
+  expect_false(all_names(x = c(x_vld_undersc, x_vld_undersc[c(2, 3)]))),
   pattern = paste0(warn_dupl,
                    paste_quoted(x_vld_undersc[c(2, 3)], collapse = ", "),
                    use_mknm_mult),
   strict = TRUE, fixed = FALSE)
 
-expect_warning(
-  expect_false(all_names(x = c(x_vld_undersc, x_vld_undersc[c(2, 3)]),
-                         allow_underscore = FALSE)),
-  pattern = paste0(warn_dupl,
-                   paste_quoted(x_vld_undersc[c(2, 3)], collapse = ", "),
-                   "; and ", warn_undersc,
-                   paste_quoted(x_vld_undersc, collapse = ", "),
-                   use_mknm_undersc_mult),
-  strict = TRUE, fixed = FALSE)
-
 ##### Valid and invalid names #####
-expect_silent(
-  expect_true(all_names(x = c(x_vld, x_vld_undersc), allow_underscore = TRUE)))
+expect_silent(expect_true(all_names(x = c(x_vld, x_vld_undersc))))
 
 # Invalid names are not created by make.names(), so should not be suspicious
 expect_warning(
   expect_false(
-    all_names(x = c(x_vld, x_vld_undersc, x_invld), allow_underscore = TRUE)
+    all_names(x = c(x_vld, x_vld_undersc, x_invld))
   ),
   pattern = paste0(warn_syntax, x_invld_q, use_mknm_mult),
   strict = TRUE, fixed = FALSE)
 
 expect_warning(
-  expect_false(all_names(x = "", allow_underscore = TRUE)),
-  pattern = paste0(warn_syntax, x_invld_empty_q, use_mknm),
+  expect_false(all_names(x = "")),
+  pattern = paste0(warn_syntax, "'\"\"'", use_mknm_mult),
   strict = TRUE, fixed = FALSE)
 
 ##### Only dots or patterned dots #####
@@ -263,32 +240,9 @@ for(x in list(".", "..", "...", "....")) {
 for(x in list("..1", "..314")) {
   expect_warning(
     expect_false(all_names(x = x)),
-    pattern = paste0(warn_dots_pattern, "'", x, "'"),
+    pattern = paste0(warn_dots, "'", x, "'"),
     strict = TRUE, fixed = TRUE)
 }
-
-##### Respect 'allow_underscore' #####
-expect_silent(
-  expect_true(all_names(x = c(x_vld, x_vld_undersc),
-                        allow_underscore = TRUE)))
-
-expect_warning(
-  expect_false(all_names(x = c(x_vld, x_vld_undersc),
-                         allow_underscore = FALSE)),
-  pattern = paste0("Names ", warn_undersc,
-                   paste_quoted(x_vld_undersc, collapse = ", "),
-                   use_mknm_undersc_mult),
-  strict = TRUE, fixed = FALSE)
-
-expect_warning(
-  expect_false(all_names(x = x_susp_undersc, allow_undersc = TRUE)),
-  pattern = paste0("are suspicious: ", x_susp_undersc_q),
-  strict = TRUE, fixed = TRUE)
-
-expect_warning(
-  expect_false(all_names(x = x_susp_undersc, allow_undersc = FALSE)),
-  pattern = paste0("Names ", warn_undersc, x_susp_undersc_q, use_mknm_undersc),
-  strict = TRUE, fixed = FALSE)
 
 ##### Suspicious names #####
 expect_warning(
@@ -303,24 +257,24 @@ expect_warning(
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_invld_mn_made, allow_underscore = TRUE)),
+  expect_false(all_names(x = x_invld_mn_made)),
   pattern = paste0("Names are suspicious: ",
                    paste_quoted(x_invld_mn_made, collapse = ", ")),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_invld_vcsnm_repaired, allow_underscore = TRUE)),
+  expect_false(all_names(x = x_invld_vcsnm_repaired)),
   pattern = paste0("Names are suspicious: ",
                    paste_quoted(x_invld_vcsnm_repaired, collapse = ", ")),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_mknm_false, allow_underscore = TRUE)),
+  expect_false(all_names(x = x_mknm_false)),
   pattern = paste0(warn_suspicious, paste_quoted(x_mknm_false, collapse = ", ")),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_mknm_true, allow_underscore = TRUE)),
+  expect_false(all_names(x = x_mknm_true)),
   pattern = paste0(warn_suspicious, x_mknm_true_q),
   strict = TRUE, fixed = TRUE)
 
@@ -350,62 +304,75 @@ expect_warning(
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_vcsnm, allow_underscore = TRUE)),
+  expect_false(all_names(x = x_vcsnm)),
   pattern = paste0(warn_suspicious, x_vcsnm_q),
+  strict = TRUE, fixed = TRUE)
+
+expect_warning(
+  expect_false(all_names(x = x_susp_undersc)),
+  pattern = paste0("are suspicious: ", x_susp_undersc_q),
   strict = TRUE, fixed = TRUE)
 
 ##### Mix #####
 expect_warning(
   expect_false(
-    all_names(x = c(x_invld, x_vld, x_vld_undersc, x_mknm, x_mknm_csv, x_mknm_true,
-                    x_mknm_true_vcsnm, x_vcsnm), allow_underscore = TRUE)
+    all_names(x = c(x_invld, x_vld, x_vld_undersc, x_mknm, x_mknm_csv,
+                    x_mknm_true, x_mknm_true_vcsnm, x_vcsnm))
   ),
   pattern = paste0(warn_syntax, x_invld_q, "; and are suspicious: ",
                    x_mknm_q, ", ", x_mknm_csv_q, ", ", x_mknm_true_q, ", ",
                    x_mknm_true_vcsnm_q, ", ", x_vcsnm_q, use_mknm_mult),
   strict = TRUE, fixed = FALSE)
 
-if(any(grepl(pattern = "_", x = c(x_mknm_q, x_mknm_csv_q, x_mknm_true_q,
-                                  x_mknm_true_vcsnm_q), fixed = TRUE))) {
-  warning("Next test will fail because some sets contain underscores that are",
-          " not removed when listing suspicious names.")
-}
-
 expect_warning(
   expect_false(
     all_names(x = c(x_vld, x_mknm, x_mknm_csv, x_mknm_true, x_mknm_true_vcsnm,
-                    x_vcsnm, x_vld_undersc, x_invld), allow_underscore = FALSE)
+                    x_vcsnm, x_vld_undersc, x_invld))
   ),
-  pattern = paste0(
-    warn_syntax, x_invld_q, "; and ", warn_undersc,
-    paste_quoted(
-      # x_invld should NOT be included here, because those are returned as
-      # invalid, not as containing underscores!
-      grep(pattern = "_", x = c(x_vld, x_mknm, x_mknm_csv, x_mknm_true,
-                                x_mknm_true_vcsnm, x_vcsnm, x_vld_undersc),
-           value = TRUE, fixed = TRUE), collapse = ", "),
-    "; and are suspicious: ", x_mknm_q, ", ", x_mknm_csv_q, ", ", x_mknm_true_q,
-    ", ", x_mknm_true_vcsnm_q, ", ",
-    paste_quoted(grep(pattern = "_", x = x_vcsnm, value = TRUE, fixed = TRUE,
-                      invert = TRUE), collapse = ", "),
-    use_mknm_undersc_mult),
+  pattern = paste0(warn_syntax, x_invld_q, "; and are suspicious: ",
+                   toString(c(x_mknm_q, x_mknm_csv_q, x_mknm_true_q,
+                              x_mknm_true_vcsnm_q, x_vcsnm_q)),
+                   use_mknm_mult),
   strict = TRUE, fixed = FALSE)
+
+##### Warning messages #####
+x <- "a#"
+expect_warning(
+  expect_false(all_names(x)),
+  pattern = paste0("Names are syntactically invalid: 'a#'.\nUse 'x <-",
+                   " make.names(x, unique = TRUE)' to create unique,",
+                   " syntactically valid names!"), strict = TRUE, fixed = TRUE,
+)
+expect_warning(
+  expect_false(all_names(y)),
+  pattern = paste0("Names are syntactically invalid: 'b#'.\nUse 'y <-",
+                   " make.names(y, unique = TRUE)' to create unique,",
+                   " syntactically valid names!"), strict = TRUE, fixed = TRUE,
+)
+expect_warning(
+  expect_false(all_names(c(x, y))),
+  pattern = paste0("Names are syntactically invalid: 'a#', 'b#'.\nUse",
+                   " 'make.names(c(x, y), unique = TRUE)' to create unique,",
+                   " syntactically valid names!"), strict = TRUE, fixed = TRUE,
+)
+expect_warning(
+  expect_false(all_names("a#")),
+  pattern = paste0("Names are syntactically invalid: 'a#'.\nUse",
+                   " 'make.names(\"a#\", unique = TRUE)' to create unique,",
+                   " syntactically valid names!"), strict = TRUE, fixed = TRUE,
+)
 
 ##### Erroneous input #####
 expect_error(all_names(),
              pattern = "argument \"x\" is missing, with no default",
              fixed = TRUE)
-expect_error(all_names(x = names(c(a = 1, b = 2)), allow_underscore = NA),
-             pattern = "is_logical(allow_underscore) is not TRUE", fixed = TRUE)
 
 
 #### Remove objects used in tests ####
-rm(invalid_names, note_mknm_dots, use_mknm, use_mknm_mult, use_mknm_undersc,
-   use_mknm_undersc_mult, warn_dots,
-   warn_dots_pattern, warn_dupl, warn_suspicious, warn_syntax, warn_undersc, x,
-   x_csv_df, x_dupl, x_invld, x_invld_caught, x_invld_empty_q, x_invld_mn_made,
-   x_invld_q, x_invld_vcsnm_repaired, x_mknm, x_mknm_csv, x_mknm_csv_q,
-   x_mknm_false, x_mknm_q, x_mknm_true, x_mknm_true_q, x_mknm_true_vcsnm,
-   x_mknm_true_vcsnm_q,
-   x_mknm_vcsnm, x_susp_dot, x_susp_example, x_susp_undersc, x_susp_undersc_q,
-   x_vcsnm, x_vcsnm_q, x_vld, x_vld_undersc)
+rm(invalid_names, note_mknm_dots, use_mknm, use_mknm_mult, valid_names,
+   warn_dots, warn_dupl, warn_suspicious, warn_syntax, x, x_csv_df, x_dupl,
+   x_invld, x_invld_caught, x_invld_mn_made, x_invld_q, x_invld_vcsnm_repaired,
+   x_mknm, x_mknm_csv, x_mknm_csv_q, x_mknm_false, x_mknm_q, x_mknm_true,
+   x_mknm_true_q, x_mknm_true_vcsnm, x_mknm_true_vcsnm_q, x_mknm_vcsnm,
+   x_susp_dot, x_susp_example, x_susp_undersc, x_susp_undersc_q, x_vcsnm,
+   x_vcsnm_q, x_vld, x_vld_undersc, y)
