@@ -18,8 +18,7 @@ is_logical(x, allow_zerolength = FALSE, allow_NA = FALSE)
 \code{TRUE} or \code{FALSE}
 }
 \description{
-Check that \code{x} is a length-one \link[=is.logical]{logical vector} with only
-allowed values.
+Check that \code{x} is a length-one \link{logical} vector with only allowed values.
 }
 \details{
 \code{is_logical()} returns \code{TRUE} if \code{x} is

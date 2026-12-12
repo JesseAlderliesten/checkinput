@@ -1,7 +1,6 @@
 #' Check that x is Logical
 #'
-#' Check that `x` is a length-one [logical vector][is.logical()] with only
-#' allowed values.
+#' Check that `x` is a length-one [logical] vector with only allowed values.
 #'
 #' @param x object to check.
 #' @param allow_zerolength `TRUE` or `FALSE`: allow

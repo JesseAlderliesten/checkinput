@@ -1,7 +1,7 @@
 #' Check that x Contains Numbers
 #'
-#' Check that `x` is a [numeric][is.numeric()] vector of the correct length with
-#' numbers of the correct [sign].
+#' Check that `x` is a [numeric] vector of the correct length with numbers of
+#' the correct [sign].
 #'
 #' @inheritParams is_logical x allow_zerolength allow_NA
 #' @param allow_NaN `TRUE` or `FALSE`: allow [`NaN`] in `x`?
@@ -18,25 +18,27 @@
 #'
 #' - for numeric-type [zero-length][is_zerolength()] `x` if `allow_zerolength`
 #'   is `TRUE`.
-#' - for `-Inf` and `Inf` if it has the correct sign
-#' - for `NA_integer_` and `NA_real_` if `allow_NA` is `TRUE` (even then they
-#'   return `FALSE` for `NA_complex_` because that is [`complex`][is.complex()]
-#'   instead of [`numeric`][is.numeric()].)
-#' - for [`NaN`] (which has [`mode`] `numeric`, despite meaning 'not a number')
-#'   if `allow_NaN` is `TRUE`.
+#' - for `-Inf` and [`Inf`] if it has the correct sign
+#' - for [`NA_integer_`] and `NA_real_` if `allow_NA` is `TRUE`. Even then these
+#'   functions return `FALSE` for `NA_complex_` because that is [`complex`]
+#'   instead of [`numeric`].
+#' - for [`NaN`] (which is `numeric`, despite meaning 'not a number') if
+#'   `allow_NaN` is `TRUE`.
 #'
 #' @returns
 #' `TRUE` or `FALSE` indicating if `x` is a vector of the correct length only
 #' containing allowed numbers.
 #'
 #' @section Programming Notes:
-#' [is.numeric()] checks the [mode()] of `x`, which is `numeric` for
-#' floating-point numbers such as `3.2` and integers such as `3L`. In contrast,
+#' [is.numeric()] returns `TRUE` if its input is of [type] [`double`] or
+#' [`integer`], i.e., a floating-point number such as `3.2` or an integer such
+#' as `3L`, respectively, and is **not** a factor. In contrast,
 #' `class(x) == "numeric"` (or, more robust, `inherits(x = x, what = "numeric")`)
-#' would check the [class()] of `x` which is `numeric` for floating-point numbers
-#' but `integer` for integers, see the 'Note on names' in `help("is.numeric")`
-#' and section
-#' [class, type, and mode](https://jessealderliesten.github.io/checkinput/articles/type_coercion.html#class-type-and-mode)
+#' returns `TRUE` if the [class] of `x` is `numeric`, which is the case for
+#' floating-point numbers but not for integers that have class `integer`, see
+#' the 'Note on names' in `help("is.numeric")` and section
+#' ['class, type, and mode'](
+#' https://jessealderliesten.github.io/checkinput/articles/type_coercion.html#class-type-and-mode)
 #' in vignette *type_coercion*:
 #' `vignette("type_coercion", package = "checkinput")`.
 #'

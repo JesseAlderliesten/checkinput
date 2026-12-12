@@ -43,8 +43,8 @@ is_positive(x, allow_zerolength = FALSE, allow_NA = FALSE, allow_NaN = FALSE)
 containing allowed numbers.
 }
 \description{
-Check that \code{x} is a \link[=is.numeric]{numeric} vector of the correct length with
-numbers of the correct \link{sign}.
+Check that \code{x} is a \link{numeric} vector of the correct length with numbers of
+the correct \link{sign}.
 }
 \details{
 \code{is_number()}, \code{all_numbers()}, \code{all_nonnegative()} and \code{is_nonnegative()}
@@ -58,23 +58,24 @@ All these functions return \code{TRUE}:
 \itemize{
 \item for numeric-type \link[=is_zerolength]{zero-length} \code{x} if \code{allow_zerolength}
 is \code{TRUE}.
-\item for \code{-Inf} and \code{Inf} if it has the correct sign
-\item for \code{NA_integer_} and \code{NA_real_} if \code{allow_NA} is \code{TRUE} (even then they
-return \code{FALSE} for \code{NA_complex_} because that is \code{\link[=is.complex]{complex}}
-instead of \code{\link[=is.numeric]{numeric}}.)
-\item for \code{\link{NaN}} (which has \code{\link{mode}} \code{numeric}, despite meaning 'not a number')
-if \code{allow_NaN} is \code{TRUE}.
+\item for \code{-Inf} and \code{\link{Inf}} if it has the correct sign
+\item for \code{\link{NA_integer_}} and \code{NA_real_} if \code{allow_NA} is \code{TRUE}. Even then these
+functions return \code{FALSE} for \code{NA_complex_} because that is \code{\link{complex}}
+instead of \code{\link{numeric}}.
+\item for \code{\link{NaN}} (which is \code{numeric}, despite meaning 'not a number') if
+\code{allow_NaN} is \code{TRUE}.
 }
 }
 \section{Programming Notes}{
 
-\code{\link[=is.numeric]{is.numeric()}} checks the \code{\link[=mode]{mode()}} of \code{x}, which is \code{numeric} for
-floating-point numbers such as \code{3.2} and integers such as \code{3L}. In contrast,
+\code{\link[=is.numeric]{is.numeric()}} returns \code{TRUE} if its input is of \link{type} \code{\link{double}} or
+\code{\link{integer}}, i.e., a floating-point number such as \code{3.2} or an integer such
+as \code{3L}, respectively, and is \strong{not} a factor. In contrast,
 \code{class(x) == "numeric"} (or, more robust, \code{inherits(x = x, what = "numeric")})
-would check the \code{\link[=class]{class()}} of \code{x} which is \code{numeric} for floating-point numbers
-but \code{integer} for integers, see the 'Note on names' in \code{help("is.numeric")}
-and section
-\href{https://jessealderliesten.github.io/checkinput/articles/type_coercion.html#class-type-and-mode}{class, type, and mode}
+returns \code{TRUE} if the \link{class} of \code{x} is \code{numeric}, which is the case for
+floating-point numbers but not for integers that have class \code{integer}, see
+the 'Note on names' in \code{help("is.numeric")} and section
+\href{https://jessealderliesten.github.io/checkinput/articles/type_coercion.html#class-type-and-mode}{'class, type, and mode'}
 in vignette \emph{type_coercion}:
 \code{vignette("type_coercion", package = "checkinput")}.
 }

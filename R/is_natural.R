@@ -1,7 +1,7 @@
 #' Check that x is Nearly Equal to Natural Numbers
 #'
-#' Check element-wise near-equality to natural [numbers][is.numeric()] while
-#' allowing for small numeric errors.
+#' Check element-wise near-equality to natural numbers while allowing for small
+#' numeric errors.
 #'
 #' @inheritParams is_number x allow_zerolength allow_NaN
 #' @param include_zero include zero among the natural numbers?
@@ -28,10 +28,10 @@
 #' `allow_zerolength` is `TRUE`. `make_natural()` then returns `integer(0)` for
 #' both.
 #'
-#' [`NA_integer_`][NA] and `NA_real_` are considered natural numbers if
-#' `allow_NA` is `TRUE`. `make_natural()` then returns `NA_integer_` for both.
-#' Even then `NA_complex_` is **not** considered a natural number because it is
-#' [`complex`][is.complex()] instead of [`numeric`][is.numeric()].
+#' [`NA_integer_`] and `NA_real_` are considered natural numbers if `allow_NA`
+#' is `TRUE`. `make_natural()` then returns `NA_integer_` for both. Even then
+#' `NA_complex_` is **not** considered a natural number because it is [`complex`]
+#' instead of [`numeric`].
 #'
 #' [`NaN`] is considered a natural number if `allow_NaN` is `TRUE`.
 #' `make_natural()` then returns `NA_integer_` for `NaN`.
@@ -49,8 +49,8 @@
 #' throw an [error][stop()] if `x` contains values that are not natural
 #' according to `is_natural(x, ...)` or `all_natural(x, ...)`, respectively. If
 #' no error is thrown, `make_natural(x, ...)` [rounds][round()] `x` to a whole
-#' number and coerces it to [`type`][typeof()] [`integer`], which might lead to
-#' the return containing `integer(0)` or `NA_integer_`, see 'Details'.
+#' number and coerces it to [`type`] [`integer`], which might lead to the return
+#' containing `integer(0)` or `NA_integer_`, see 'Details'.
 #'
 #' @section Warning:
 #' `TRUE` should be used **cautiously** for arguments `include_zero`,
@@ -77,8 +77,8 @@
 #' to `x` without the need to use [stopifnot()].
 #'
 #' [is.integer()] does **not** check that `x` is a natural number (nor that `x`
-#' is a whole number) but rather that `x` is of [type][typeof()] integer, see
-#' the section 'Note' in `help("is.integer")`.
+#' is a whole number) but rather that `x` is of [type] integer, see the section
+#' 'Note' in [is.integer()].
 #'
 #' The check for near-equality to the natural numbers in the last line of code
 #' of `all_natural()` is partly based on function `is.wholenumber()` from the

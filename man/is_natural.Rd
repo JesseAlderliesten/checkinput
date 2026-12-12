@@ -61,12 +61,12 @@ the values of their other arguments.
 throw an \link[=stop]{error} if \code{x} contains values that are not natural
 according to \code{is_natural(x, ...)} or \code{all_natural(x, ...)}, respectively. If
 no error is thrown, \code{make_natural(x, ...)} \link[=round]{rounds} \code{x} to a whole
-number and coerces it to \code{\link[=typeof]{type}} \code{\link{integer}}, which might lead to
-the return containing \code{integer(0)} or \code{NA_integer_}, see 'Details'.
+number and coerces it to \code{\link{type}} \code{\link{integer}}, which might lead to the return
+containing \code{integer(0)} or \code{NA_integer_}, see 'Details'.
 }
 \description{
-Check element-wise near-equality to natural \link[=is.numeric]{numbers} while
-allowing for small numeric errors.
+Check element-wise near-equality to natural numbers while allowing for small
+numeric errors.
 }
 \details{
 Natural numbers are the positive integers (\code{1}, \code{2}, \code{3}, etc.). The
@@ -85,10 +85,10 @@ are \strong{not} considered natural numbers.
 \code{allow_zerolength} is \code{TRUE}. \code{make_natural()} then returns \code{integer(0)} for
 both.
 
-\code{\link[=NA]{NA_integer_}} and \code{NA_real_} are considered natural numbers if
-\code{allow_NA} is \code{TRUE}. \code{make_natural()} then returns \code{NA_integer_} for both.
-Even then \code{NA_complex_} is \strong{not} considered a natural number because it is
-\code{\link[=is.complex]{complex}} instead of \code{\link[=is.numeric]{numeric}}.
+\code{\link{NA_integer_}} and \code{NA_real_} are considered natural numbers if \code{allow_NA}
+is \code{TRUE}. \code{make_natural()} then returns \code{NA_integer_} for both. Even then
+\code{NA_complex_} is \strong{not} considered a natural number because it is \code{\link{complex}}
+instead of \code{\link{numeric}}.
 
 \code{\link{NaN}} is considered a natural number if \code{allow_NaN} is \code{TRUE}.
 \code{make_natural()} then returns \code{NA_integer_} for \code{NaN}.
@@ -125,8 +125,8 @@ throw an \link[=stop]{error} if \code{x} is not natural according to
 to \code{x} without the need to use \code{\link[=stopifnot]{stopifnot()}}.
 
 \code{\link[=is.integer]{is.integer()}} does \strong{not} check that \code{x} is a natural number (nor that \code{x}
-is a whole number) but rather that \code{x} is of \link[=typeof]{type} integer, see
-the section 'Note' in \code{help("is.integer")}.
+is a whole number) but rather that \code{x} is of \link{type} integer, see the section
+'Note' in \code{\link[=is.integer]{is.integer()}}.
 
 The check for near-equality to the natural numbers in the last line of code
 of \code{all_natural()} is partly based on function \code{is.wholenumber()} from the
