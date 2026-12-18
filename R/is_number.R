@@ -26,8 +26,7 @@
 #'   `allow_NaN` is `TRUE`.
 #'
 #' @returns
-#' `TRUE` or `FALSE` indicating if `x` is a vector of the correct length only
-#' containing allowed numbers.
+#' `TRUE` or `FALSE`
 #'
 #' @section Programming Notes:
 #' [is.numeric()] returns `TRUE` if its input is of [type] [`double`] or

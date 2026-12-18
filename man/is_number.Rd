@@ -34,13 +34,13 @@ is_positive(x, allow_zerolength = FALSE, allow_NA = FALSE, allow_NaN = FALSE)
 \item{allow_zerolength}{\code{TRUE} or \code{FALSE}: allow
 \link[=is_zerolength]{zero-length} \code{x} of the correct \link[=typeof]{type}?}
 
-\item{allow_NA}{\code{TRUE} or \code{FALSE}: allow \code{\link{NA}} of the correct type in \code{x}?}
+\item{allow_NA}{\code{TRUE} or \code{FALSE}: allow \code{\link{NA}} of the correct
+\link[=typeof]{type} in \code{x}?}
 
 \item{allow_NaN}{\code{TRUE} or \code{FALSE}: allow \code{\link{NaN}} in \code{x}?}
 }
 \value{
-\code{TRUE} or \code{FALSE} indicating if \code{x} is a vector of the correct length only
-containing allowed numbers.
+\code{TRUE} or \code{FALSE}
 }
 \description{
 Check that \code{x} is a \link{numeric} vector of the correct length with numbers of
@@ -115,6 +115,7 @@ is_positive(x = 0) # FALSE
 Other collections of checks on type and length:
 \code{\link[=all_characters]{all_characters()}},
 \code{\link[=all_names]{all_names()}},
+\code{\link[=is_factor]{is_factor()}},
 \code{\link[=is_logical]{is_logical()}},
 \code{\link[=is_natural]{is_natural()}},
 \code{\link[=is_path]{is_path()}},

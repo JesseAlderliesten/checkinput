@@ -1,7 +1,7 @@
 #' Check that x is Nearly Equal to Natural Numbers
 #'
 #' Check element-wise near-equality to natural numbers while allowing for small
-#' numeric errors.
+#' numeric errors, or make such values natural numbers.
 #'
 #' @inheritParams is_number x allow_zerolength allow_NaN
 #' @param include_zero include zero among the natural numbers?
@@ -41,16 +41,14 @@
 #' `make_natural()` throws an [error][stop()] for them.
 #'
 #' @returns
-#' `is_natural()` and `all_natural()` return `TRUE` or `FALSE` indicating if `x`
-#' is a vector of the appropriate length with only natural numbers according to
-#' the values of their other arguments.
+#' `is_natural()` and `all_natural()`: `TRUE` or `FALSE` indicating if `x` is a
+#' vector of the appropriate length with only natural numbers.
 #'
-#' `make_natural(x, ..., all = FALSE)` and `make_natural(x, ..., all = TRUE)`
-#' throw an [error][stop()] if `x` contains values that are not natural
-#' according to `is_natural(x, ...)` or `all_natural(x, ...)`, respectively. If
-#' no error is thrown, `make_natural(x, ...)` [rounds][round()] `x` to a whole
-#' number and coerces it to [`type`] [`integer`], which might lead to the return
-#' containing `integer(0)` or `NA_integer_`, see 'Details'.
+#' `make_natural()`: `x`, [rounded][round()] to a whole number and coerced to
+#' [`type`] [`integer`], which might lead to the return containing `integer(0)`
+#' or `NA_integer_`, see 'Details'. An [error][stop()] is thrown if `x` contains
+#' values that are not natural according to `is_natural(x, ...)` or
+#' `all_natural(x, ...)` if `all` is `FALSE` or `TRUE`, respectively.
 #'
 #' @section Warning:
 #' `TRUE` should be used **cautiously** for arguments `include_zero`,

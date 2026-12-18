@@ -53,20 +53,18 @@ that differ less than \code{tol} are considered equal.}
 \item{all}{\code{TRUE} or \code{FALSE}: use \code{all_natural()} instead of \code{is_natural()}?}
 }
 \value{
-\code{is_natural()} and \code{all_natural()} return \code{TRUE} or \code{FALSE} indicating if \code{x}
-is a vector of the appropriate length with only natural numbers according to
-the values of their other arguments.
+\code{is_natural()} and \code{all_natural()}: \code{TRUE} or \code{FALSE} indicating if \code{x} is a
+vector of the appropriate length with only natural numbers.
 
-\code{make_natural(x, ..., all = FALSE)} and \code{make_natural(x, ..., all = TRUE)}
-throw an \link[=stop]{error} if \code{x} contains values that are not natural
-according to \code{is_natural(x, ...)} or \code{all_natural(x, ...)}, respectively. If
-no error is thrown, \code{make_natural(x, ...)} \link[=round]{rounds} \code{x} to a whole
-number and coerces it to \code{\link{type}} \code{\link{integer}}, which might lead to the return
-containing \code{integer(0)} or \code{NA_integer_}, see 'Details'.
+\code{make_natural()}: \code{x}, \link[=round]{rounded} to a whole number and coerced to
+\code{\link{type}} \code{\link{integer}}, which might lead to the return containing \code{integer(0)}
+or \code{NA_integer_}, see 'Details'. An \link[=stop]{error} is thrown if \code{x} contains
+values that are not natural according to \code{is_natural(x, ...)} or
+\code{all_natural(x, ...)} if \code{all} is \code{FALSE} or \code{TRUE}, respectively.
 }
 \description{
 Check element-wise near-equality to natural numbers while allowing for small
-numeric errors.
+numeric errors, or make such values natural numbers.
 }
 \details{
 Natural numbers are the positive integers (\code{1}, \code{2}, \code{3}, etc.). The
@@ -213,6 +211,7 @@ for background on numerical equality and its pitfalls.
 Other collections of checks on type and length:
 \code{\link[=all_characters]{all_characters()}},
 \code{\link[=all_names]{all_names()}},
+\code{\link[=is_factor]{is_factor()}},
 \code{\link[=is_logical]{is_logical()}},
 \code{\link[=is_number]{is_number()}},
 \code{\link[=is_path]{is_path()}},
