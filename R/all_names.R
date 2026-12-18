@@ -1,7 +1,7 @@
 #' Check that x Contains Unique, Syntactically Valid, Unadjusted Names
 #'
 #' Check that `x` is a character vector with unique, syntactically valid names
-#' that do not suggest they were adjusted or automatically created.
+#' that do **not** suggest they were adjusted or automatically created.
 #'
 #' @inheritParams is_logical x
 #'
@@ -89,9 +89,7 @@
 #'   absent.
 #'
 #' @returns
-#' `TRUE` or `FALSE`, indicating if `x` is a character vector that consists of
-#' unique, syntactically valid names that do **not** suggest they were adjusted
-#' or automatically created.
+#' `TRUE` or `FALSE`
 #'
 #' @section Programming Notes:
 #'

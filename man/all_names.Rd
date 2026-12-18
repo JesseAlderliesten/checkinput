@@ -10,13 +10,11 @@ all_names(x)
 \item{x}{object to check.}
 }
 \value{
-\code{TRUE} or \code{FALSE}, indicating if \code{x} is a character vector that consists of
-unique, syntactically valid names that do \strong{not} suggest they were adjusted
-or automatically created.
+\code{TRUE} or \code{FALSE}
 }
 \description{
 Check that \code{x} is a character vector with unique, syntactically valid names
-that do not suggest they were adjusted or automatically created.
+that do \strong{not} suggest they were adjusted or automatically created.
 }
 \details{
 \subsection{Character}{
@@ -216,6 +214,7 @@ for a method to report name changes if old and new names are provided.
 
 Other collections of checks on type and length:
 \code{\link[=all_characters]{all_characters()}},
+\code{\link[=is_factor]{is_factor()}},
 \code{\link[=is_logical]{is_logical()}},
 \code{\link[=is_natural]{is_natural()}},
 \code{\link[=is_number]{is_number()}},
