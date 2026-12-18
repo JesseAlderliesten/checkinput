@@ -27,7 +27,8 @@ is_character(
 \item{allow_zerolength}{\code{TRUE} or \code{FALSE}: allow
 \link[=is_zerolength]{zero-length} \code{x} of the correct \link[=typeof]{type}?}
 
-\item{allow_NA}{\code{TRUE} or \code{FALSE}: allow \code{\link{NA}} of the correct type in \code{x}?}
+\item{allow_NA}{\code{TRUE} or \code{FALSE}: allow \code{\link{NA}} of the correct
+\link[=typeof]{type} in \code{x}?}
 }
 \value{
 \code{TRUE} or \code{FALSE}
@@ -61,6 +62,7 @@ all_characters(data.frame("a")) # FALSE: has non-NULL dimensions
 \seealso{
 Other collections of checks on type and length:
 \code{\link[=all_names]{all_names()}},
+\code{\link[=is_factor]{is_factor()}},
 \code{\link[=is_logical]{is_logical()}},
 \code{\link[=is_natural]{is_natural()}},
 \code{\link[=is_number]{is_number()}},

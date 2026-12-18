@@ -15,7 +15,8 @@
 #' returns `TRUE` for `x` with length larger than zero. Both functions return
 #' `TRUE` for character-type zero-length `x` if `allow_zerolength` is `TRUE`.
 #'
-#' @returns `TRUE` or `FALSE`
+#' @returns
+#' `TRUE` or `FALSE`
 #'
 #' @family
 #' collections of checks on type and length
