@@ -1,0 +1,117 @@
+#' Check that x is a Valid Factor
+#'
+#' Check that `x` is a valid [factor] with only allowed values in its [levels].
+#'
+#' @param x Object to check.
+#' @param allow_empty `TRUE` or `FALSE`: allow empty strings (`""`) in the
+#' levels of `x`?
+#' @param allow_zerolength `TRUE` or `FALSE`: allow
+#' [zero-length][is_zerolength()] levels of `x`?
+#' @param allow_NA `TRUE` or `FALSE`: allow [NA]s in the levels of `x`?
+#' @param allow_NA_vals `TRUE` or `FALSE`: allow [NA]s in the values of `x`?
+#' @param allow_NA_unrepaired `TRUE` or `FALSE`: allow [NA]s in the values of
+#' `x` if they are **not** in the levels of `x`?
+#' @param allow_unused `TRUE` or `FALSE`: allow unused levels in `x`?
+#'
+#' @details
+#' `x` should be a [factor] with character-type [levels] according to
+#' [all_characters()].
+#'
+#' [NA]s are allowed in the levels of `x` if `allow_NA` is `TRUE` and in the
+#' values of `x` if `allow_NA_vals` is `TRUE`.
+#'
+#' If [NA]s are present in the levels of `x` but not in its values, a warning is
+#' issued if `allow_NA` is `TRUE` but `allow_unused` is `FALSE`, warning about
+#' `NA_character_` as level of `x` not being present as value:
+#' `is_factor(addNA(factor("a")), allow_NA = TRUE, allow_unused = FALSE)`.
+#'
+#' If `NA`s are present in the values of `x` but not in its levels, a warning is
+#' issued if `allow_NA_vals` is `TRUE` but `allow_NA_unrepaired` is `FALSE`,
+#' warning about `NA_character_` as value in `x` not being present as level:
+#' `is_factor(factor(x = c("a", "b"), levels = "a"), allow_NA_vals = TRUE, allow_NA_unrepaired = FALSE)`.
+#'
+#' Finally, `NA` can be present in both the levels of `x` and the values of `x`:
+#' `addNA(factor(x = "a", levels = "b"))`. This is allowed if ...
+#'
+#' @returns
+#' `TRUE` or `FALSE`
+#'
+#' @seealso
+#' [addNA()], [factor()], [levels()] used by this function
+#'
+#' [progutils::reorder_levels()], [progutils::repair_factor()], and
+#' [progutils::replace_vals()] for operations on factors
+#'
+#' @family
+#' collections of checks on type and length
+#'
+#' @examples
+#' char <- letters[c(1:2, 2:3)]
+#' fact <- factor(char)
+#' is_factor(fact) # TRUE
+#' is_factor(char) # FALSE, with a warning
+#'
+#' fact_empty <- factor(c("a", "", "c"))
+#' is_factor(fact_empty, allow_empty = TRUE) # TRUE
+#' is_factor(fact_empty, allow_empty = FALSE) # FALSE, with a warning
+#'
+#' f1 <- factor(1:2, levels = 1L) # NA in values
+#' f2 <- addNA(f1)                # NA in values and levels
+#' f3 <- addNA(factor(1L))        # NA in levels
+#'
+#' is_factor(f1)
+#' is_factor(f2)
+#' is_factor(f3)
+#'
+#' @export
+is_factor <- function(x, allow_empty = FALSE, allow_zerolength = FALSE,
+                      allow_NA = FALSE, allow_NA_vals = FALSE,
+                      allow_NA_unrepaired = TRUE, allow_unused = TRUE) {
+  stopifnot(is_logical(allow_NA_vals), is_logical(allow_NA_unrepaired),
+            is_logical(allow_unused))
+
+  if(!is.factor(x)) {
+    warning("'x' is not a factor: ", deparse(x))
+    return(FALSE)
+  }
+
+  res <- TRUE
+  levels_x <- levels(x)
+  if(!all_characters(x = levels_x, allow_empty = allow_empty,
+                     allow_zerolength = allow_zerolength, allow_NA = allow_NA)) {
+    res <- FALSE
+    bool_problem <- !vapply(
+      X = levels_x, FUN = all_characters, FUN.VALUE = logical(1),
+      allow_empty = allow_empty, allow_zerolength = allow_zerolength,
+      allow_NA = allow_NA)
+
+    warning("Levels of 'x' are not character according to 'all_characters(x,",
+            " allow_empty = ", allow_empty, ",\nallow_zerolength = ",
+            allow_zerolength, ", allow_NA = ", allow_NA, ")':\n",
+            paste_quoted(levels_x[bool_problem]))
+  }
+
+  # Need 'as.character()' to work if 'NA' is present as level
+  # in 'x', i.e., if 'x <- addNA(x)' has been called.
+  if(!allow_NA_vals && anyNA(as.character(x))) {
+    res <- FALSE
+    warning("'x' contains 'NA'")
+  }
+
+  if(!allow_NA_unrepaired && !anyNA(levels(x)) && anyNA(as.character(x))) {
+    res <- FALSE
+    warning("'NA' is present as value in 'x' but not as level!")
+  }
+
+  if(!allow_unused) {
+    levels_unused <- levels_x[!(levels_x %in% levels(droplevels(x)))]
+    if(length(levels_unused) > 0L) {
+      res <- FALSE
+      warning("Levels of 'x' are not present as values:\n",
+              paste_quoted(levels_unused))
+    }
+  }
+
+  # An early return occurs if 'x' is not a factor.
+  res
+}
