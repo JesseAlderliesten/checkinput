@@ -4,70 +4,58 @@
 \alias{paste_quoted}
 \title{Quote and Concatenate to a String}
 \usage{
-paste_quoted(x, sep = ": ", collapse = ", ", use_names = TRUE)
+paste_quoted(x)
 }
 \arguments{
-\item{x}{object to be converted to a single character string.}
-
-\item{sep}{non-empty \link[=is_character]{character string} used to separate the
-names and the values if \code{x} has names and \code{use_names} is \code{TRUE}.}
-
-\item{collapse}{non-empty \link[=is_character]{character string} used to separate
-the quoted elements of \code{x}.}
-
-\item{use_names}{\code{TRUE} or \code{FALSE}: should names be included in the returned
-values? See 'Details'.}
+\item{x}{Object to be converted to a character string.}
 }
 \value{
 A character string consisting of the elements of \code{x} surrounded by single
-quotes, separated by the string given in \code{collapse}.
-
-See 'Details' of \code{\link[=format_to_print]{format_to_print()}} on the modification of some values in
-\code{x} to print them clearer, and on the handling of names and column names.
+quotes, separated by commas.
 }
 \description{
-Quote elements of a vector and concatenate the result to a single character
-string.
+Quote elements of a vector and concatenate the result to a character string.
+}
+\details{
+Empty quotes (\code{""}) and zero-length objects are modified to show which kind
+of object is involved instead of showing empty line.
+
+\code{\link{NA}}s other than \code{\link{NaN}} are modified to show which kind of \code{NA} is
+involved instead of showing \code{NA} for any type of \code{NA}, except when \code{NA}s
+occur in \link[=factor]{factors} which \strong{are} shown as \code{NA}.
+
+The handling of factors \strong{might change} in future releases.
 }
 \examples{
-x <- c(a = 3, b = NA)
-paste_quoted(x) # "'a: 3', 'b: NA_real_'"
-paste_quoted(x, sep = " = ", collapse = "\n")
-# "'a = 3'\n'b = NA_real_'"
-paste_quoted(x, use_names = FALSE) # "'3', 'NA_real_'"
+paste_quoted(c(3, 4)) # "'3', '4'"
 
-# Handling of special values
-paste_quoted(NULL) # "'\"NULL\"'"
-paste_quoted(logical(0)) # "'logical(0)'"
-paste_quoted(numeric(0)) # "'numeric(0)'"
-paste_quoted(character(0)) # "'character(0)'"
-paste_quoted(NA) # "'NA'"
-paste_quoted(NA_real_) # "'NA_real_'"
-paste_quoted(NA_character_) # "'NA_character_'"
+# Nicer handling of special values
+message(paste_quoted(NULL))       # 'NULL'
+message(NULL)                     # <empty>
+message(paste_quoted(logical(0))) # 'logical(0)'
+message(logical(0))               # <empty>
+message(paste_quoted(""))         # '""'
+message("")                       # <empty>
+message(paste_quoted(NA))         # 'NA'
+message(NA)                       # 'NA'
+message(paste_quoted(NA_real_))   # 'NA_real_'
+message(NA_real_)                 # 'NA'
 
-x_list <- list(a = c(A = 3.14, B = 6.28), b = c(C = 1L, D = 2L))
-message(paste_quoted(x_list, collapse = ">", sep = "~"))
+# NAs in factors are all shown as 'NA', irrespective of their type
+message(paste_quoted(as.factor(c("a", NA_character_, "a"))))
+# 'a', 'NA', 'a'
+message(paste_quoted(as.factor(c(1, NA_real_, 1))))
+# '1', 'NA', '1'
+message(paste_quoted(as.factor(c(TRUE, NA))))
+# 'TRUE', 'NA'
 
-# Data frames: column names are followed by ' = ',
-# columns are separated by 'collapse',
-# while rownames of data frames are dropped.
-x_df <- data.frame(a = c(3.14, 6.28), b = 1:2,
-                   row.names = LETTERS[1:2])
-message(paste_quoted(x_df, collapse = ">"))
-
-# Matrices: column names are followed by ' = ', columns
-# columns are separated by 'collapse', while
-# rownames are separated from the values by 'sep'.
-message(paste_quoted(as.matrix(x_df), collapse = ">", sep = "~"))
+# Zero-length input to factors shows the complete structure:
+message(paste_quoted(as.factor(logical(0))))
+# 'structure(integer(0), levels = character(0), class = "factor")'
+# which is verbose but correct, see dput(as.factor(logical(0))):
 
 }
 \seealso{
-\code{\link[=format_to_print]{format_to_print()}} used by \code{paste_quoted()};
-\href{https://jessealderliesten.github.io/progutils/reference/unpaste_unquote}{\code{progutils::unpaste_unquote()}}
-for the approximate opposite of \code{paste_quoted()}
-
-\code{\link[=paste0]{paste0()}}, \code{\link[=toString]{toString()}}, and \href{https://jessealderliesten.github.io/progutils/reference/vect_to_char.html}{\code{progutils::vect_to_char(x)}}
-for other ways of processing values before printing them
-
-\code{\link{Quotes}} and \code{\link[=sQuote]{sQuote()}} for documentation on quotes
+\href{https://jessealderliesten.github.io/progutils/reference/paste_quoted.html}{\code{progutils::paste_quoted()}}
+for a fuller version of this function.
 }
