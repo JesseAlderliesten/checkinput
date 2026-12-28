@@ -4,16 +4,22 @@
 \alias{is_zerolength}
 \title{Check that x is a Zero-Length Object}
 \usage{
-is_zerolength(x)
+is_zerolength(x, invert = FALSE, warn = TRUE)
 }
 \arguments{
 \item{x}{object to check.}
+
+\item{invert}{check that \code{x} is \strong{not} a zero-length object?}
+
+\item{warn}{issue a \link{warning} describing the offending feature when returning
+\code{FALSE}?}
 }
 \value{
-\code{TRUE} or \code{FALSE} indicating if \code{x} is a zero-length object.
+\code{TRUE} or \code{FALSE}
 }
 \description{
-Check that \code{x} is a Zero-Length Object
+Check that the length of \code{x} is zero, or, if \code{invert} is \code{TRUE}, that the
+length of \code{x} is \strong{not} zero.
 }
 \section{Notes}{
 
@@ -55,6 +61,11 @@ is_zerolength(x = NULL) # TRUE
 is_zerolength(x = 0) # FALSE
 is_zerolength(x = "") # FALSE
 
+is_zerolength(x = character(0), invert = TRUE) # FALSE
+is_zerolength(x = NULL, invert = TRUE) # FALSE
+is_zerolength(x = 0, invert = TRUE) # TRUE
+is_zerolength(x = "", invert = TRUE) # TRUE
+
 df <- data.frame(a = 314)
 zerorow_df <- df[numeric(0), , drop = FALSE]
 # A matrix with zero rows *is* a zero-length object
@@ -76,6 +87,7 @@ Vignette \emph{Type coercion}: \code{vignette("type_coercion", package = "checki
 Other collections of checks on type and length:
 \code{\link[=all_characters]{all_characters()}},
 \code{\link[=all_names]{all_names()}},
+\code{\link[=is_factor]{is_factor()}},
 \code{\link[=is_logical]{is_logical()}},
 \code{\link[=is_natural]{is_natural()}},
 \code{\link[=is_number]{is_number()}},

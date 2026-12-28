@@ -1,10 +1,13 @@
 #' Check that x is a Zero-Length Object
 #'
-#' Check that `x` is a Zero-Length Object
+#' Check that the length of `x` is zero, or, if `invert` is `TRUE`, that the
+#' length of `x` is **not** zero.
 #'
-#' @inheritParams is_logical x
+#' @inheritParams is_logical x warn
+#' @param invert check that `x` is **not** a zero-length object?
 #'
-#' @returns `TRUE` or `FALSE` indicating if `x` is a zero-length object.
+#' @returns
+#' `TRUE` or `FALSE`
 #'
 #' @section Notes:
 #' [Zero-length][length()] objects can have different [types][typeof()]: NULL
@@ -50,6 +53,11 @@
 #' is_zerolength(x = 0) # FALSE
 #' is_zerolength(x = "") # FALSE
 #'
+#' is_zerolength(x = character(0), invert = TRUE) # FALSE
+#' is_zerolength(x = NULL, invert = TRUE) # FALSE
+#' is_zerolength(x = 0, invert = TRUE) # TRUE
+#' is_zerolength(x = "", invert = TRUE) # TRUE
+#'
 #' df <- data.frame(a = 314)
 #' zerorow_df <- df[numeric(0), , drop = FALSE]
 #' # A matrix with zero rows *is* a zero-length object
@@ -65,6 +73,20 @@
 #' str(c(num, zerochar)) # chr "314", not num 314
 #'
 #' @export
-is_zerolength <- function(x) {
-  length(x) == 0L
+is_zerolength <- function(x, invert = FALSE, warn = TRUE) {
+  stopifnot(is_logical(invert), is_logical(warn))
+
+  length_x <- length(x)
+  if(invert) {
+    res <- length_x != 0L
+  } else {
+    res <- length_x == 0L
+  }
+
+  if(warn && !res) {
+    .warn_FALSE(x = x,
+                text = paste0("has length ", length_x, " instead of ",
+                              if(invert) {"non-"}, "zero: ", paste_quoted(x)))
+  }
+  res
 }
