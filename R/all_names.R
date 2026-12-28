@@ -3,7 +3,7 @@
 #' Check that `x` is a character vector with unique, syntactically valid names
 #' that do **not** suggest they were adjusted or automatically created.
 #'
-#' @inheritParams is_logical x
+#' @inheritParams is_logical x warn
 #'
 #' @details
 #' ## Character
@@ -182,30 +182,39 @@
 #' all_names(13) # FALSE: 'x' is not a character vector
 #'
 #' @export
-all_names <- function(x) {
+all_names <- function(x, warn = TRUE) {
+  stopifnot(is_logical(warn))
+
   # empty strings and 'NA_character_' are catched below as syntactically invalid
-  if(!all_characters(x, allow_empty = TRUE, allow_NA = TRUE)) {
-    warning("Input to 'x' is not a character vector: ", paste_quoted(x))
+  if(!all_characters(x, allow_empty = TRUE, allow_NA = TRUE, warn = warn)) {
     return(FALSE)
   }
 
-  substitute_x <- substitute(x)
-  warn_text <- character(0)
-  suggest_make_names <- FALSE
+  # Only propose assignment if a single name was used
+  subs_x_current <- substitute(expr = x)
+  name_x <- deparse1(subs_x_current)
+  if(is.name(subs_x_current)) {
+    propose_assignment <- paste0(name_x, " <- ")
+  } else {
+    propose_assignment <- character(0L)
+  }
+  propose_make.names <- paste0(
+    ".\nUse '", propose_assignment, "make.names(", name_x,
+    ", unique = TRUE)' to create unique, syntactically valid names")
 
   if(anyDuplicated(x) != 0L) {
-    bool_dupl <- duplicated(x)
-    warn_text <- c(warn_text,
-                   paste0("occur more than once: ",
-                          paste_quoted(unique(x[bool_dupl])))
-    )
-    suggest_make_names <- TRUE
-    x <- x[!bool_dupl]
+    if(warn) {
+      .warn_FALSE(x = x,
+                  text = paste0("contains names that occur more than once: ",
+                                paste_quoted(unique(x[duplicated(x)])),
+                                propose_make.names))
+    }
+    return(FALSE)
   }
 
   # Notes:
   # - Argument 'unique' of make.names() is 'FALSE' because
-  #   duplicated names have been catched and removed above.
+  #   duplicated names have been catched above.
   # - make.names() replaces empty names ('""') with "X",
   #   so there is no need to separately check for these.
   out_make_names <- make.names(x, unique = FALSE)
@@ -213,28 +222,32 @@ all_names <- function(x) {
   # test if 'x' contains NAs, see section 'Details' in help('==').
   bool_invalid <- is.na(x) | x != out_make_names
   if(any(bool_invalid)) {
-    warn_text <- c(warn_text,
-                   paste0("are syntactically invalid: ",
-                          paste_quoted(x[bool_invalid])))
-    suggest_make_names <- TRUE
-    x <- x[!bool_invalid]
+    if(warn) {
+      .warn_FALSE(
+        x = x,
+        text = paste0("contains syntactically invalid names: ",
+                      paste_quoted(x[bool_invalid]),
+                      propose_make.names))
+    }
+    return(FALSE)
   }
 
   # Names that consist of only dots or of two dots followed by a number (i.e.,
   # pattern '..1', '..2', '..3', etc.), are reserved words, see help(Reserved).
   # They are considered invalid by vctrs::vec_as_names(x, repair = "universal")
-  # but not by make.names(). The code for the second part of 'pattern' was taken
-  # from vctrs:::two_to_three_dots().
+  # but not by make.names() (i.e., they are not adjusted by make.names(). The
+  # code for the second part of 'pattern' was taken from
+  # vctrs:::two_to_three_dots().
   bool_patterndots <- grepl(pattern = "^[.]+$|^[.][.][1-9][0-9]*$", x = x)
-  warn_mknm_dots <- character(0)
   if(any(bool_patterndots)) {
-    warn_text <- c(warn_text,
-                   paste0("consist of only dots or of two dots followed",
-                          " by a number, which are reserved words: ",
-                          paste_quoted(x[bool_patterndots])))
-    x <- x[!bool_patterndots]
-    warn_mknm_dots <- paste0("\n(it does not adjust names that consist of",
-                             " only dots or of two dots followed by a number)")
+    if(warn) {
+      .warn_FALSE(x = x,
+                  text = paste0("contains names that consist of only dots or of",
+                                " two dots followed by a number, which are",
+                                " reserved words: ",
+                                paste_quoted(x[bool_patterndots])))
+    }
+    return(FALSE)
   }
 
   # Names are suspicious if they contain a dot, consist of 'V' followed by a
@@ -249,27 +262,11 @@ all_names <- function(x) {
   }
 
   if(any(bool_suspicious)) {
-    warn_text <- c(warn_text,
-                   paste0("are suspicious: ",
-                          paste_quoted(x[bool_suspicious])))
-  }
-
-  if(length(warn_text) > 0L) {
-    warn_text <- paste("Names", paste(warn_text, collapse = "; and "))
-  }
-
-  if(suggest_make_names) {
-    name_x <- deparse1(substitute_x)
-    warn_text <- paste0(
-      warn_text, ".\nUse '", # Only propose assignment if a single name was used
-      if(is.name(substitute_x)) {paste0(name_x, " <- ")}, "make.names(", name_x,
-      ", unique = TRUE)' to create unique, syntactically valid names",
-      warn_mknm_dots)
-  }
-
-  # Another early return occurs if 'x' is not a character vector
-  if(length(warn_text) > 0L) {
-    warning(warn_text, "!")
+    if(warn) {
+      .warn_FALSE(x = x,
+                  text = paste0("contains suspicious names: ",
+                                paste_quoted(x[bool_suspicious])))
+    }
     return(FALSE)
   }
 

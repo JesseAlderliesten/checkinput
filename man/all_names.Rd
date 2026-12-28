@@ -4,10 +4,13 @@
 \alias{all_names}
 \title{Check that x Contains Unique, Syntactically Valid, Unadjusted Names}
 \usage{
-all_names(x)
+all_names(x, warn = TRUE)
 }
 \arguments{
 \item{x}{object to check.}
+
+\item{warn}{issue a \link{warning} describing the offending feature when returning
+\code{FALSE}?}
 }
 \value{
 \code{TRUE} or \code{FALSE}
