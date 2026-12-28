@@ -4,17 +4,19 @@
 \alias{is_path}
 \title{Check that x is a Valid Path}
 \usage{
-is_path(x, require_sep = TRUE)
+is_path(x, require_sep = TRUE, warn = TRUE)
 }
 \arguments{
 \item{x}{object to check.}
 
 \item{require_sep}{should \code{x} include a file separator? Ignored if \code{x} is
 \code{"."} or \code{".."}.}
+
+\item{warn}{issue a \link{warning} describing the offending feature when returning
+\code{FALSE}?}
 }
 \value{
-\code{TRUE} or \code{FALSE} indicating if \code{x} is a valid path, possibly containing a
-valid filename.
+\code{TRUE} or \code{FALSE}
 }
 \description{
 Check that \code{x} is a valid path, possibly containing a valid filename.
@@ -182,6 +184,7 @@ in the vignette \emph{Git and GitHub} of package
 Other collections of checks on type and length:
 \code{\link[=all_characters]{all_characters()}},
 \code{\link[=all_names]{all_names()}},
+\code{\link[=is_factor]{is_factor()}},
 \code{\link[=is_logical]{is_logical()}},
 \code{\link[=is_natural]{is_natural()}},
 \code{\link[=is_number]{is_number()}},
