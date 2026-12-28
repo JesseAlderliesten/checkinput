@@ -3,7 +3,7 @@
 #' Check that `x` is a [character vector][is.character()] of the correct length
 #' with only allowed values.
 #'
-#' @inheritParams is_logical x allow_zerolength allow_NA
+#' @inheritParams is_logical x allow_zerolength allow_NA warn
 #' @param allow_empty `TRUE` or `FALSE`: allow empty strings (`""`) in `x`?
 #'
 #' @details
@@ -37,16 +37,21 @@
 all_characters <- function(x,
                            allow_empty = FALSE,
                            allow_zerolength = FALSE,
-                           allow_NA = FALSE) {
+                           allow_NA = FALSE,
+                           warn = TRUE) {
   stopifnot(is_logical(allow_empty),
             is_logical(allow_zerolength),
-            is_logical(allow_NA))
+            is_logical(allow_NA),
+            is_logical(warn))
 
-  # is.null(dim(x)) is needed to return `FALSE` for matrices with a single value
-  is.character(x) && is.null(dim(x)) &&
-    (allow_empty || all(nzchar(x, keepNA = FALSE))) &&
-    (allow_zerolength || length(x) > 0) &&
-    (allow_NA || !anyNA(x))
+  .is_type(x = x, type = "character", warn = warn) &&
+    .dim_NULL(x = x, warn = warn) &&
+    .length_OK(x,
+               allow_vector = TRUE,
+               allow_zerolength = allow_zerolength,
+               warn = warn) &&
+    .NAs_OK(x = x, allow_NA = allow_NA, warn = warn) &&
+    .empty_OK(x = x, allow_empty = allow_empty, warn = warn)
 }
 
 #' @rdname all_characters
@@ -54,11 +59,16 @@ all_characters <- function(x,
 is_character <- function(x,
                          allow_empty = FALSE,
                          allow_zerolength = FALSE,
-                         allow_NA = FALSE) {
-  # Argument checking is deferred to all_characters().
-  length(x) < 2L &&
-    all_characters(x,
-                   allow_empty = allow_empty,
-                   allow_zerolength = allow_zerolength,
-                   allow_NA = allow_NA)
+                         allow_NA = FALSE,
+                         warn = TRUE) {
+  # Argument checking is deferred to all_characters()
+  all_characters(x,
+                 allow_empty = allow_empty,
+                 allow_zerolength = allow_zerolength,
+                 allow_NA = allow_NA,
+                 warn = warn) &&
+    .length_OK(x,
+               allow_vector = FALSE,
+               allow_zerolength = allow_zerolength,
+               warn = warn)
 }

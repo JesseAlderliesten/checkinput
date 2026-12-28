@@ -8,25 +8,45 @@
 \alias{is_positive}
 \title{Check that x Contains Numbers}
 \usage{
-is_number(x, allow_zerolength = FALSE, allow_NA = FALSE, allow_NaN = FALSE)
+is_number(
+  x,
+  allow_zerolength = FALSE,
+  allow_NA = FALSE,
+  allow_NaN = FALSE,
+  warn = TRUE
+)
 
-all_numbers(x, allow_zerolength = FALSE, allow_NA = FALSE, allow_NaN = FALSE)
+all_numbers(
+  x,
+  allow_zerolength = FALSE,
+  allow_NA = FALSE,
+  allow_NaN = FALSE,
+  warn = TRUE
+)
 
 is_nonnegative(
   x,
   allow_zerolength = FALSE,
   allow_NA = FALSE,
-  allow_NaN = FALSE
+  allow_NaN = FALSE,
+  warn = TRUE
 )
 
 all_nonnegative(
   x,
   allow_zerolength = FALSE,
   allow_NA = FALSE,
-  allow_NaN = FALSE
+  allow_NaN = FALSE,
+  warn = TRUE
 )
 
-is_positive(x, allow_zerolength = FALSE, allow_NA = FALSE, allow_NaN = FALSE)
+is_positive(
+  x,
+  allow_zerolength = FALSE,
+  allow_NA = FALSE,
+  allow_NaN = FALSE,
+  warn = TRUE
+)
 }
 \arguments{
 \item{x}{object to check.}
@@ -38,6 +58,9 @@ is_positive(x, allow_zerolength = FALSE, allow_NA = FALSE, allow_NaN = FALSE)
 \link[=typeof]{type} in \code{x}?}
 
 \item{allow_NaN}{\code{TRUE} or \code{FALSE}: allow \code{\link{NaN}} in \code{x}?}
+
+\item{warn}{issue a \link{warning} describing the offending feature when returning
+\code{FALSE}?}
 }
 \value{
 \code{TRUE} or \code{FALSE}

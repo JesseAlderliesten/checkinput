@@ -12,7 +12,8 @@ is_natural(
   allow_zerolength = FALSE,
   allow_NA = FALSE,
   allow_NaN = FALSE,
-  tol = .Machine$double.eps^0.5
+  tol = .Machine$double.eps^0.5,
+  warn = TRUE
 )
 
 all_natural(
@@ -21,7 +22,8 @@ all_natural(
   allow_zerolength = FALSE,
   allow_NA = FALSE,
   allow_NaN = FALSE,
-  tol = .Machine$double.eps^0.5
+  tol = .Machine$double.eps^0.5,
+  warn = TRUE
 )
 
 make_natural(
@@ -49,6 +51,9 @@ make_natural(
 
 \item{tol}{a \link[=is_positive]{positive} number smaller than \code{0.5}. Numbers
 that differ less than \code{tol} are considered equal.}
+
+\item{warn}{issue a \link{warning} describing the offending feature when returning
+\code{FALSE}?}
 
 \item{all}{\code{TRUE} or \code{FALSE}: use \code{all_natural()} instead of \code{is_natural()}?}
 }

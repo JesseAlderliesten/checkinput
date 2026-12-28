@@ -11,11 +11,12 @@ is_factor(
   allow_NA = FALSE,
   allow_NA_vals = FALSE,
   allow_NA_unrepaired = TRUE,
-  allow_unused = TRUE
+  allow_unused = TRUE,
+  warn = TRUE
 )
 }
 \arguments{
-\item{x}{Object to check.}
+\item{x}{object to check.}
 
 \item{allow_empty}{\code{TRUE} or \code{FALSE}: allow empty strings (\code{""}) in the
 levels of \code{x}?}
@@ -31,6 +32,9 @@ levels of \code{x}?}
 \code{x} if they are \strong{not} in the levels of \code{x}?}
 
 \item{allow_unused}{\code{TRUE} or \code{FALSE}: allow unused levels in \code{x}?}
+
+\item{warn}{issue a \link{warning} describing the offending feature when returning
+\code{FALSE}?}
 }
 \value{
 \code{TRUE} or \code{FALSE}
@@ -80,8 +84,8 @@ is_factor(f3)
 \seealso{
 \code{\link[=addNA]{addNA()}}, \code{\link[=factor]{factor()}}, \code{\link[=levels]{levels()}} used by this function
 
-\code{\link[progutils:reorder_levels]{progutils::reorder_levels()}}, \code{\link[progutils:repair_factor]{progutils::repair_factor()}}, and
-\code{\link[progutils:replace_vals]{progutils::replace_vals()}} for operations on factors
+\code{\link[progutils:reorder_levels]{progutils::reorder_levels()}} and \code{\link[progutils:replace_vals]{progutils::replace_vals()}} for operations
+on factors
 
 Other collections of checks on type and length:
 \code{\link[=all_characters]{all_characters()}},

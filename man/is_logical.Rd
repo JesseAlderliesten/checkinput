@@ -4,7 +4,7 @@
 \alias{is_logical}
 \title{Check that x is Logical}
 \usage{
-is_logical(x, allow_zerolength = FALSE, allow_NA = FALSE)
+is_logical(x, allow_zerolength = FALSE, allow_NA = FALSE, warn = TRUE)
 }
 \arguments{
 \item{x}{object to check.}
@@ -12,7 +12,11 @@ is_logical(x, allow_zerolength = FALSE, allow_NA = FALSE)
 \item{allow_zerolength}{\code{TRUE} or \code{FALSE}: allow
 \link[=is_zerolength]{zero-length} \code{x} of the correct \link[=typeof]{type}?}
 
-\item{allow_NA}{\code{TRUE} or \code{FALSE}: allow \code{\link{NA}} of the correct type in \code{x}?}
+\item{allow_NA}{\code{TRUE} or \code{FALSE}: allow \code{\link{NA}} of the correct
+\link[=typeof]{type} in \code{x}?}
+
+\item{warn}{issue a \link{warning} describing the offending feature when returning
+\code{FALSE}?}
 }
 \value{
 \code{TRUE} or \code{FALSE}
@@ -28,12 +32,14 @@ Check that \code{x} is a length-one \link{logical} vector with only allowed valu
 \item \code{\link[=is_zerolength]{logical(0)}} and \code{allow_zerolength} is \code{TRUE}
 \item logical-type \code{\link{NA}} and \code{allow_NA} is \code{TRUE}
 }
+
+Otherwise \code{FALSE} is returned, with warnings indicating the issues.
 }
 \examples{
 is_logical(TRUE) # TRUE
 is_logical(c(TRUE, TRUE)) # FALSE: incorrect length
 is_logical(2) # FALSE: incorrect type
-is_logical(NA, allow_NA = FALSE) # FALSE
+is_logical(NA, allow_NA = FALSE) # FALSE: containing NAs
 is_logical(NA, allow_NA = TRUE) # TRUE
 is_logical(NA_character_, allow_NA = TRUE) # FALSE: incorrect type
 is_logical(matrix(TRUE)) # FALSE: has non-NULL dimensions
@@ -44,6 +50,7 @@ is_logical(data.frame(TRUE)) # FALSE: has non-NULL dimensions
 Other collections of checks on type and length:
 \code{\link[=all_characters]{all_characters()}},
 \code{\link[=all_names]{all_names()}},
+\code{\link[=is_factor]{is_factor()}},
 \code{\link[=is_natural]{is_natural()}},
 \code{\link[=is_number]{is_number()}},
 \code{\link[=is_path]{is_path()}},

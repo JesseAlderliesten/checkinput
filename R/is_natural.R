@@ -3,7 +3,7 @@
 #' Check element-wise near-equality to natural numbers while allowing for small
 #' numeric errors, or make such values natural numbers.
 #'
-#' @inheritParams is_number x allow_zerolength allow_NaN
+#' @inheritParams is_number x allow_zerolength allow_NaN warn
 #' @param include_zero include zero among the natural numbers?
 #' @param allow_NA `TRUE` or `FALSE`: allow [`NA_integer_`] and [`NA_real_`] in
 #' `x`?
@@ -168,14 +168,19 @@ is_natural <- function(x,
                        allow_zerolength = FALSE,
                        allow_NA = FALSE,
                        allow_NaN = FALSE,
-                       tol = .Machine$double.eps^0.5) {
+                       tol = .Machine$double.eps^0.5,
+                       warn = TRUE) {
   all_natural(x = x,
               include_zero = include_zero,
               allow_zerolength = allow_zerolength,
               allow_NA = allow_NA,
               allow_NaN = allow_NaN,
-              tol = tol) &&
-    length(x) <= 1L
+              tol = tol,
+              warn = warn) &&
+    .length_OK(x,
+               allow_vector = FALSE,
+               allow_zerolength = allow_zerolength,
+               warn = warn)
 }
 
 #' @rdname is_natural
@@ -185,28 +190,49 @@ all_natural <- function(x,
                         allow_zerolength = FALSE,
                         allow_NA = FALSE,
                         allow_NaN = FALSE,
-                        tol = .Machine$double.eps^0.5) {
+                        tol = .Machine$double.eps^0.5,
+                        warn = TRUE) {
+  tol_limit <- 0.5
   # The other arguments are checked in 'all_numbers()'.
-  stopifnot(is_logical(include_zero), is_positive(tol), tol < 0.5)
+  stopifnot(is_logical(include_zero),
+            is_positive(tol),
+            tol < tol_limit)
 
   if(!all_numbers(x = x,
                   allow_zerolength = allow_zerolength,
                   allow_NA = allow_NA,
-                  allow_NaN = allow_NaN)) {
+                  allow_NaN = allow_NaN,
+                  warn = warn)) {
     return(FALSE)
   }
 
-  if(include_zero) {
-    if(any(x < 0 | x > .Machine$integer.max | is.infinite(x), na.rm = TRUE)) {
-      return(FALSE)
+  if(any(x < tol_limit * !include_zero | x > .Machine$integer.max,
+         na.rm = TRUE)) {
+    if(warn) {
+      .warn_FALSE(
+        x = x,
+        text = paste0(
+          "contains values that are smaller than ",
+          if(include_zero) {"'0'"
+          } else {
+            paste0(paste_quoted(1 - tol_limit),
+                   " while 'include_zero' is 'FALSE'")
+          },
+          ",\nor values that are larger than '.Machine$integer.max'"))
     }
-  } else {
-    if(any(x < 0.5 | x > .Machine$integer.max | is.infinite(x), na.rm = TRUE)) {
-      return(FALSE)
-    }
+    return(FALSE)
   }
 
-  is.integer(x) || all(abs(x - round(x)) < tol, na.rm = TRUE)
+  # To do:
+  # - Make 'assert_nearly_natural()'?
+  res <- is.integer(x) || all(abs(x - round(x)) < tol, na.rm = TRUE)
+  if(!res && warn) {
+    .warn_FALSE(x = x,
+                text = paste0("contains values that differ too much from the",
+                              " natural numbers"))
+  }
+
+  res
 }
 
 #' @rdname is_natural
@@ -218,7 +244,7 @@ make_natural <- function(x,
                          allow_NaN = FALSE,
                          tol = .Machine$double.eps^0.5,
                          all = FALSE) {
-  name_x <- deparse1(substitute(x))
+  name_x <- deparse1(substitute(expr = x))
   stopifnot(is_logical(all))
 
   if(all) {
@@ -227,7 +253,8 @@ make_natural <- function(x,
                     allow_zerolength = allow_zerolength,
                     allow_NA = allow_NA,
                     allow_NaN = allow_NaN,
-                    tol = tol)) {
+                    tol = tol,
+                    warn = TRUE)) {
       stop("checkinput::all_natural(", name_x, ") is not TRUE")
     }
   } else {
@@ -236,7 +263,8 @@ make_natural <- function(x,
                    allow_zerolength = allow_zerolength,
                    allow_NA = allow_NA,
                    allow_NaN = allow_NaN,
-                   tol = tol)) {
+                   tol = tol,
+                   warn = TRUE)) {
       stop("checkinput::is_natural(", name_x, ") is not TRUE")
     }
   }

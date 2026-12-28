@@ -2,7 +2,6 @@
 #'
 #' Check that `x` is a valid [factor] with only allowed values in its [levels].
 #'
-#' @param x Object to check.
 #' @param allow_empty `TRUE` or `FALSE`: allow empty strings (`""`) in the
 #' levels of `x`?
 #' @param allow_zerolength `TRUE` or `FALSE`: allow
@@ -12,6 +11,7 @@
 #' @param allow_NA_unrepaired `TRUE` or `FALSE`: allow [NA]s in the values of
 #' `x` if they are **not** in the levels of `x`?
 #' @param allow_unused `TRUE` or `FALSE`: allow unused levels in `x`?
+#' @inheritParams is_logical x warn
 #'
 #' @details
 #' `x` should be a [factor] with character-type [levels] according to
@@ -39,8 +39,8 @@
 #' @seealso
 #' [addNA()], [factor()], [levels()] used by this function
 #'
-#' [progutils::reorder_levels()], [progutils::repair_factor()], and
-#' [progutils::replace_vals()] for operations on factors
+#' [progutils::reorder_levels()] and [progutils::replace_vals()] for operations
+#' on factors
 #'
 #' @family
 #' collections of checks on type and length
@@ -66,52 +66,68 @@
 #' @export
 is_factor <- function(x, allow_empty = FALSE, allow_zerolength = FALSE,
                       allow_NA = FALSE, allow_NA_vals = FALSE,
-                      allow_NA_unrepaired = TRUE, allow_unused = TRUE) {
+                      allow_NA_unrepaired = TRUE, allow_unused = TRUE,
+                      warn = TRUE) {
   stopifnot(is_logical(allow_NA_vals), is_logical(allow_NA_unrepaired),
-            is_logical(allow_unused))
+            is_logical(allow_unused),  is_logical(warn))
 
   if(!is.factor(x)) {
-    warning("'x' is not a factor: ", deparse(x))
+    if(warn) {
+      .warn_FALSE(x = x,
+                  text = paste0("is not a factor but an object of class ",
+                                paste_quoted(class(x))))
+    }
     return(FALSE)
   }
 
-  res <- TRUE
   levels_x <- levels(x)
+  # To do:
+  # - Issue a single warning instead of two?
   if(!all_characters(x = levels_x, allow_empty = allow_empty,
-                     allow_zerolength = allow_zerolength, allow_NA = allow_NA)) {
-    res <- FALSE
-    bool_problem <- !vapply(
-      X = levels_x, FUN = all_characters, FUN.VALUE = logical(1),
-      allow_empty = allow_empty, allow_zerolength = allow_zerolength,
-      allow_NA = allow_NA)
-
-    warning("Levels of 'x' are not character according to 'all_characters(x,",
-            " allow_empty = ", allow_empty, ",\nallow_zerolength = ",
-            allow_zerolength, ", allow_NA = ", allow_NA, ")':\n",
-            paste_quoted(levels_x[bool_problem]))
+                     allow_zerolength = allow_zerolength, allow_NA = allow_NA,
+                     warn = warn)) {
+    if(warn) {
+      bool_problem <- !vapply(
+        X = levels_x, FUN = all_characters, FUN.VALUE = logical(1),
+        allow_empty = allow_empty, allow_zerolength = allow_zerolength,
+        allow_NA = allow_NA, warn = FALSE)
+      .warn_FALSE(x = levels_x,
+                  text = paste0("has non-character levels: ",
+                                paste_quoted(levels_x[bool_problem])))
+    }
+    return(FALSE)
   }
 
   # Need 'as.character()' to work if 'NA' is present as level
   # in 'x', i.e., if 'x <- addNA(x)' has been called.
   if(!allow_NA_vals && anyNA(as.character(x))) {
-    res <- FALSE
-    warning("'x' contains 'NA'")
+    if(warn) {
+      .warn_FALSE(x = x, text = "contains 'NA' while 'allow_NA_vals' is 'FALSE'")
+    }
+    return(FALSE)
   }
 
   if(!allow_NA_unrepaired && !anyNA(levels(x)) && anyNA(as.character(x))) {
-    res <- FALSE
-    warning("'NA' is present as value in 'x' but not as level!")
+    if(warn) {
+      .warn_FALSE(x = x,
+                  text = paste0("contains 'NA' as value but not as level",
+                                " while 'allow_NA_unrepaired' is 'FALSE'"))
+    }
+    return(FALSE)
   }
 
   if(!allow_unused) {
     levels_unused <- levels_x[!(levels_x %in% levels(droplevels(x)))]
     if(length(levels_unused) > 0L) {
-      res <- FALSE
-      warning("Levels of 'x' are not present as values:\n",
-              paste_quoted(levels_unused))
+      if(warn) {
+        .warn_FALSE(x = x,
+                    text = paste0("contains levels that are not present as",
+                                  " values while 'allow_unused' is 'FALSE':\n",
+                                  paste_quoted(levels_unused)))
+      }
+      return(FALSE)
     }
   }
 
-  # An early return occurs if 'x' is not a factor.
-  res
+  TRUE
 }

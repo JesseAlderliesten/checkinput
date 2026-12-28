@@ -9,14 +9,16 @@ all_characters(
   x,
   allow_empty = FALSE,
   allow_zerolength = FALSE,
-  allow_NA = FALSE
+  allow_NA = FALSE,
+  warn = TRUE
 )
 
 is_character(
   x,
   allow_empty = FALSE,
   allow_zerolength = FALSE,
-  allow_NA = FALSE
+  allow_NA = FALSE,
+  warn = TRUE
 )
 }
 \arguments{
@@ -29,6 +31,9 @@ is_character(
 
 \item{allow_NA}{\code{TRUE} or \code{FALSE}: allow \code{\link{NA}} of the correct
 \link[=typeof]{type} in \code{x}?}
+
+\item{warn}{issue a \link{warning} describing the offending feature when returning
+\code{FALSE}?}
 }
 \value{
 \code{TRUE} or \code{FALSE}

@@ -5,7 +5,10 @@
 #' @param x object to check.
 #' @param allow_zerolength `TRUE` or `FALSE`: allow
 #' [zero-length][is_zerolength()] `x` of the correct [type][typeof()]?
-#' @param allow_NA `TRUE` or `FALSE`: allow [`NA`] of the correct type in `x`?
+#' @param allow_NA `TRUE` or `FALSE`: allow [`NA`] of the correct
+#' [type][typeof()] in `x`?
+#' @param warn issue a [warning] describing the offending feature when returning
+#' `FALSE`?
 #'
 #' @details
 #' `is_logical()` returns `TRUE` if `x` is
@@ -15,7 +18,10 @@
 #' - [`logical(0)`][is_zerolength()] and `allow_zerolength` is `TRUE`
 #' - logical-type [`NA`] and `allow_NA` is `TRUE`
 #'
-#' @returns `TRUE` or `FALSE`
+#' Otherwise `FALSE` is returned, with warnings indicating the issues.
+#'
+#' @returns
+#' `TRUE` or `FALSE`
 #'
 #' @family
 #' collections of checks on type and length
@@ -24,7 +30,7 @@
 #' is_logical(TRUE) # TRUE
 #' is_logical(c(TRUE, TRUE)) # FALSE: incorrect length
 #' is_logical(2) # FALSE: incorrect type
-#' is_logical(NA, allow_NA = FALSE) # FALSE
+#' is_logical(NA, allow_NA = FALSE) # FALSE: containing NAs
 #' is_logical(NA, allow_NA = TRUE) # TRUE
 #' is_logical(NA_character_, allow_NA = TRUE) # FALSE: incorrect type
 #' is_logical(matrix(TRUE)) # FALSE: has non-NULL dimensions
@@ -33,14 +39,20 @@
 #' @export
 is_logical <- function(x,
                        allow_zerolength = FALSE,
-                       allow_NA = FALSE) {
+                       allow_NA = FALSE,
+                       warn = TRUE) {
   stopifnot(isFALSE(allow_zerolength) || isTRUE(allow_zerolength),
             is.null(dim(allow_zerolength)),
             isFALSE(allow_NA) || isTRUE(allow_NA),
-            is.null(dim(allow_NA)))
+            is.null(dim(allow_NA)),
+            isFALSE(warn) || isTRUE(warn),
+            is.null(dim(warn)))
 
-  # is.null(dim(x)) is needed to return `FALSE` for matrices with a single value
-  is.logical(x) && is.null(dim(x)) &&
-    (length(x) == 1L || (allow_zerolength && length(x) == 0L)) &&
-    (allow_NA || !anyNA(x))
+  .is_type(x = x, type = "logical",warn = warn) &&
+    .dim_NULL(x = x, warn = warn) &&
+    .length_OK(x,
+               allow_vector = FALSE,
+               allow_zerolength = allow_zerolength,
+               warn = warn) &&
+    .NAs_OK(x = x, allow_NA = allow_NA, warn = warn)
 }
