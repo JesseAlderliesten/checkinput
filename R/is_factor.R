@@ -64,14 +64,19 @@
 #' is_factor(f3)
 #'
 #' @export
-is_factor <- function(x, allow_empty = FALSE, allow_zerolength = FALSE,
-                      allow_NA = FALSE, allow_NA_vals = FALSE,
-                      allow_NA_unrepaired = TRUE, allow_unused = TRUE,
+is_factor <- function(x, allow_empty = FALSE,
+                      allow_zerolength = FALSE,
+                      allow_NA = FALSE,
+                      allow_NA_vals = FALSE,
+                      allow_NA_unrepaired = TRUE,
+                      allow_unused = TRUE,
                       warn = TRUE,
                       arg = "x",
                       call = match.call()) {
   stopifnot(is_logical(allow_NA_vals, arg = "allow_NA_vals", call = call),
-            is_logical(allow_NA_unrepaired, arg = "allow_NA_unrepaired", call = call),
+            is_logical(allow_NA_unrepaired,
+                       arg = "allow_NA_unrepaired",
+                       call = call),
             is_logical(allow_unused, arg = "allow_unused", call = call),
             is_logical(warn, arg = "warn", call = call))
 
@@ -89,14 +94,20 @@ is_factor <- function(x, allow_empty = FALSE, allow_zerolength = FALSE,
   levels_x <- levels(x)
   # To do:
   # - Issue a single warning instead of two?
-  if(!all_characters(levels_x, allow_empty = allow_empty,
-                     allow_zerolength = allow_zerolength, allow_NA = allow_NA,
+  if(!all_characters(levels_x,
+                     allow_empty = allow_empty,
+                     allow_zerolength = allow_zerolength,
+                     allow_NA = allow_NA,
                      warn = FALSE)) {
     if(warn) {
       bool_problem <- !vapply(
-        X = levels_x, FUN = all_characters, FUN.VALUE = logical(1),
-        allow_empty = allow_empty, allow_zerolength = allow_zerolength,
-        allow_NA = allow_NA, warn = FALSE)
+        X = levels_x,
+        FUN = all_characters,
+        FUN.VALUE = logical(1),
+        allow_empty = allow_empty,
+        allow_zerolength = allow_zerolength,
+        allow_NA = allow_NA,
+        warn = FALSE)
       .warn_FALSE(x,
                   arg = arg,
                   text = paste0("has non-character levels according to",
