@@ -54,7 +54,7 @@ is_logical <- function(x,
             isFALSE(warn) || isTRUE(warn),
             is.null(dim(warn)))
 
-  .is_type(x, type = "logical", warn = warn, arg = arg, call = call) &&
+  is_type(x, type = "logical", warn = warn, arg = arg, call = call) &&
     .dim_NULL(x, warn = warn, arg = arg, call = call) &&
     .length_OK(x,
                allow_vector = FALSE,

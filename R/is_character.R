@@ -47,7 +47,7 @@ all_characters <- function(x,
             is_logical(allow_NA, arg = "allow_NA", call = call),
             is_logical(warn, arg = "warn", call = call))
 
-  .is_type(x, type = "character", warn = warn, call = call) &&
+  is_type(x, type = "character", warn = warn, call = call) &&
     .dim_NULL(x, warn = warn, call = call) &&
     .length_OK(x,
                allow_vector = TRUE,

@@ -87,7 +87,7 @@ is_number <- function(x,
             is_logical(allow_NaN, arg = "allow_NaN", call = call),
             is_logical(warn, arg = "warn", call = call))
 
-  .is_type(x, type = "numeric", warn = warn, call = call) &&
+  is_type(x, type = "numeric", warn = warn, call = call) &&
     .dim_NULL(x, warn = warn, call = call) &&
     .length_OK(x,
                allow_vector = FALSE,
@@ -117,7 +117,7 @@ all_numbers <- function(x,
             is_logical(allow_NaN, arg = "allow_NaN", call = call),
             is_logical(warn, arg = "warn", call = call))
 
-  .is_type(x, type = "numeric", warn = warn, call = call) &&
+  is_type(x, type = "numeric", warn = warn, call = call) &&
     .dim_NULL(x, warn = warn, call = call) &&
     .length_OK(x,
                allow_vector = TRUE,
