@@ -4,13 +4,19 @@
 \alias{all_names}
 \title{Check that x Contains Unique, Syntactically Valid, Unadjusted Names}
 \usage{
-all_names(x, warn = TRUE)
+all_names(x, warn = TRUE, arg = "x", call = match.call())
 }
 \arguments{
 \item{x}{object to check.}
 
-\item{warn}{issue a \link{warning} describing the offending feature when returning
-\code{FALSE}?}
+\item{warn}{\code{TRUE} or \code{FALSE}: issue a \link{warning} describing the offending
+feature when returning \code{FALSE}?}
+
+\item{arg}{the argument name to be mentioned in the warning message if the
+function returns \code{FALSE}.}
+
+\item{call}{the call to be mentioned in the warning message if the function
+returns \code{FALSE}.}
 }
 \value{
 \code{TRUE} or \code{FALSE}
@@ -178,17 +184,21 @@ to transliterate non-ASCII characters.
 \examples{
 valid_names <- c("a", "b2a")
 all_names(x = valid_names) # TRUE
-all_names(x = c(valid_names, valid_names[1L])) # FALSE: duplicated name
+all_names(x = c(valid_names, valid_names[1L])) # FALSE: names occur more than once
 
-invalid_names <- c("a", "ab#cd", "", "for", "..", "..23")
-# Syntactically invalid names: the character '#' makes names
-# invalid, '""' is an empty name, 'for', '..', and '..23' are
-# reserved words.
-all_names(x = invalid_names) # FALSE
+# The character '#' makes names syntactically invalid,
+# '""' is an empty name, 'for' is a reserved word.
+invalid_names <- c("a", "ab#cd", "", "for")
+all_names(x = invalid_names) # FALSE: syntactically invalid names
 
 # Names that have been made valid are suspicious
-# (but make.names() does not adjust ".." or "..23"):
-all_names(x = make.names(invalid_names)) # FALSE
+all_names(x = make.names(invalid_names))
+
+# make.names() does not adjust names like '".."' or '"..23"' that
+# are syntactically invalid because they are reserved words:
+invalid_names_p2 <- c("..", "..23")
+all_names(x = invalid_names_p2) # FALSE: syntactically invalid names
+make.names(invalid_names_p2) # input is returned unchanged
 
 # Suspicious names generate FALSE:
 all_names(x = c("e.2", "a.1b", ".TRUE", "..22c", "a...2",
@@ -196,10 +206,10 @@ all_names(x = c("e.2", "a.1b", ".TRUE", "..22c", "a...2",
 
 all_names(x = "abc_def") # TRUE: 'all_names()' allows underscores
 
-# FALSE because names() on an object without names returns NULL:
-all_names(x = names(1:3))
+# names() on an object without names returns 'NULL':
+all_names(x = names(1:3)) # FALSE: type 'NULL' instead of 'character'
 
-all_names(13) # FALSE: 'x' is not a character vector
+all_names(13) # FALSE: 'x' has type 'double' instead of 'character'
 
 }
 \seealso{
