@@ -2,7 +2,7 @@
 #'
 #' Check that `x` is a valid path, possibly containing a valid filename.
 #'
-#' @inheritParams is_logical x warn
+#' @inheritParams is_logical x warn arg call
 #' @param require_sep should `x` include a file separator? Ignored if `x` is
 #' `"."` or `".."`.
 #'
@@ -157,30 +157,39 @@
 #' is_path(fs::path_wd("ab|cd.txt")) # FALSE, warning about '|'
 #'
 #' @export
-is_path <- function(x, require_sep = TRUE, warn = TRUE) {
-  stopifnot(is_logical(require_sep), is_logical(warn))
+is_path <- function(x,
+                    require_sep = TRUE,
+                    warn = TRUE,
+                    arg = "x",
+                    call = match.call()) {
+  stopifnot(is_logical(require_sep, arg = "require_sep", call = call),
+            is_logical(warn, arg = "warn", call = call))
   name_x <- paste_quoted(deparse(substitute(x, env = sys.frame(1L))))
   warning_path_comps <- paste0("path components in ", name_x, " should not")
   warning_filenames <- paste0("filenames in ", name_x, " should not")
 
-  if(!is_character(x, warn = warn)) {
+  if(!is_character(x, warn = warn, arg = arg, call = call)) {
     return(FALSE)
   }
 
   if(grepl(pattern = "^.:$", x = x)) {
     if(warn) {
-      .warn_FALSE(x = x,
+      .warn_FALSE(x,
+                  arg = arg,
                   text = paste0("the path should end in a slash if it is only",
-                                " a volume name"))
+                                " a volume name"),
+                  call = call)
     }
     return(FALSE)
   }
 
   if(grepl(pattern = '["*?|<>]', x = x)) {
     if(warn) {
-      .warn_FALSE(x = x,
-                  text = paste0("the path should not contain '\"', '*', '?',",
-                                " '|', '<' or '>'"))
+      .warn_FALSE(x,
+                  arg = arg,
+                  text = paste0("the path should not contain '\"', '*',",
+                                " '?', '|', '<' or '>'"),
+                  call = call)
     }
     return(FALSE)
   }
@@ -188,7 +197,10 @@ is_path <- function(x, require_sep = TRUE, warn = TRUE) {
   # "[[:cntrl:]]" matches the control characters, see help("regex")
   if(grepl(pattern = "[[:cntrl:]]", x = x)) {
     if(warn) {
-      .warn_FALSE(x = x, text = "the path should not contain control characters")
+      .warn_FALSE(x,
+                  arg = arg,
+                  text = "the path should not contain control characters",
+                  call = call)
     }
     return(FALSE)
   }
@@ -205,8 +217,10 @@ is_path <- function(x, require_sep = TRUE, warn = TRUE) {
   if(any(windows_reserved %in% tolower(path_comp))) {
     if(warn) {
       .warn_FALSE(x = x,
+                  arg = arg,
                   text = paste0(warning_path_comps,
-                                " be Windows-reserved terms"))
+                                " be Windows-reserved terms"),
+                  call = call)
     }
     return(FALSE)
   }
@@ -215,22 +229,27 @@ is_path <- function(x, require_sep = TRUE, warn = TRUE) {
   # colons are allowed in the first path component
   if(any(ind_colon > 1L)) {
     if(warn) {
-      .warn_FALSE(x = x, text = paste0(warning_path_comps, " contain ':'"))
+      .warn_FALSE(x,
+                  arg = arg,
+                  text = paste0(warning_path_comps, " contain ':'"),
+                  call = call)
     }
     return(FALSE)
   }
 
-  bool_path_dot <- endsWith(x = path_comp, suffix = ".")
+  bool_path_dot <- endsWith(path_comp, suffix = ".")
   # "." and ".." are allowed as first path component to denote
   # the working directory and the parent directory, respectively
   if(bool_path_dot[1] && path_comp[1] %in% c(".", "..")) {
     bool_path_dot[1] <- FALSE
   }
-  if(any(bool_path_dot | endsWith(x = path_comp, suffix = " "))) {
+  if(any(bool_path_dot | endsWith(path_comp, suffix = " "))) {
     if(warn) {
-      .warn_FALSE(x = x,
+      .warn_FALSE(x,
+                  arg = arg,
                   text = paste0(warning_path_comps,
-                                " end with ' ' (i.e., a space) or '.'"))
+                                " end with ' ' (i.e., a space) or '.'"),
+                  call = call)
     }
     return(FALSE)
   }
@@ -240,8 +259,10 @@ is_path <- function(x, require_sep = TRUE, warn = TRUE) {
      !grepl(pattern = "\\\\|/", x = x)) {
     if(warn) {
       .warn_FALSE(x = x,
+                  arg = arg,
                   text = paste0(name_x, " should contain file separators",
-                                " ('/' or '\\') if 'require_sep' is 'TRUE')"))
+                                " ('/' or '\\') if 'require_sep' is 'TRUE')"),
+                  call = call)
     }
     return(FALSE)
   }
@@ -259,10 +280,12 @@ is_path <- function(x, require_sep = TRUE, warn = TRUE) {
   if(has_file_ext) {
     if(endsWith(x, suffix = "/") || endsWith(x, suffix = "\\")) {
       if(warn) {
-        .warn_FALSE(x = x,
+        .warn_FALSE(x,
+                    arg = arg,
                     text = paste0(warning_filenames,
                                   " end with a slash or backslash:\n",
-                                  paste_quoted(filename)))
+                                  paste_quoted(filename)),
+                    call = call)
       }
       return(FALSE)
     }
@@ -271,6 +294,7 @@ is_path <- function(x, require_sep = TRUE, warn = TRUE) {
       if(warn) {
         .warn_FALSE(
           x = x,
+          arg = arg,
           text = paste0(
             "filenames without extension in ", name_x, " should not be empty:\n",
             paste_quoted(filename_no_ext), ".\n\nThis is probably caused by a",
@@ -281,27 +305,32 @@ is_path <- function(x, require_sep = TRUE, warn = TRUE) {
             " the package maintainer:\nare functions that check for the",
             " presence of file extensions looking for a\ndifferent pattern",
             " than functions that remove these extensions?"
-          ))
+          ),
+          call = call)
       }
       return(FALSE)
     }
 
-    if(startsWith(x = filename, prefix = " ") ||
-       startsWith(x = filename, prefix = "-")) {
+    if(startsWith(filename, prefix = " ") ||
+       startsWith(filename, prefix = "-")) {
       if(warn) {
-        .warn_FALSE(x = x,
+        .warn_FALSE(x,
+                    arg = arg,
                     text = paste0(warning_filenames,
                                   " start with ' ' (i.e., a space) or '-':\n",
-                                  paste_quoted(filename)))
+                                  paste_quoted(filename)),
+                    call = call)
       }
       return(FALSE)
     }
 
     if(grepl(pattern = ":", x = filename, fixed = TRUE)) {
       if(warn) {
-        .warn_FALSE(x = x,
+        .warn_FALSE(x,
+                    arg = arg,
                     text = paste0(warning_filenames, " contain ':':\n",
-                                  paste_quoted(filename)))
+                                  paste_quoted(filename)),
+                    call = call)
       }
       return(FALSE)
     }
@@ -310,16 +339,21 @@ is_path <- function(x, require_sep = TRUE, warn = TRUE) {
       (endsWith(filename_no_ext, suffix = ".") ||
          # To catch filenames ending in a dot, e.g., "ff..txt": modified
          # from fs::path_ext_remove() to only remove a single dot
-         endsWith(sub("\\.([^.]+)$", "", filename, perl = TRUE), suffix = "."))
+         endsWith(
+           sub(pattern = "\\.([^.]+)$", replacement = "", x = filename,
+               perl = TRUE),
+           suffix = "."))
 
-    if(endsWith(x = filename_no_ext, suffix = " ") ||
-       endsWith(x = filename_no_ext, suffix = ".") ||
+    if(endsWith(filename_no_ext, suffix = " ") ||
+       endsWith(filename_no_ext, suffix = ".") ||
        filename_dot) {
       if(warn) {
         .warn_FALSE(x = x,
+                    arg = arg,
                     text = paste0(warning_filenames, " end with ' ' (i.e., a",
                                   " space) or '.' before their extension:\n",
-                                  paste_quoted(filename_no_ext)))
+                                  paste_quoted(filename_no_ext)),
+                    call = call)
       }
       return(FALSE)
     }

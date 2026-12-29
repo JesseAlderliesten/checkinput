@@ -77,13 +77,13 @@ expect_silent(expect_false(is_zerolength(x = FALSE, invert = FALSE, warn = FALSE
 expect_warning(
   expect_error(
     is_zerolength(x = NULL, invert = NA, warn = TRUE),
-    pattern = "is_logical(invert) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(invert", fixed = TRUE),
   pattern = "contains 'NA' while 'allow_NA' is 'FALSE'",
   strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_zerolength(x = NULL, warn = NA),
-    pattern = "is_logical(warn) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(warn", fixed = TRUE),
   pattern = "contains 'NA' while 'allow_NA' is 'FALSE'",
   strict = TRUE, fixed = TRUE)
 

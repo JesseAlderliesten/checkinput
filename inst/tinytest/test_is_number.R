@@ -1,14 +1,14 @@
 #### Create objects to use in tests ####
 false_true <- list(FALSE, TRUE)
-warn_character <- "has type 'character' instead of 'numeric'"
-warn_complex <- "has type 'complex' instead of 'numeric'"
-warn_dim <- "has dimensions (1, 1) instead of 'NULL'"
-warn_double <- "has type 'double' instead of 'logical'"
-warn_list <- "has type 'list' instead of 'numeric'"
-warn_logical <- "has type 'logical' instead of 'numeric'"
+warn_character <- "has type 'character' instead of being 'numeric'"
+warn_complex <- "has type 'complex' instead of being 'numeric'"
+warn_dim <- "has dimensions c(1L, 1L) instead of 'NULL'"
+warn_double <- "is numeric with type 'double' instead of 'logical'"
+warn_list <- "has type 'list' instead of being 'numeric'"
+warn_logical <- "has type 'logical' instead of being 'numeric'"
 warn_NA <- "contains 'NA' while 'allow_NA' is 'FALSE'"
 warn_NaN <- "contains 'NaN' while 'allow_NaN' is 'FALSE'"
-warn_NULL <- "has type 'NULL' instead of 'numeric'"
+warn_NULL <- "has type 'NULL' instead of being 'numeric'"
 warn_zerolength <- "has length '0' while 'allow_zerolength' is 'FALSE'"
 
 
@@ -701,129 +701,129 @@ for(allow_NaN in false_true) {
 expect_warning(
   expect_error(
     is_number(x = 3, allow_zerolength = 1, warn = TRUE),
-    pattern = "is_logical(allow_zerolength) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_zerolength", fixed = TRUE),
   pattern = warn_double, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_number(x = 3, allow_zerolength = NA, warn = TRUE),
-    pattern = "is_logical(allow_zerolength) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_zerolength", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_number(x = 3, allow_zerolength = logical(0), warn = TRUE),
-    pattern = "is_logical(allow_zerolength) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_zerolength", fixed = TRUE),
   pattern = warn_zerolength, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_number(x = 3, allow_NA = 1, warn = TRUE),
-    pattern = "is_logical(allow_NA) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA", fixed = TRUE),
   pattern = warn_double, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_number(x = 3, allow_NA = NA, warn = TRUE),
-    pattern = "is_logical(allow_NA) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_number(x = 3, allow_NA = logical(0), warn = TRUE),
-    pattern = "is_logical(allow_NA) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA", fixed = TRUE),
   pattern = warn_zerolength, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_number(x = 3, allow_NaN = 1, warn = TRUE),
-    pattern = "is_logical(allow_NaN) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NaN", fixed = TRUE),
   pattern = warn_double, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_number(x = 3, allow_NaN = NA, warn = TRUE),
-    pattern = "is_logical(allow_NaN) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NaN", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_number(x = 3, allow_NaN = logical(0), warn = TRUE),
-    pattern = "is_logical(allow_NaN) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NaN", fixed = TRUE),
   pattern = warn_zerolength, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_number(x = 3, warn = 1),
-    pattern = "is_logical(warn) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(warn", fixed = TRUE),
   pattern = warn_double, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_number(x = 3, warn = NA),
-    pattern = "is_logical(warn) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(warn", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_number(x = 3, warn = logical(0)),
-    pattern = "is_logical(warn) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(warn", fixed = TRUE),
   pattern = warn_zerolength, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     all_numbers(x = 3, allow_zerolength = 1, warn = TRUE),
-    pattern = "is_logical(allow_zerolength) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_zerolength", fixed = TRUE),
   pattern = warn_double, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_numbers(x = 3, allow_zerolength = NA, warn = TRUE),
-    pattern = "is_logical(allow_zerolength) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_zerolength", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_numbers(x = 3, allow_zerolength = logical(0), warn = TRUE),
-    pattern = "is_logical(allow_zerolength) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_zerolength", fixed = TRUE),
   pattern = warn_zerolength, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     all_numbers(x = 3, allow_NA = 1, warn = TRUE),
-    pattern = "is_logical(allow_NA) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA", fixed = TRUE),
   pattern = warn_double, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_numbers(x = 3, allow_NA = NA, warn = TRUE),
-    pattern = "is_logical(allow_NA) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_numbers(x = 3, allow_NA = logical(0), warn = TRUE),
-    pattern = "is_logical(allow_NA) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA", fixed = TRUE),
   pattern = warn_zerolength, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     all_numbers(x = 3, allow_NaN = 1, warn = TRUE),
-    pattern = "is_logical(allow_NaN) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NaN", fixed = TRUE),
   pattern = warn_double, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_numbers(x = 3, allow_NaN = NA, warn = TRUE),
-    pattern = "is_logical(allow_NaN) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NaN", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_numbers(x = 3, allow_NaN = logical(0), warn = TRUE),
-    pattern = "is_logical(allow_NaN) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NaN", fixed = TRUE),
   pattern = warn_zerolength, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     all_numbers(x = 3, warn = 1),
-    pattern = "is_logical(warn) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(warn", fixed = TRUE),
   pattern = warn_double, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_numbers(x = 3, warn = NA),
-    pattern = "is_logical(warn) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(warn", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_numbers(x = 3, warn = logical(0)),
-    pattern = "is_logical(warn) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(warn", fixed = TRUE),
   pattern = warn_zerolength, strict = TRUE, fixed = TRUE)
 
 

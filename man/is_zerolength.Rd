@@ -4,15 +4,21 @@
 \alias{is_zerolength}
 \title{Check that x is a Zero-Length Object}
 \usage{
-is_zerolength(x, invert = FALSE, warn = TRUE)
+is_zerolength(x, invert = FALSE, warn = TRUE, arg = "x", call = match.call())
 }
 \arguments{
 \item{x}{object to check.}
 
 \item{invert}{check that \code{x} is \strong{not} a zero-length object?}
 
-\item{warn}{issue a \link{warning} describing the offending feature when returning
-\code{FALSE}?}
+\item{warn}{\code{TRUE} or \code{FALSE}: issue a \link{warning} describing the offending
+feature when returning \code{FALSE}?}
+
+\item{arg}{the argument name to be mentioned in the warning message if the
+function returns \code{FALSE}.}
+
+\item{call}{the call to be mentioned in the warning message if the function
+returns \code{FALSE}.}
 }
 \value{
 \code{TRUE} or \code{FALSE}

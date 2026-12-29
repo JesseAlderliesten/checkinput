@@ -10,7 +10,9 @@ all_characters(
   allow_empty = FALSE,
   allow_zerolength = FALSE,
   allow_NA = FALSE,
-  warn = TRUE
+  warn = TRUE,
+  arg = "x",
+  call = match.call()
 )
 
 is_character(
@@ -18,7 +20,9 @@ is_character(
   allow_empty = FALSE,
   allow_zerolength = FALSE,
   allow_NA = FALSE,
-  warn = TRUE
+  warn = TRUE,
+  arg = "x",
+  call = match.call()
 )
 }
 \arguments{
@@ -32,8 +36,14 @@ is_character(
 \item{allow_NA}{\code{TRUE} or \code{FALSE}: allow \code{\link{NA}} of the correct
 \link[=typeof]{type} in \code{x}?}
 
-\item{warn}{issue a \link{warning} describing the offending feature when returning
-\code{FALSE}?}
+\item{warn}{\code{TRUE} or \code{FALSE}: issue a \link{warning} describing the offending
+feature when returning \code{FALSE}?}
+
+\item{arg}{the argument name to be mentioned in the warning message if the
+function returns \code{FALSE}.}
+
+\item{call}{the call to be mentioned in the warning message if the function
+returns \code{FALSE}.}
 }
 \value{
 \code{TRUE} or \code{FALSE}
@@ -53,15 +63,15 @@ returns \code{TRUE} for \code{x} with length larger than zero. Both functions re
 }
 \examples{
 is_character("a") # TRUE
-is_character(c("a", "b")) # FALSE: incorrect length
+is_character(c("a", "b")) # FALSE: length '2' instead of '1'
 all_characters(c("a", "b")) # TRUE
-is_character(2) # FALSE: incorrect type
-is_character(NA_character_, allow_NA = FALSE) # FALSE
+is_character(2) # FALSE: type 'double' instead of 'character'
+is_character(NA_character_, allow_NA = FALSE) # FALSE: 'NA' while 'allow_NA' is 'FALSE'
 is_character(NA_character_, allow_NA = TRUE) # TRUE
-is_character(NA, allow_NA = TRUE) # FALSE: incorrect type
-is_character(factor("a")) # FALSE: incorrect type
-all_characters(matrix("a")) # FALSE: has non-NULL dimensions
-all_characters(data.frame("a")) # FALSE: has non-NULL dimensions
+is_character(NA, allow_NA = TRUE) # FALSE: type 'logical' instead of 'character'
+is_character(factor("a")) # FALSE: type 'integer' instead of 'character'
+all_characters(data.frame("a")) # FALSE: type 'list' instead of 'character'
+all_characters(matrix("a")) # FALSE: dimensions (1, 1) instead of 'NULL'
 
 }
 \seealso{

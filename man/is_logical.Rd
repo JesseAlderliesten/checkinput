@@ -4,7 +4,14 @@
 \alias{is_logical}
 \title{Check that x is Logical}
 \usage{
-is_logical(x, allow_zerolength = FALSE, allow_NA = FALSE, warn = TRUE)
+is_logical(
+  x,
+  allow_zerolength = FALSE,
+  allow_NA = FALSE,
+  warn = TRUE,
+  arg = "x",
+  call = match.call()
+)
 }
 \arguments{
 \item{x}{object to check.}
@@ -15,8 +22,14 @@ is_logical(x, allow_zerolength = FALSE, allow_NA = FALSE, warn = TRUE)
 \item{allow_NA}{\code{TRUE} or \code{FALSE}: allow \code{\link{NA}} of the correct
 \link[=typeof]{type} in \code{x}?}
 
-\item{warn}{issue a \link{warning} describing the offending feature when returning
-\code{FALSE}?}
+\item{warn}{\code{TRUE} or \code{FALSE}: issue a \link{warning} describing the offending
+feature when returning \code{FALSE}?}
+
+\item{arg}{the argument name to be mentioned in the warning message if the
+function returns \code{FALSE}.}
+
+\item{call}{the call to be mentioned in the warning message if the function
+returns \code{FALSE}.}
 }
 \value{
 \code{TRUE} or \code{FALSE}
@@ -38,12 +51,12 @@ Otherwise \code{FALSE} is returned, with warnings indicating the issues.
 \examples{
 is_logical(TRUE) # TRUE
 is_logical(c(TRUE, TRUE)) # FALSE: incorrect length
-is_logical(2) # FALSE: incorrect type
+is_logical(2) # FALSE: type 'double' instead of 'logical'
 is_logical(NA, allow_NA = FALSE) # FALSE: containing NAs
 is_logical(NA, allow_NA = TRUE) # TRUE
-is_logical(NA_character_, allow_NA = TRUE) # FALSE: incorrect type
+is_logical(NA_character_, allow_NA = TRUE) # FALSE: type 'character' instead of 'logical'
 is_logical(matrix(TRUE)) # FALSE: has non-NULL dimensions
-is_logical(data.frame(TRUE)) # FALSE: has non-NULL dimensions
+is_logical(data.frame(TRUE)) # FALSE: dimensions (1, 1) instead of 'NULL'
 
 }
 \seealso{

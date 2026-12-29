@@ -323,7 +323,7 @@ expect_warning(
 ##### Non-character input #####
 expect_warning(
   expect_false(is_path(3, require_sep = FALSE, warn = TRUE)),
-  pattern = "has type 'double' instead of 'character'",
+  pattern = "is numeric with type 'double' instead of 'character'",
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
@@ -343,28 +343,28 @@ expect_silent(expect_false(is_path(NA_character_, warn = FALSE)))
 expect_warning(
   expect_error(
     is_path(x = getwd(), require_sep = NA, warn = TRUE),
-    pattern = "is_logical(require_sep) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(require_sep", fixed = TRUE),
   pattern = "contains 'NA' while 'allow_NA' is 'FALSE'",
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_path(x = getwd(), warn = NA),
-    pattern = "is_logical(warn) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(warn", fixed = TRUE),
   pattern = "contains 'NA' while 'allow_NA' is 'FALSE'",
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_path(x = getwd(), require_sep = 1, warn = TRUE),
-    pattern = "is_logical(require_sep) is not TRUE", fixed = TRUE),
-  pattern = "has type 'double' instead of 'logical'", strict = TRUE, fixed = TRUE)
+    pattern = "is_logical(require_sep", fixed = TRUE),
+  pattern = "is numeric with type 'double' instead of 'logical'", strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_path(x = getwd(), warn = 1),
-    pattern = "is_logical(warn) is not TRUE", fixed = TRUE),
-  pattern = "has type 'double' instead of 'logical'", strict = TRUE, fixed = TRUE)
+    pattern = "is_logical(warn", fixed = TRUE),
+  pattern = "is numeric with type 'double' instead of 'logical'", strict = TRUE, fixed = TRUE)
 
 
 #### Cleaning up ####

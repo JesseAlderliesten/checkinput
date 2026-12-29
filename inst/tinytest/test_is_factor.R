@@ -7,9 +7,10 @@ f_na <- addNA(f)
 f_na_vals <- factor(x = f, levels = levels(f)[1:2])
 f_na_both <- addNA(f_na_vals)
 f_unused <- factor(letters[1:2], levels = letters[1:3])
-warn_double <- "has type 'double' instead of 'logical'"
+warn_double <- "is numeric with type 'double' instead of 'logical'"
 warn_NA <- "contains 'NA' while 'allow_NA' is 'FALSE'"
-warn_non_char <- "has non-character levels: "
+warn_non_char <- paste0("has non-character levels according to",
+                        " 'checkinput::all_characters(x, ...)': ")
 warn_unused <- paste0("contains levels that are not present as values while",
                       " 'allow_unused' is 'FALSE':\n")
 
@@ -152,77 +153,77 @@ expect_silent(expect_false(is_factor(x_char, warn = FALSE)))
 expect_warning(
   expect_error(
     is_factor(x = f, allow_empty = NA, warn = TRUE),
-    pattern = "is_logical(allow_empty) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_empty", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_factor(x = f, allow_empty = 1, warn = TRUE),
-    pattern = "is_logical(allow_empty) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_empty", fixed = TRUE),
   pattern = warn_double, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_factor(x = f, allow_zerolength = NA, warn = TRUE),
-    pattern = "is_logical(allow_zerolength) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_zerolength", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_factor(x = f, allow_zerolength = 1, warn = TRUE),
-    pattern = "is_logical(allow_zerolength) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_zerolength", fixed = TRUE),
   pattern = warn_double, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_factor(x = f, allow_NA = NA, warn = TRUE),
-    pattern = "is_logical(allow_NA) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_factor(x = f, allow_NA = 1, warn = TRUE),
-    pattern = "is_logical(allow_NA) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA", fixed = TRUE),
   pattern = warn_double, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_factor(x = f, allow_NA_vals = NA, warn = TRUE),
-    pattern = "is_logical(allow_NA_vals) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA_vals", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_factor(x = f, allow_NA_vals = 1, warn = TRUE),
-    pattern = "is_logical(allow_NA_vals) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA_vals", fixed = TRUE),
   pattern = warn_double, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_factor(x = f, allow_NA_unrepaired = NA, warn = TRUE),
-    pattern = "is_logical(allow_NA_unrepaired) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA_unrepaired", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_factor(x = f, allow_NA_unrepaired = 1, warn = TRUE),
-    pattern = "is_logical(allow_NA_unrepaired) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA_unrepaired", fixed = TRUE),
   pattern = warn_double, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_factor(x = f, allow_unused = NA, warn = TRUE),
-    pattern = "is_logical(allow_unused) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_unused", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_factor(x = f, allow_unused = 1, warn = TRUE),
-    pattern = "is_logical(allow_unused) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_unused", fixed = TRUE),
   pattern = warn_double, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_factor(x = f, warn = NA),
-    pattern = "is_logical(warn) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(warn", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_factor(x = f, warn = 1),
-    pattern = "is_logical(warn) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(warn", fixed = TRUE),
   pattern = warn_double, strict = TRUE, fixed = TRUE)
 
 

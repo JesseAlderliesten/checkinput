@@ -12,7 +12,9 @@ is_factor(
   allow_NA_vals = FALSE,
   allow_NA_unrepaired = TRUE,
   allow_unused = TRUE,
-  warn = TRUE
+  warn = TRUE,
+  arg = "x",
+  call = match.call()
 )
 }
 \arguments{
@@ -33,8 +35,14 @@ levels of \code{x}?}
 
 \item{allow_unused}{\code{TRUE} or \code{FALSE}: allow unused levels in \code{x}?}
 
-\item{warn}{issue a \link{warning} describing the offending feature when returning
-\code{FALSE}?}
+\item{warn}{\code{TRUE} or \code{FALSE}: issue a \link{warning} describing the offending
+feature when returning \code{FALSE}?}
+
+\item{arg}{the argument name to be mentioned in the warning message if the
+function returns \code{FALSE}.}
+
+\item{call}{the call to be mentioned in the warning message if the function
+returns \code{FALSE}.}
 }
 \value{
 \code{TRUE} or \code{FALSE}
@@ -66,11 +74,11 @@ Finally, \code{NA} can be present in both the levels of \code{x} and the values 
 char <- letters[c(1:2, 2:3)]
 fact <- factor(char)
 is_factor(fact) # TRUE
-is_factor(char) # FALSE, with a warning
+is_factor(char) # FALSE: an object of class 'character'
 
 fact_empty <- factor(c("a", "", "c"))
 is_factor(fact_empty, allow_empty = TRUE) # TRUE
-is_factor(fact_empty, allow_empty = FALSE) # FALSE, with a warning
+is_factor(fact_empty, allow_empty = FALSE) # FALSE: non-character levels
 
 f1 <- factor(1:2, levels = 1L) # NA in values
 f2 <- addNA(f1)                # NA in values and levels

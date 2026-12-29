@@ -30,20 +30,21 @@ expect_true(abs(x_large_double_neg + larger_than_tol - x_large_double_neg) > 0)
 expect_true(
   abs(x_large_double_neg + smaller_than_tol_large - x_large_double_neg) > 0)
 
-warn_character <- "has type 'character' instead of 'numeric'"
+warn_character <- "has type 'character' instead of being 'numeric'"
 warn_coercion <- "NAs introduced by coercion to integer range"
 warn_differ <- "contains values that differ too much from the natural numbers"
 warn_length <- "has length '2' instead of '1'"
 warn_length_4 <- "has length '4' instead of '1'"
 warn_nonpositive <- "contains non-positive numbers"
+warn_not_numeric <- "instead of being 'numeric'"
 warn_smaller <- paste0("contains values that are smaller than '0.5' while",
-                       " 'include_zero' is 'FALSE',\nor values that are larger",
+                       " 'include_zero' is 'FALSE', or values that are larger",
                        " than '.Machine$integer.max'")
 warn_NA <- "contains 'NA' while 'allow_NA' is 'FALSE'"
 warn_NaN <- "contains 'NaN' while 'allow_NaN' is 'FALSE'"
-warn_negative <- paste0("contains values that are smaller than '0',\nor",
+warn_negative <- paste0("contains values that are smaller than '0', or",
                         " values that are larger than '.Machine$integer.max'")
-warn_NULL <- "has type 'NULL' instead of 'numeric'"
+warn_NULL <- "has type 'NULL' instead of being 'numeric'"
 warn_zerolength <- "has length '0' while 'allow_zerolength' is 'FALSE'"
 
 
@@ -85,7 +86,7 @@ expect_warning(
 expect_true(is_natural(numeric(0), allow_zerolength = TRUE, warn = TRUE))
 expect_warning(
   expect_false(is_natural(logical(0), allow_zerolength = TRUE, warn = TRUE)),
-  pattern = "has type 'logical' instead of 'numeric'",
+  pattern = "has type 'logical' instead of being 'numeric'",
   fixed = TRUE, strict = TRUE)
 expect_warning(
   expect_false(is_natural(NULL, allow_zerolength = TRUE, warn = TRUE)),
@@ -93,11 +94,11 @@ expect_warning(
 
 expect_warning(
   expect_false(all_natural(data.frame(1:3), warn = TRUE)),
-  pattern = "has type 'list' instead of 'numeric'",
+  pattern = "has type 'list' instead of being 'numeric'",
   fixed = TRUE, strict = TRUE)
 expect_warning(
   expect_false(all_natural(matrix(1:3), warn = TRUE)),
-  pattern = "has dimensions (3, 1) instead of 'NULL'",
+  pattern = "has dimensions c(3L, 1L) instead of 'NULL'",
   fixed = TRUE, strict = TRUE)
 
 expect_identical(make_natural(5 + 1e-9), 5L)
@@ -141,7 +142,8 @@ expect_true(all_natural(c(3, 5 + 1e-9, 5.0, 1.2e4), warn = TRUE))
 expect_warning(
   expect_error(
     make_natural(x = c(3, 5 + 1e-9, 5.0, 1.2e4), all = FALSE),
-    pattern = "is_natural(c(3, 5 + 1e-09, 5, 12000)) is not TRUE", fixed = TRUE),
+    pattern = "is_natural(c(3, 5 + 1e-09, 5, 12000)) is not TRUE",
+    fixed = TRUE),
   pattern = warn_length_4, strict = TRUE, fixed = TRUE)
 expect_identical(
   make_natural(x = c(3, 5 + 1e-9, 5.0, 1.2e4), all = TRUE),
@@ -291,12 +293,12 @@ for(allow_zerolength in c(TRUE, FALSE)) {
   expect_warning(
     expect_false(
       is_natural(logical(0), allow_zerolength = allow_zerolength, warn = TRUE)),
-    pattern = "has type 'logical' instead of 'numeric'",
+    pattern = "has type 'logical' instead of being 'numeric'",
     strict = TRUE, fixed = TRUE)
   expect_warning(
     expect_false(
       all_natural(logical(0), allow_zerolength = allow_zerolength, warn = TRUE)),
-    pattern = "has type 'logical' instead of 'numeric'",
+    pattern = "has type 'logical' instead of being 'numeric'",
     strict = TRUE, fixed = TRUE)
 }
 
@@ -459,23 +461,23 @@ for(allow_NaN in c(FALSE, TRUE)) {
       expect_warning(
         expect_false(
           is_natural(x, allow_NA = allow_NA, allow_NaN = allow_NaN, warn = TRUE)),
-        pattern = "instead of 'numeric'", strict = TRUE, fixed = TRUE)
+        pattern = warn_not_numeric, strict = TRUE, fixed = TRUE)
       expect_warning(
         expect_false(
           all_natural(x, allow_NA = allow_NA, allow_NaN = allow_NaN, warn = TRUE)),
-        pattern = "instead of 'numeric'", strict = TRUE, fixed = TRUE)
+        pattern = warn_not_numeric, strict = TRUE, fixed = TRUE)
       expect_warning(
         expect_error(
           make_natural(x = x, allow_NA = allow_NA, allow_NaN = allow_NaN,
                        all = FALSE),
           pattern = "is_natural(x) is not TRUE", fixed = TRUE),
-        pattern = "instead of 'numeric'", strict = TRUE, fixed = TRUE)
+        pattern = warn_not_numeric, strict = TRUE, fixed = TRUE)
       expect_warning(
         expect_error(
           make_natural(x = x, allow_NA = allow_NA, allow_NaN = allow_NaN,
                        all = TRUE),
           pattern = "all_natural(x) is not TRUE", fixed = TRUE),
-        pattern = "instead of 'numeric'", strict = TRUE, fixed = TRUE)
+        pattern = warn_not_numeric, strict = TRUE, fixed = TRUE)
     }
   }
 }
@@ -760,20 +762,20 @@ for(x in list(FALSE, TRUE, data.frame(a = "nco"),
               as.matrix(data.frame(a = "nco")))) {
   expect_warning(
     expect_false(is_natural(x, warn = TRUE)),
-    pattern = "instead of 'numeric'", strict = TRUE, fixed = TRUE)
+    pattern = warn_not_numeric, strict = TRUE, fixed = TRUE)
   expect_warning(
     expect_false(all_natural(x, warn = TRUE)),
-    pattern = "instead of 'numeric'", strict = TRUE, fixed = TRUE)
+    pattern = warn_not_numeric, strict = TRUE, fixed = TRUE)
   expect_warning(
     expect_error(
       make_natural(x = x, all = FALSE),
       pattern = "checkinput::is_natural(x)", fixed = TRUE),
-    pattern = "instead of 'numeric'", strict = TRUE, fixed = TRUE)
+    pattern = warn_not_numeric, strict = TRUE, fixed = TRUE)
   expect_warning(
     expect_error(
       make_natural(x = x, all = TRUE),
       pattern = "checkinput::all_natural(x)", fixed = TRUE),
-    pattern = "instead of 'numeric'", strict = TRUE, fixed = TRUE)
+    pattern = warn_not_numeric, strict = TRUE, fixed = TRUE)
 }
 
 expect_silent(expect_false(is_natural(x = "a", warn = FALSE)))
@@ -783,128 +785,128 @@ expect_silent(expect_false(all_natural(x = "a", warn = FALSE)))
 expect_warning(
   expect_error(
     is_natural(3, include_zero = NA, warn = TRUE),
-    pattern = "is_logical(include_zero) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(include_zero", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_natural(c(3, 5), include_zero = NA, warn = TRUE),
-    pattern = "is_logical(include_zero) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(include_zero", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     make_natural(x = 3, include_zero = NA, all = FALSE),
-    pattern = "is_logical(include_zero) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(include_zero", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     make_natural(x = c(3, 5), include_zero = NA, all = TRUE),
-    pattern = "is_logical(include_zero) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(include_zero", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_natural(3, allow_zerolength = NA, warn = TRUE),
-    pattern = "is_logical(allow_zerolength) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_zerolength", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_natural(c(3, 5), allow_zerolength = NA, warn = TRUE),
-    pattern = "is_logical(allow_zerolength) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_zerolength", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     make_natural(x = 3, allow_zerolength = NA, all = FALSE),
-    pattern = "is_logical(allow_zerolength) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_zerolength", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     make_natural(x = c(3, 5), allow_zerolength = NA, all = TRUE),
-    pattern = "is_logical(allow_zerolength) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_zerolength", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_natural(3, allow_NA = NA, warn = TRUE),
-    pattern = "is_logical(allow_NA) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_natural(c(3, 5), allow_NA = NA, warn = TRUE),
-    pattern = "is_logical(allow_NA) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     make_natural(x = 3, allow_NA = NA, all = FALSE),
-    pattern = "is_logical(allow_NA) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     make_natural(x = c(3, 5), allow_NA = NA, all = TRUE),
-    pattern = "is_logical(allow_NA) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_natural(3, tol = -3, warn = TRUE),
-    pattern = "is_positive(tol) is not TRUE", fixed = TRUE),
+    pattern = "is_positive(tol", fixed = TRUE),
   pattern = warn_nonpositive, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_natural(c(3, 5), tol = -3, warn = TRUE),
-    pattern = "is_positive(tol) is not TRUE", fixed = TRUE),
+    pattern = "is_positive(tol", fixed = TRUE),
   pattern = warn_nonpositive, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     make_natural(x = 3, all = FALSE, tol = -3),
-    pattern = "is_positive(tol) is not TRUE", fixed = TRUE),
+    pattern = "is_positive(tol", fixed = TRUE),
   pattern = warn_nonpositive, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     make_natural(x = c(3, 5), all = TRUE, tol = -3),
-    pattern = "is_positive(tol) is not TRUE", fixed = TRUE),
+    pattern = "is_positive(tol", fixed = TRUE),
   pattern = warn_nonpositive, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_natural(3, tol = 0, warn = TRUE),
-    pattern = "is_positive(tol) is not TRUE", fixed = TRUE),
+    pattern = "is_positive(tol", fixed = TRUE),
   pattern = warn_nonpositive, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_natural(c(3, 5), tol = 0, warn = TRUE),
-    pattern = "is_positive(tol) is not TRUE", fixed = TRUE),
+    pattern = "is_positive(tol", fixed = TRUE),
   pattern = warn_nonpositive, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     make_natural(x = 3, all = FALSE, tol = 0),
-    pattern = "is_positive(tol) is not TRUE", fixed = TRUE),
+    pattern = "is_positive(tol", fixed = TRUE),
   pattern = warn_nonpositive, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     make_natural(x = c(3, 5), all = TRUE, tol = 0),
-    pattern = "is_positive(tol) is not TRUE", fixed = TRUE),
+    pattern = "is_positive(tol", fixed = TRUE),
   pattern = warn_nonpositive, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     make_natural(x = 3, all = 0),
-    pattern = "is_logical(all) is not TRUE", fixed = TRUE),
-  pattern = "has type 'double' instead of 'logical'",
+    pattern = "is_logical(all", fixed = TRUE),
+  pattern = "is numeric with type 'double' instead of 'logical'",
   strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     make_natural(x = 3, all = NA),
-    pattern = "is_logical(all) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(all", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_natural(3, warn = NA),
-    pattern = "is_logical(warn) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(warn", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_natural(3, warn = NA),
-    pattern = "is_logical(warn) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(warn", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 
 
@@ -912,5 +914,5 @@ expect_warning(
 rm(allow_NA, allow_NaN, allow_zerolength, larger_than_tol,
    smaller_than_tol_large, tol, tol_large, warn_character, warn_coercion,
    warn_differ, warn_length, warn_length_4, warn_NA, warn_NaN, warn_negative,
-   warn_nonpositive, warn_NULL, warn_smaller, warn_zerolength, x,
-   x_large_double_neg, x_large_double_pos)
+   warn_nonpositive, warn_not_numeric, warn_NULL, warn_smaller, warn_zerolength,
+   x, x_large_double_neg, x_large_double_pos)

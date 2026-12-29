@@ -7,8 +7,12 @@
 #' [zero-length][is_zerolength()] `x` of the correct [type][typeof()]?
 #' @param allow_NA `TRUE` or `FALSE`: allow [`NA`] of the correct
 #' [type][typeof()] in `x`?
-#' @param warn issue a [warning] describing the offending feature when returning
-#' `FALSE`?
+#' @param warn `TRUE` or `FALSE`: issue a [warning] describing the offending
+#' feature when returning `FALSE`?
+#' @param arg the argument name to be mentioned in the warning message if the
+#' function returns `FALSE`.
+#' @param call the call to be mentioned in the warning message if the function
+#' returns `FALSE`.
 #'
 #' @details
 #' `is_logical()` returns `TRUE` if `x` is
@@ -29,18 +33,20 @@
 #' @examples
 #' is_logical(TRUE) # TRUE
 #' is_logical(c(TRUE, TRUE)) # FALSE: incorrect length
-#' is_logical(2) # FALSE: incorrect type
+#' is_logical(2) # FALSE: type 'double' instead of 'logical'
 #' is_logical(NA, allow_NA = FALSE) # FALSE: containing NAs
 #' is_logical(NA, allow_NA = TRUE) # TRUE
-#' is_logical(NA_character_, allow_NA = TRUE) # FALSE: incorrect type
+#' is_logical(NA_character_, allow_NA = TRUE) # FALSE: type 'character' instead of 'logical'
 #' is_logical(matrix(TRUE)) # FALSE: has non-NULL dimensions
-#' is_logical(data.frame(TRUE)) # FALSE: has non-NULL dimensions
+#' is_logical(data.frame(TRUE)) # FALSE: dimensions (1, 1) instead of 'NULL'
 #'
 #' @export
 is_logical <- function(x,
                        allow_zerolength = FALSE,
                        allow_NA = FALSE,
-                       warn = TRUE) {
+                       warn = TRUE,
+                       arg = "x",
+                       call = match.call()) {
   stopifnot(isFALSE(allow_zerolength) || isTRUE(allow_zerolength),
             is.null(dim(allow_zerolength)),
             isFALSE(allow_NA) || isTRUE(allow_NA),
@@ -48,11 +54,13 @@ is_logical <- function(x,
             isFALSE(warn) || isTRUE(warn),
             is.null(dim(warn)))
 
-  .is_type(x = x, type = "logical",warn = warn) &&
-    .dim_NULL(x = x, warn = warn) &&
+  .is_type(x, type = "logical", warn = warn, arg = arg, call = call) &&
+    .dim_NULL(x, warn = warn, arg = arg, call = call) &&
     .length_OK(x,
                allow_vector = FALSE,
                allow_zerolength = allow_zerolength,
-               warn = warn) &&
-    .NAs_OK(x = x, allow_NA = allow_NA, warn = warn)
+               warn = warn,
+               arg = arg,
+               call = call) &&
+    .NAs_OK(x, allow_NA = allow_NA, warn = warn, arg = arg, call = call)
 }

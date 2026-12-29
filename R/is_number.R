@@ -3,7 +3,7 @@
 #' Check that `x` is a [numeric] vector of the correct length with numbers of
 #' the correct [sign].
 #'
-#' @inheritParams is_logical x allow_zerolength allow_NA warn
+#' @inheritParams is_logical x allow_zerolength allow_NA warn arg call
 #' @param allow_NaN `TRUE` or `FALSE`: allow [`NaN`] in `x`?
 #'
 #' @details
@@ -48,23 +48,23 @@
 #' is_number(x = 1) # TRUE
 #' is_number(x = 3.14) # TRUE
 #' is_number(x = Inf) # TRUE
-#' is_number(x = c(1, 2)) # FALSE: incorrect length
+#' is_number(x = c(1, 2)) # FALSE: length '2' instead of '1'
 #' all_numbers(x = c(1, 2)) # TRUE
-#' is_number(x = "a") # FALSE: incorrect type
+#' is_number(x = "a") # FALSE: type 'character' instead of 'numeric'
 #'
-#' is_number(x = numeric(0), allow_zerolength = FALSE) # FALSE
+#' is_number(x = numeric(0), allow_zerolength = FALSE) # FALSE: length '0'
 #' is_number(x = numeric(0), allow_zerolength = TRUE) # TRUE
 #'
 #' is_number(x = NA_real_, allow_NA = FALSE) # FALSE
 #' is_number(x = NA_real_, allow_NA = TRUE) # TRUE
-#' # FALSE: incorrect type:
+#' # FALSE: type 'character' instead of 'numeric':
 #' is_number(x = NA_character_, allow_NA = TRUE)
 #' # FALSE, need allow_NaN = TRUE to allow NaN:
 #' is_number(x = NaN, allow_NA = TRUE)
 #' is_number(x = NaN, allow_NaN = TRUE) # TRUE
 #'
-#' all_numbers(matrix(2)) # FALSE: has non-NULL dimensions
-#' all_numbers(data.frame(2)) # FALSE: has non-NULL dimensions
+#' all_numbers(matrix(2)) # FALSE: dimensions (1, 1) instead of 'NULL'
+#' all_numbers(data.frame(2)) # FALSE: type 'list' instead of 'numeric'
 #'
 #' is_nonnegative(x = 3) # TRUE
 #' is_nonnegative(x = 0) # TRUE
@@ -72,26 +72,35 @@
 #' all_nonnegative(x = numeric(0), allow_zerolength = TRUE) # TRUE
 #'
 #' is_positive(x = 3) # TRUE
-#' is_positive(x = 0) # FALSE
+#' is_positive(x = 0) # FALSE: contains non-positive numbers
 #'
 #' @export
 is_number <- function(x,
                       allow_zerolength = FALSE,
                       allow_NA = FALSE,
                       allow_NaN = FALSE,
-                      warn = TRUE) {
-  stopifnot(is_logical(allow_zerolength),
-            is_logical(allow_NA),
-            is_logical(allow_NaN),
-            is_logical(warn))
+                      warn = TRUE,
+                      arg = "x",
+                      call = match.call()) {
+  stopifnot(is_logical(allow_zerolength, arg = "allow_zerolength", call = call),
+            is_logical(allow_NA, arg = "allow_NA", call = call),
+            is_logical(allow_NaN, arg = "allow_NaN", call = call),
+            is_logical(warn, arg = "warn", call = call))
 
-  .is_type(x = x, type = "numeric", warn = warn) &&
-    .dim_NULL(x = x, warn = warn) &&
+  .is_type(x, type = "numeric", warn = warn, call = call) &&
+    .dim_NULL(x, warn = warn, call = call) &&
     .length_OK(x,
                allow_vector = FALSE,
                allow_zerolength = allow_zerolength,
-               warn = warn) &&
-    .NAs_OK(x = x, allow_NA = allow_NA, allow_NaN = allow_NaN, warn = warn)
+               warn = warn,
+               arg = arg,
+               call = call) &&
+    .NAs_OK(x,
+            allow_NA = allow_NA,
+            allow_NaN = allow_NaN,
+            warn = warn,
+            arg = arg,
+            call = call)
 }
 
 #' @rdname is_number
@@ -100,19 +109,28 @@ all_numbers <- function(x,
                         allow_zerolength = FALSE,
                         allow_NA = FALSE,
                         allow_NaN = FALSE,
-                        warn = TRUE) {
-  stopifnot(is_logical(allow_zerolength),
-            is_logical(allow_NA),
-            is_logical(allow_NaN),
-            is_logical(warn))
+                        warn = TRUE,
+                        arg = "x",
+                        call = match.call()) {
+  stopifnot(is_logical(allow_zerolength, arg = "allow_zerolength", call = call),
+            is_logical(allow_NA, arg = "allow_NA", call = call),
+            is_logical(allow_NaN, arg = "allow_NaN", call = call),
+            is_logical(warn, arg = "warn", call = call))
 
-  .is_type(x = x, type = "numeric", warn = warn) &&
-    .dim_NULL(x = x, warn = warn) &&
+  .is_type(x, type = "numeric", warn = warn, call = call) &&
+    .dim_NULL(x, warn = warn, call = call) &&
     .length_OK(x,
                allow_vector = TRUE,
                allow_zerolength = allow_zerolength,
-               warn = warn) &&
-    .NAs_OK(x = x, allow_NA = allow_NA, allow_NaN = allow_NaN, warn = warn)
+               warn = warn,
+               arg = arg,
+               call = call) &&
+    .NAs_OK(x,
+            allow_NA = allow_NA,
+            allow_NaN = allow_NaN,
+            warn = warn,
+            arg = arg,
+            call = call)
 }
 
 #' @rdname is_number
@@ -121,13 +139,17 @@ is_nonnegative <- function(x,
                            allow_zerolength = FALSE,
                            allow_NA = FALSE,
                            allow_NaN = FALSE,
-                           warn = TRUE) {
+                           warn = TRUE,
+                           arg = "x",
+                           call = match.call()) {
   is_number(x,
             allow_zerolength = allow_zerolength,
             allow_NA = allow_NA,
             allow_NaN = allow_NaN,
-            warn = warn) &&
-    .all_nonnegative(x = x, warn = warn)
+            warn = warn,
+            arg = arg,
+            call = call) &&
+    .all_nonnegative(x, warn = warn, call = call)
 }
 
 #' @rdname is_number
@@ -136,13 +158,17 @@ all_nonnegative <- function(x,
                             allow_zerolength = FALSE,
                             allow_NA = FALSE,
                             allow_NaN = FALSE,
-                            warn = TRUE) {
+                            warn = TRUE,
+                            arg = "x",
+                            call = match.call()) {
   all_numbers(x,
               allow_zerolength = allow_zerolength,
               allow_NA = allow_NA,
               allow_NaN = allow_NaN,
-              warn = warn) &&
-    .all_nonnegative(x = x, warn = warn)
+              warn = warn,
+              arg = arg,
+              call = call) &&
+    .all_nonnegative(x, warn = warn, call = call)
 }
 
 #' @rdname is_number
@@ -151,12 +177,16 @@ is_positive <- function(x,
                         allow_zerolength = FALSE,
                         allow_NA = FALSE,
                         allow_NaN = FALSE,
-                        warn = TRUE) {
+                        arg = "x",
+                        warn = TRUE,
+                        call = match.call()) {
 
   is_number(x,
             allow_zerolength = allow_zerolength,
             allow_NA = allow_NA,
             allow_NaN = allow_NaN,
-            warn = warn) &&
-    .all_positive(x = x, warn = warn)
+            warn = warn,
+            arg = arg,
+            call = call) &&
+    .all_positive(x, warn = warn, call = call)
 }

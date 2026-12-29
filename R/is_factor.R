@@ -11,7 +11,7 @@
 #' @param allow_NA_unrepaired `TRUE` or `FALSE`: allow [NA]s in the values of
 #' `x` if they are **not** in the levels of `x`?
 #' @param allow_unused `TRUE` or `FALSE`: allow unused levels in `x`?
-#' @inheritParams is_logical x warn
+#' @inheritParams is_logical x warn arg call
 #'
 #' @details
 #' `x` should be a [factor] with character-type [levels] according to
@@ -49,11 +49,11 @@
 #' char <- letters[c(1:2, 2:3)]
 #' fact <- factor(char)
 #' is_factor(fact) # TRUE
-#' is_factor(char) # FALSE, with a warning
+#' is_factor(char) # FALSE: an object of class 'character'
 #'
 #' fact_empty <- factor(c("a", "", "c"))
 #' is_factor(fact_empty, allow_empty = TRUE) # TRUE
-#' is_factor(fact_empty, allow_empty = FALSE) # FALSE, with a warning
+#' is_factor(fact_empty, allow_empty = FALSE) # FALSE: non-character levels
 #'
 #' f1 <- factor(1:2, levels = 1L) # NA in values
 #' f2 <- addNA(f1)                # NA in values and levels
@@ -67,15 +67,21 @@
 is_factor <- function(x, allow_empty = FALSE, allow_zerolength = FALSE,
                       allow_NA = FALSE, allow_NA_vals = FALSE,
                       allow_NA_unrepaired = TRUE, allow_unused = TRUE,
-                      warn = TRUE) {
-  stopifnot(is_logical(allow_NA_vals), is_logical(allow_NA_unrepaired),
-            is_logical(allow_unused),  is_logical(warn))
+                      warn = TRUE,
+                      arg = "x",
+                      call = match.call()) {
+  stopifnot(is_logical(allow_NA_vals, arg = "allow_NA_vals", call = call),
+            is_logical(allow_NA_unrepaired, arg = "allow_NA_unrepaired", call = call),
+            is_logical(allow_unused, arg = "allow_unused", call = call),
+            is_logical(warn, arg = "warn", call = call))
 
   if(!is.factor(x)) {
     if(warn) {
-      .warn_FALSE(x = x,
+      .warn_FALSE(x,
+                  arg = arg,
                   text = paste0("is not a factor but an object of class ",
-                                paste_quoted(class(x))))
+                                paste_quoted(class(x))),
+                  call = call)
     }
     return(FALSE)
   }
@@ -83,17 +89,20 @@ is_factor <- function(x, allow_empty = FALSE, allow_zerolength = FALSE,
   levels_x <- levels(x)
   # To do:
   # - Issue a single warning instead of two?
-  if(!all_characters(x = levels_x, allow_empty = allow_empty,
+  if(!all_characters(levels_x, allow_empty = allow_empty,
                      allow_zerolength = allow_zerolength, allow_NA = allow_NA,
-                     warn = warn)) {
+                     warn = FALSE)) {
     if(warn) {
       bool_problem <- !vapply(
         X = levels_x, FUN = all_characters, FUN.VALUE = logical(1),
         allow_empty = allow_empty, allow_zerolength = allow_zerolength,
         allow_NA = allow_NA, warn = FALSE)
-      .warn_FALSE(x = levels_x,
-                  text = paste0("has non-character levels: ",
-                                paste_quoted(levels_x[bool_problem])))
+      .warn_FALSE(x,
+                  arg = arg,
+                  text = paste0("has non-character levels according to",
+                                " 'checkinput::all_characters(x, ...)': ",
+                                paste_quoted(levels_x[bool_problem])),
+                  call = call)
     }
     return(FALSE)
   }
@@ -102,16 +111,21 @@ is_factor <- function(x, allow_empty = FALSE, allow_zerolength = FALSE,
   # in 'x', i.e., if 'x <- addNA(x)' has been called.
   if(!allow_NA_vals && anyNA(as.character(x))) {
     if(warn) {
-      .warn_FALSE(x = x, text = "contains 'NA' while 'allow_NA_vals' is 'FALSE'")
+      .warn_FALSE(x,
+                  arg = arg,
+                  text = "contains 'NA' while 'allow_NA_vals' is 'FALSE'",
+                  call = call)
     }
     return(FALSE)
   }
 
   if(!allow_NA_unrepaired && !anyNA(levels(x)) && anyNA(as.character(x))) {
     if(warn) {
-      .warn_FALSE(x = x,
+      .warn_FALSE(x,
+                  arg = arg,
                   text = paste0("contains 'NA' as value but not as level",
-                                " while 'allow_NA_unrepaired' is 'FALSE'"))
+                                " while 'allow_NA_unrepaired' is 'FALSE'"),
+                  call = call)
     }
     return(FALSE)
   }
@@ -120,10 +134,12 @@ is_factor <- function(x, allow_empty = FALSE, allow_zerolength = FALSE,
     levels_unused <- levels_x[!(levels_x %in% levels(droplevels(x)))]
     if(length(levels_unused) > 0L) {
       if(warn) {
-        .warn_FALSE(x = x,
+        .warn_FALSE(x,
+                    arg = arg,
                     text = paste0("contains levels that are not present as",
                                   " values while 'allow_unused' is 'FALSE':\n",
-                                  paste_quoted(levels_unused)))
+                                  paste_quoted(levels_unused)),
+                    call = call)
       }
       return(FALSE)
     }

@@ -13,7 +13,9 @@ is_natural(
   allow_NA = FALSE,
   allow_NaN = FALSE,
   tol = .Machine$double.eps^0.5,
-  warn = TRUE
+  warn = TRUE,
+  arg = "x",
+  call = match.call()
 )
 
 all_natural(
@@ -23,7 +25,9 @@ all_natural(
   allow_NA = FALSE,
   allow_NaN = FALSE,
   tol = .Machine$double.eps^0.5,
-  warn = TRUE
+  warn = TRUE,
+  arg = "x",
+  call = match.call()
 )
 
 make_natural(
@@ -33,7 +37,9 @@ make_natural(
   allow_NA = FALSE,
   allow_NaN = FALSE,
   tol = .Machine$double.eps^0.5,
-  all = FALSE
+  all = FALSE,
+  arg = "x",
+  call = match.call()
 )
 }
 \arguments{
@@ -52,8 +58,14 @@ make_natural(
 \item{tol}{a \link[=is_positive]{positive} number smaller than \code{0.5}. Numbers
 that differ less than \code{tol} are considered equal.}
 
-\item{warn}{issue a \link{warning} describing the offending feature when returning
-\code{FALSE}?}
+\item{warn}{\code{TRUE} or \code{FALSE}: issue a \link{warning} describing the offending
+feature when returning \code{FALSE}?}
+
+\item{arg}{the argument name to be mentioned in the warning message if the
+function returns \code{FALSE}.}
+
+\item{call}{the call to be mentioned in the warning message if the function
+returns \code{FALSE}.}
 
 \item{all}{\code{TRUE} or \code{FALSE}: use \code{all_natural()} instead of \code{is_natural()}?}
 }
@@ -162,42 +174,44 @@ seq_len(make_natural(x)) # 1:3 (correct)
 
 # Normal behaviour
 is_natural(5 + 1e-9, tol = 1e-8) # TRUE
-is_natural(5 + 1e-7, tol = 1e-8) # FALSE
-is_natural(1:2)  # FALSE: wrong length
+is_natural(5 + 1e-7, tol = 1e-8) # FALSE: differ too much from the natural numbers
+is_natural(1:2)  # FALSE: length '2' instead of '1'
 all_natural(1:2) # TRUE
-is_natural("a")  # FALSE: wrong type
+is_natural("a")  # FALSE: type 'character' instead of 'numeric'
 
 # Zero is considered a natural number if 'include_zero' is TRUE:
-is_natural(1e-9, include_zero = FALSE) # FALSE
+is_natural(1e-9, include_zero = FALSE) # FALSE: 'include_zero' is 'FALSE'
 is_natural(1e-9, include_zero = TRUE)  # TRUE
-is_natural(-1e-9, include_zero = TRUE) # FALSE: wrong sign
+is_natural(-1e-9, include_zero = TRUE) # FALSE: values that are smaller than '0'
 
 # Zero-length input
-is_natural(integer(0), allow_zerolength = FALSE) # FALSE
+is_natural(integer(0), allow_zerolength = FALSE) # FALSE: length '0'
 is_natural(integer(0), allow_zerolength = TRUE)  # TRUE
-is_natural(numeric(0), allow_zerolength = FALSE) # FALSE
+is_natural(numeric(0), allow_zerolength = FALSE) # FALSE: length '0'
 is_natural(numeric(0), allow_zerolength = TRUE)  # TRUE
-is_natural(logical(0), allow_zerolength = TRUE)  # FALSE: wrong type
-is_natural(NULL, allow_zerolength = TRUE)        # FALSE: wrong type
+is_natural(logical(0), allow_zerolength = TRUE)  # FALSE: type 'logical'
+is_natural(NULL, allow_zerolength = TRUE)        # FALSE: type 'NULL'
 
 # Data frames and matrices return FALSE
-all_natural(data.frame(1:3)) # FALSE
-all_natural(matrix(1:3)) # FALSE
+all_natural(data.frame(1:3)) # FALSE: type 'list' instead of 'numeric'
+all_natural(matrix(1:3)) # FALSE: dimensions (3, 1) instead of 'NULL'
 
 # make_natural()
 make_natural(5 + 1e-9) # 5L
-try(make_natural(5 + 1e-7)) # error: checkinput::is_natural(5 + 1e-07) is not TRUE
-try(make_natural(c(3, 5 + 1e-9), all = FALSE)) # error: wrong length
+try(make_natural(5 + 1e-7)) # error: values that differ too much from the natural numbers
+try(make_natural(c(3, 5 + 1e-9), all = FALSE)) # error: length '2' instead of '1'
 make_natural(c(3, 5 + 1e-9), all = TRUE) # c(3L, 5L)
 
 # Handling of large numbers
 large_double <- .Machine$integer.max + 1
-is_natural(large_double) # FALSE
+is_natural(large_double) # FALSE: values that are larger than '.Machine$integer.max'
 try(make_natural(c(4, large_double), all = TRUE))
-# error: checkinput::all_natural(c(4, large_double)) is not TRUE
-is_natural(Inf) # FALSE
+# Error: checkinput::all_natural(c(4, large_double)) is not TRUE
+# Warning: values that are larger than '.Machine$integer.max
+is_natural(Inf) # FALSE: values that are larger than '.Machine$integer.max'
 try(make_natural(Inf))
 # Error: checkinput::is_natural(Inf) is not TRUE
+# Warning: values that are larger than '.Machine$integer.max'
 
 }
 \seealso{

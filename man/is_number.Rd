@@ -13,7 +13,9 @@ is_number(
   allow_zerolength = FALSE,
   allow_NA = FALSE,
   allow_NaN = FALSE,
-  warn = TRUE
+  warn = TRUE,
+  arg = "x",
+  call = match.call()
 )
 
 all_numbers(
@@ -21,7 +23,9 @@ all_numbers(
   allow_zerolength = FALSE,
   allow_NA = FALSE,
   allow_NaN = FALSE,
-  warn = TRUE
+  warn = TRUE,
+  arg = "x",
+  call = match.call()
 )
 
 is_nonnegative(
@@ -29,7 +33,9 @@ is_nonnegative(
   allow_zerolength = FALSE,
   allow_NA = FALSE,
   allow_NaN = FALSE,
-  warn = TRUE
+  warn = TRUE,
+  arg = "x",
+  call = match.call()
 )
 
 all_nonnegative(
@@ -37,7 +43,9 @@ all_nonnegative(
   allow_zerolength = FALSE,
   allow_NA = FALSE,
   allow_NaN = FALSE,
-  warn = TRUE
+  warn = TRUE,
+  arg = "x",
+  call = match.call()
 )
 
 is_positive(
@@ -45,7 +53,9 @@ is_positive(
   allow_zerolength = FALSE,
   allow_NA = FALSE,
   allow_NaN = FALSE,
-  warn = TRUE
+  arg = "x",
+  warn = TRUE,
+  call = match.call()
 )
 }
 \arguments{
@@ -59,8 +69,14 @@ is_positive(
 
 \item{allow_NaN}{\code{TRUE} or \code{FALSE}: allow \code{\link{NaN}} in \code{x}?}
 
-\item{warn}{issue a \link{warning} describing the offending feature when returning
-\code{FALSE}?}
+\item{warn}{\code{TRUE} or \code{FALSE}: issue a \link{warning} describing the offending
+feature when returning \code{FALSE}?}
+
+\item{arg}{the argument name to be mentioned in the warning message if the
+function returns \code{FALSE}.}
+
+\item{call}{the call to be mentioned in the warning message if the function
+returns \code{FALSE}.}
 }
 \value{
 \code{TRUE} or \code{FALSE}
@@ -107,23 +123,23 @@ in vignette \emph{type_coercion}:
 is_number(x = 1) # TRUE
 is_number(x = 3.14) # TRUE
 is_number(x = Inf) # TRUE
-is_number(x = c(1, 2)) # FALSE: incorrect length
+is_number(x = c(1, 2)) # FALSE: length '2' instead of '1'
 all_numbers(x = c(1, 2)) # TRUE
-is_number(x = "a") # FALSE: incorrect type
+is_number(x = "a") # FALSE: type 'character' instead of 'numeric'
 
-is_number(x = numeric(0), allow_zerolength = FALSE) # FALSE
+is_number(x = numeric(0), allow_zerolength = FALSE) # FALSE: length '0'
 is_number(x = numeric(0), allow_zerolength = TRUE) # TRUE
 
 is_number(x = NA_real_, allow_NA = FALSE) # FALSE
 is_number(x = NA_real_, allow_NA = TRUE) # TRUE
-# FALSE: incorrect type:
+# FALSE: type 'character' instead of 'numeric':
 is_number(x = NA_character_, allow_NA = TRUE)
 # FALSE, need allow_NaN = TRUE to allow NaN:
 is_number(x = NaN, allow_NA = TRUE)
 is_number(x = NaN, allow_NaN = TRUE) # TRUE
 
-all_numbers(matrix(2)) # FALSE: has non-NULL dimensions
-all_numbers(data.frame(2)) # FALSE: has non-NULL dimensions
+all_numbers(matrix(2)) # FALSE: dimensions (1, 1) instead of 'NULL'
+all_numbers(data.frame(2)) # FALSE: type 'list' instead of 'numeric'
 
 is_nonnegative(x = 3) # TRUE
 is_nonnegative(x = 0) # TRUE
@@ -131,7 +147,7 @@ all_nonnegative(x = c(3, 0)) # TRUE
 all_nonnegative(x = numeric(0), allow_zerolength = TRUE) # TRUE
 
 is_positive(x = 3) # TRUE
-is_positive(x = 0) # FALSE
+is_positive(x = 0) # FALSE: contains non-positive numbers
 
 }
 \seealso{

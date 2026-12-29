@@ -12,7 +12,7 @@ expect_warning(
   strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_false(is_logical(x = 2, allow_NA = FALSE, warn = TRUE)),
-  pattern = "has type 'double' instead of 'logical'",
+  pattern = "is numeric with type 'double' instead of 'logical'",
   strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_false(is_logical(x = NA, allow_NA = FALSE, warn = TRUE)),
@@ -25,7 +25,7 @@ expect_warning(
   strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_false(is_logical(matrix(TRUE), warn = TRUE)),
-  pattern = "has dimensions (1, 1) instead of 'NULL'",
+  pattern = "has dimensions c(1L, 1L) instead of 'NULL'",
   strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_false(is_logical(data.frame(TRUE), warn = TRUE)),
@@ -58,7 +58,7 @@ expect_warning(
 
 expect_warning(
   expect_false(is_logical(x = numeric(0), allow_zerolength = FALSE, warn = TRUE)),
-  pattern = "has type 'double' instead of 'logical'",
+  pattern = "is numeric with type 'double' instead of 'logical'",
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
@@ -84,7 +84,7 @@ for(x in list(NA_real_, NaN, -Inf, -314, 0, 314, Inf, numeric(0))) {
   expect_warning(
     expect_false(is_logical(x = x, allow_zerolength = TRUE, allow_NA = TRUE,
                             warn = TRUE)),
-    pattern = "has type 'double' instead of 'logical'",
+    pattern = "is numeric with type 'double' instead of 'logical'",
     strict = TRUE, fixed = TRUE)
 }
 
@@ -107,7 +107,7 @@ expect_warning(
 
 expect_warning(
   expect_false(is_logical(matrix(TRUE), warn = TRUE)),
-  pattern = "has dimensions (1, 1) instead of 'NULL'",
+  pattern = "has dimensions c(1L, 1L) instead of 'NULL'",
   strict = TRUE, fixed = TRUE)
 
 # x for which return of is_logical() is equal to argument 'allow_zerolength'

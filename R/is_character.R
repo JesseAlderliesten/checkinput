@@ -3,7 +3,7 @@
 #' Check that `x` is a [character vector][is.character()] of the correct length
 #' with only allowed values.
 #'
-#' @inheritParams is_logical x allow_zerolength allow_NA warn
+#' @inheritParams is_logical x allow_zerolength allow_NA warn arg call
 #' @param allow_empty `TRUE` or `FALSE`: allow empty strings (`""`) in `x`?
 #'
 #' @details
@@ -23,35 +23,40 @@
 #'
 #' @examples
 #' is_character("a") # TRUE
-#' is_character(c("a", "b")) # FALSE: incorrect length
+#' is_character(c("a", "b")) # FALSE: length '2' instead of '1'
 #' all_characters(c("a", "b")) # TRUE
-#' is_character(2) # FALSE: incorrect type
-#' is_character(NA_character_, allow_NA = FALSE) # FALSE
+#' is_character(2) # FALSE: type 'double' instead of 'character'
+#' is_character(NA_character_, allow_NA = FALSE) # FALSE: 'NA' while 'allow_NA' is 'FALSE'
 #' is_character(NA_character_, allow_NA = TRUE) # TRUE
-#' is_character(NA, allow_NA = TRUE) # FALSE: incorrect type
-#' is_character(factor("a")) # FALSE: incorrect type
-#' all_characters(matrix("a")) # FALSE: has non-NULL dimensions
-#' all_characters(data.frame("a")) # FALSE: has non-NULL dimensions
+#' is_character(NA, allow_NA = TRUE) # FALSE: type 'logical' instead of 'character'
+#' is_character(factor("a")) # FALSE: type 'integer' instead of 'character'
+#' all_characters(data.frame("a")) # FALSE: type 'list' instead of 'character'
+#' all_characters(matrix("a")) # FALSE: dimensions (1, 1) instead of 'NULL'
 #'
 #' @export
 all_characters <- function(x,
                            allow_empty = FALSE,
                            allow_zerolength = FALSE,
                            allow_NA = FALSE,
-                           warn = TRUE) {
-  stopifnot(is_logical(allow_empty),
-            is_logical(allow_zerolength),
-            is_logical(allow_NA),
-            is_logical(warn))
+                           warn = TRUE,
+                           arg = "x",
+                           call = match.call()) {
 
-  .is_type(x = x, type = "character", warn = warn) &&
-    .dim_NULL(x = x, warn = warn) &&
+  stopifnot(is_logical(allow_empty, arg = "allow_empty", call = call),
+            is_logical(allow_zerolength, arg = "allow_zerolength", call = call),
+            is_logical(allow_NA, arg = "allow_NA", call = call),
+            is_logical(warn, arg = "warn", call = call))
+
+  .is_type(x, type = "character", warn = warn, call = call) &&
+    .dim_NULL(x, warn = warn, call = call) &&
     .length_OK(x,
                allow_vector = TRUE,
                allow_zerolength = allow_zerolength,
-               warn = warn) &&
-    .NAs_OK(x = x, allow_NA = allow_NA, warn = warn) &&
-    .empty_OK(x = x, allow_empty = allow_empty, warn = warn)
+               warn = warn,
+               arg = arg,
+               call = call) &&
+    .NAs_OK(x, allow_NA = allow_NA, warn = warn, arg = arg, call = call) &&
+    .empty_OK(x, allow_empty = allow_empty, warn = warn, arg = arg, call = call)
 }
 
 #' @rdname all_characters
@@ -60,15 +65,21 @@ is_character <- function(x,
                          allow_empty = FALSE,
                          allow_zerolength = FALSE,
                          allow_NA = FALSE,
-                         warn = TRUE) {
+                         warn = TRUE,
+                         arg = "x",
+                         call = match.call()) {
   # Argument checking is deferred to all_characters()
   all_characters(x,
                  allow_empty = allow_empty,
                  allow_zerolength = allow_zerolength,
                  allow_NA = allow_NA,
-                 warn = warn) &&
+                 warn = warn,
+                 arg = arg,
+                 call = call) &&
     .length_OK(x,
                allow_vector = FALSE,
                allow_zerolength = allow_zerolength,
-               warn = warn)
+               warn = warn,
+               arg = arg,
+               call = call)
 }

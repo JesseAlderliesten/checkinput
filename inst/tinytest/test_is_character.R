@@ -17,18 +17,18 @@ expect_warning(
   strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_false(is_character(x = 2, warn = TRUE)),
-  pattern = "has type 'double' instead of 'character'",
+  pattern = "is numeric with type 'double' instead of 'character'",
   strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_false(is_character(x = NA_character_, warn = TRUE)),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_false(is_character(x = factor("a"), warn = TRUE)),
-  pattern = "has type 'integer' instead of 'character'",
+  pattern = "is a factor instead of having type 'character'",
   strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_false(all_characters(x = matrix("a"), warn = TRUE)),
-  pattern = "has dimensions (1, 1) instead of 'NULL'",
+  pattern = "has dimensions c(1L, 1L) instead of 'NULL'",
   strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_false(all_characters(x = data.frame("a"), warn = TRUE)),
@@ -77,7 +77,7 @@ for(x in list(numeric(0), NaN, NA_real_, -Inf, -314, 0, 314, Inf)) {
                            allow_zerolength = allow_zerolength,
                            allow_NA = allow_NA, warn = TRUE)
           ),
-          pattern = "has type 'double' instead of 'character'",
+          pattern = "is numeric with type 'double' instead of 'character'",
           strict = TRUE, fixed = TRUE)
 
         expect_warning(
@@ -86,7 +86,7 @@ for(x in list(numeric(0), NaN, NA_real_, -Inf, -314, 0, 314, Inf)) {
                          allow_zerolength = allow_zerolength,
                          allow_NA = allow_NA, warn = TRUE)
           ),
-          pattern = "has type 'double' instead of 'character'",
+          pattern = "is numeric with type 'double' instead of 'character'",
           strict = TRUE, fixed = TRUE)
       }
     }
@@ -142,13 +142,13 @@ for(allow_empty in false_true) {
         expect_false(all_characters(x = matrix("nco"), allow_empty = allow_empty,
                                     allow_zerolength = allow_zerolength,
                                     allow_NA = allow_NA, warn = TRUE)),
-        pattern = "has dimensions (1, 1) instead of 'NULL'",
+        pattern = "has dimensions c(1L, 1L) instead of 'NULL'",
         strict = TRUE, fixed = TRUE)
       expect_warning(
         expect_false(is_character(x = matrix("nco"), allow_empty = allow_empty,
                                   allow_zerolength = allow_zerolength,
                                   allow_NA = allow_NA, warn = TRUE)),
-        pattern = "has dimensions (1, 1) instead of 'NULL'",
+        pattern = "has dimensions c(1L, 1L) instead of 'NULL'",
         strict = TRUE, fixed = TRUE)
     }
   }
@@ -334,43 +334,43 @@ expect_silent(expect_false(is_character(x = 3, warn = FALSE)))
 expect_warning(
   expect_error(
     all_characters(x = c("nco", "ibf"), allow_empty = NA, warn = TRUE),
-    pattern = "is_logical(allow_empty) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_empty", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_characters(x = c("nco", "ibf"), allow_zerolength = NA, warn = TRUE),
-    pattern = "is_logical(allow_zerolength) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_zerolength", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_characters(x = c("nco", "ibf"), allow_NA = NA, warn = TRUE),
-    pattern = "is_logical(allow_NA) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     all_characters(x = c("nco", "ibf"), warn = NA),
-    pattern = "is_logical(warn) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(warn", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_error(
     is_character(x = "nco", allow_empty = NA, warn = TRUE),
-    pattern = "is_logical(allow_empty) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_empty", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_character(x = "nco", allow_zerolength = NA, warn = TRUE),
-    pattern = "is_logical(allow_zerolength) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_zerolength", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_character(x = "nco", allow_NA = NA, warn = TRUE),
-    pattern = "is_logical(allow_NA) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(allow_NA", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_error(
     is_character(x = "nco", warn = NA),
-    pattern = "is_logical(warn) is not TRUE", fixed = TRUE),
+    pattern = "is_logical(warn", fixed = TRUE),
   pattern = warn_NA, strict = TRUE, fixed = TRUE)
 
 

@@ -3,7 +3,7 @@
 #' Check element-wise near-equality to natural numbers while allowing for small
 #' numeric errors, or make such values natural numbers.
 #'
-#' @inheritParams is_number x allow_zerolength allow_NaN warn
+#' @inheritParams is_number x allow_zerolength allow_NaN warn arg call
 #' @param include_zero include zero among the natural numbers?
 #' @param allow_NA `TRUE` or `FALSE`: allow [`NA_integer_`] and [`NA_real_`] in
 #' `x`?
@@ -125,42 +125,44 @@
 #'
 #' # Normal behaviour
 #' is_natural(5 + 1e-9, tol = 1e-8) # TRUE
-#' is_natural(5 + 1e-7, tol = 1e-8) # FALSE
-#' is_natural(1:2)  # FALSE: wrong length
+#' is_natural(5 + 1e-7, tol = 1e-8) # FALSE: differ too much from the natural numbers
+#' is_natural(1:2)  # FALSE: length '2' instead of '1'
 #' all_natural(1:2) # TRUE
-#' is_natural("a")  # FALSE: wrong type
+#' is_natural("a")  # FALSE: type 'character' instead of 'numeric'
 #'
 #' # Zero is considered a natural number if 'include_zero' is TRUE:
-#' is_natural(1e-9, include_zero = FALSE) # FALSE
+#' is_natural(1e-9, include_zero = FALSE) # FALSE: 'include_zero' is 'FALSE'
 #' is_natural(1e-9, include_zero = TRUE)  # TRUE
-#' is_natural(-1e-9, include_zero = TRUE) # FALSE: wrong sign
+#' is_natural(-1e-9, include_zero = TRUE) # FALSE: values that are smaller than '0'
 #'
 #' # Zero-length input
-#' is_natural(integer(0), allow_zerolength = FALSE) # FALSE
+#' is_natural(integer(0), allow_zerolength = FALSE) # FALSE: length '0'
 #' is_natural(integer(0), allow_zerolength = TRUE)  # TRUE
-#' is_natural(numeric(0), allow_zerolength = FALSE) # FALSE
+#' is_natural(numeric(0), allow_zerolength = FALSE) # FALSE: length '0'
 #' is_natural(numeric(0), allow_zerolength = TRUE)  # TRUE
-#' is_natural(logical(0), allow_zerolength = TRUE)  # FALSE: wrong type
-#' is_natural(NULL, allow_zerolength = TRUE)        # FALSE: wrong type
+#' is_natural(logical(0), allow_zerolength = TRUE)  # FALSE: type 'logical'
+#' is_natural(NULL, allow_zerolength = TRUE)        # FALSE: type 'NULL'
 #'
 #' # Data frames and matrices return FALSE
-#' all_natural(data.frame(1:3)) # FALSE
-#' all_natural(matrix(1:3)) # FALSE
+#' all_natural(data.frame(1:3)) # FALSE: type 'list' instead of 'numeric'
+#' all_natural(matrix(1:3)) # FALSE: dimensions (3, 1) instead of 'NULL'
 #'
 #' # make_natural()
 #' make_natural(5 + 1e-9) # 5L
-#' try(make_natural(5 + 1e-7)) # error: checkinput::is_natural(5 + 1e-07) is not TRUE
-#' try(make_natural(c(3, 5 + 1e-9), all = FALSE)) # error: wrong length
+#' try(make_natural(5 + 1e-7)) # error: values that differ too much from the natural numbers
+#' try(make_natural(c(3, 5 + 1e-9), all = FALSE)) # error: length '2' instead of '1'
 #' make_natural(c(3, 5 + 1e-9), all = TRUE) # c(3L, 5L)
 #'
 #' # Handling of large numbers
 #' large_double <- .Machine$integer.max + 1
-#' is_natural(large_double) # FALSE
+#' is_natural(large_double) # FALSE: values that are larger than '.Machine$integer.max'
 #' try(make_natural(c(4, large_double), all = TRUE))
-#' # error: checkinput::all_natural(c(4, large_double)) is not TRUE
-#' is_natural(Inf) # FALSE
+#' # Error: checkinput::all_natural(c(4, large_double)) is not TRUE
+#' # Warning: values that are larger than '.Machine$integer.max
+#' is_natural(Inf) # FALSE: values that are larger than '.Machine$integer.max'
 #' try(make_natural(Inf))
 #' # Error: checkinput::is_natural(Inf) is not TRUE
+#' # Warning: values that are larger than '.Machine$integer.max'
 #'
 #' @export
 is_natural <- function(x,
@@ -169,18 +171,24 @@ is_natural <- function(x,
                        allow_NA = FALSE,
                        allow_NaN = FALSE,
                        tol = .Machine$double.eps^0.5,
-                       warn = TRUE) {
+                       warn = TRUE,
+                       arg = "x",
+                       call = match.call()) {
   all_natural(x = x,
               include_zero = include_zero,
               allow_zerolength = allow_zerolength,
               allow_NA = allow_NA,
               allow_NaN = allow_NaN,
               tol = tol,
-              warn = warn) &&
+              warn = warn,
+              arg = arg,
+              call = call) &&
     .length_OK(x,
                allow_vector = FALSE,
                allow_zerolength = allow_zerolength,
-               warn = warn)
+               warn = warn,
+               arg = arg,
+               call = call)
 }
 
 #' @rdname is_natural
@@ -191,18 +199,22 @@ all_natural <- function(x,
                         allow_NA = FALSE,
                         allow_NaN = FALSE,
                         tol = .Machine$double.eps^0.5,
-                        warn = TRUE) {
+                        warn = TRUE,
+                        arg = "x",
+                        call = match.call()) {
   tol_limit <- 0.5
   # The other arguments are checked in 'all_numbers()'.
-  stopifnot(is_logical(include_zero),
-            is_positive(tol),
+  stopifnot(is_logical(include_zero, arg = "include_zero", call = call),
+            is_positive(tol, arg = "tol", call = call),
             tol < tol_limit)
 
   if(!all_numbers(x = x,
                   allow_zerolength = allow_zerolength,
                   allow_NA = allow_NA,
                   allow_NaN = allow_NaN,
-                  warn = warn)) {
+                  warn = warn,
+                  arg = arg,
+                  call = call)) {
     return(FALSE)
   }
 
@@ -211,6 +223,7 @@ all_natural <- function(x,
     if(warn) {
       .warn_FALSE(
         x = x,
+        arg = arg,
         text = paste0(
           "contains values that are smaller than ",
           if(include_zero) {"'0'"
@@ -218,7 +231,8 @@ all_natural <- function(x,
             paste0(paste_quoted(1 - tol_limit),
                    " while 'include_zero' is 'FALSE'")
           },
-          ",\nor values that are larger than '.Machine$integer.max'"))
+          ", or values that are larger than '.Machine$integer.max'"),
+        call = call)
     }
     return(FALSE)
   }
@@ -228,8 +242,10 @@ all_natural <- function(x,
   res <- is.integer(x) || all(abs(x - round(x)) < tol, na.rm = TRUE)
   if(!res && warn) {
     .warn_FALSE(x = x,
-                text = paste0("contains values that differ too much from the",
-                              " natural numbers"))
+                arg = arg,
+                text = paste0("contains values that differ too much from",
+                              " the natural numbers"),
+                call = call)
   }
 
   res
@@ -243,9 +259,11 @@ make_natural <- function(x,
                          allow_NA = FALSE,
                          allow_NaN = FALSE,
                          tol = .Machine$double.eps^0.5,
-                         all = FALSE) {
+                         all = FALSE,
+                         arg = "x",
+                         call = match.call()) {
   name_x <- deparse1(substitute(expr = x))
-  stopifnot(is_logical(all))
+  stopifnot(is_logical(all, arg = "all", call = call))
 
   if(all) {
     if(!all_natural(x = x,
@@ -254,7 +272,9 @@ make_natural <- function(x,
                     allow_NA = allow_NA,
                     allow_NaN = allow_NaN,
                     tol = tol,
-                    warn = TRUE)) {
+                    warn = TRUE,
+                    arg = arg,
+                    call = call)) {
       stop("checkinput::all_natural(", name_x, ") is not TRUE")
     }
   } else {
@@ -264,7 +284,9 @@ make_natural <- function(x,
                    allow_NA = allow_NA,
                    allow_NaN = allow_NaN,
                    tol = tol,
-                   warn = TRUE)) {
+                   warn = TRUE,
+                   arg = arg,
+                   call = call)) {
       stop("checkinput::is_natural(", name_x, ") is not TRUE")
     }
   }
