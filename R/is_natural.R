@@ -4,7 +4,7 @@
 #' numeric errors, or make such values natural numbers.
 #'
 #' @inheritParams is_number allow_NaN
-#' @inheritParams is_logical x allow_zerolength warn
+#' @inheritParams is_logical x allow_zerolength
 #' @inheritParams warn_invalid arg call
 #' @param include_zero include zero among the natural numbers?
 #' @param allow_NA `TRUE` or `FALSE`: allow [`NA_integer_`] and [`NA_real_`] in
@@ -173,7 +173,6 @@ is_natural <- function(x,
                        allow_NA = FALSE,
                        allow_NaN = FALSE,
                        tol = .Machine$double.eps^0.5,
-                       warn = TRUE,
                        arg = "x",
                        call = match.call()) {
   all_natural(x = x,
@@ -182,13 +181,11 @@ is_natural <- function(x,
               allow_NA = allow_NA,
               allow_NaN = allow_NaN,
               tol = tol,
-              warn = warn,
               arg = arg,
               call = call) &&
     .length_OK(x,
                allow_vector = FALSE,
                allow_zerolength = allow_zerolength,
-               warn = warn,
                arg = arg,
                call = call)
 }
@@ -201,7 +198,6 @@ all_natural <- function(x,
                         allow_NA = FALSE,
                         allow_NaN = FALSE,
                         tol = .Machine$double.eps^0.5,
-                        warn = TRUE,
                         arg = "x",
                         call = match.call()) {
   tol_limit <- 0.5
@@ -214,7 +210,6 @@ all_natural <- function(x,
                   allow_zerolength = allow_zerolength,
                   allow_NA = allow_NA,
                   allow_NaN = allow_NaN,
-                  warn = warn,
                   arg = arg,
                   call = call)) {
     return(FALSE)
@@ -222,7 +217,7 @@ all_natural <- function(x,
 
   if(any(x < tol_limit * !include_zero | x > .Machine$integer.max,
          na.rm = TRUE)) {
-    if(warn) {
+    if(!is.null(call)) {
       warn_invalid(
         x = x,
         arg = arg,
@@ -242,7 +237,7 @@ all_natural <- function(x,
   # To do:
   # - Make 'assert_nearly_natural()'?
   res <- is.integer(x) || all(abs(x - round(x)) < tol, na.rm = TRUE)
-  if(!res && warn) {
+  if(!res && !is.null(call)) {
     warn_invalid(x = x,
                  arg = arg,
                  text = paste0("contains values that differ too much from",
@@ -274,7 +269,6 @@ make_natural <- function(x,
                     allow_NA = allow_NA,
                     allow_NaN = allow_NaN,
                     tol = tol,
-                    warn = TRUE,
                     arg = arg,
                     call = call)) {
       stop("checkinput::all_natural(", name_x, ") is not TRUE")
@@ -286,7 +280,6 @@ make_natural <- function(x,
                    allow_NA = allow_NA,
                    allow_NaN = allow_NaN,
                    tol = tol,
-                   warn = TRUE,
                    arg = arg,
                    call = call)) {
       stop("checkinput::is_natural(", name_x, ") is not TRUE")

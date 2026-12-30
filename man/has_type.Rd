@@ -4,14 +4,7 @@
 \alias{has_type}
 \title{Check that x Has the Correct Type}
 \usage{
-has_type(
-  x,
-  type,
-  factors_are_integer = FALSE,
-  warn = TRUE,
-  arg = "x",
-  call = match.call()
-)
+has_type(x, type, factors_are_integer = FALSE, arg = "x", call = match.call())
 }
 \arguments{
 \item{x}{object to check.}
@@ -22,14 +15,12 @@ has_type(
 \item{factors_are_integer}{\code{TRUE} or \code{FALSE}: allow \link{factor}s in \code{x} if
 \code{type} is \link{integer}?}
 
-\item{warn}{\code{TRUE} or \code{FALSE}: issue a \link{warning} describing the offending
-feature when returning \code{FALSE}?}
-
 \item{arg}{the name of the argument the invalid input was supplied to.}
 
 \item{call}{the call that generated the invalid input. This is intended to be
 the call that was entered by the user, instead of the final call in which
-invalid input was encountered.}
+invalid input was encountered. If \link{NULL}, no warning is issued when invalid
+input is encountered.}
 }
 \value{
 \code{TRUE} or \code{FALSE}

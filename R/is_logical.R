@@ -7,8 +7,6 @@
 #' [zero-length][is_zerolength()] `x` of the correct [type][typeof()]?
 #' @param allow_NA `TRUE` or `FALSE`: allow [`NA`] of the correct
 #' [type][typeof()] in `x`?
-#' @param warn `TRUE` or `FALSE`: issue a [warning] describing the offending
-#' feature when returning `FALSE`?
 #' @inheritParams warn_invalid arg call
 #'
 #' @details
@@ -41,24 +39,19 @@
 is_logical <- function(x,
                        allow_zerolength = FALSE,
                        allow_NA = FALSE,
-                       warn = TRUE,
                        arg = "x",
                        call = match.call()) {
   stopifnot(isFALSE(allow_zerolength) || isTRUE(allow_zerolength),
-            .dim_NULL(allow_zerolength, warn = warn, arg = "allow_zerolength",
-                      call = call),
+            .dim_NULL(allow_zerolength, arg = "allow_zerolength", call = call),
             isFALSE(allow_NA) || isTRUE(allow_NA),
-            .dim_NULL(allow_NA, warn = warn, arg = "allow_NA", call = call),
-            isFALSE(warn) || isTRUE(warn),
-            .dim_NULL(warn, warn = warn, arg = "warn", call = call))
+            .dim_NULL(allow_NA, arg = "allow_NA", call = call))
 
-  has_type(x, type = "logical", warn = warn, arg = arg, call = call) &&
-    .dim_NULL(x, warn = warn, arg = arg, call = call) &&
+  has_type(x, type = "logical", arg = arg, call = call) &&
+    .dim_NULL(x, arg = arg, call = call) &&
     .length_OK(x,
                allow_vector = FALSE,
                allow_zerolength = allow_zerolength,
-               warn = warn,
                arg = arg,
                call = call) &&
-    .NAs_OK(x, allow_NA = allow_NA, warn = warn, arg = arg, call = call)
+    .NAs_OK(x, allow_NA = allow_NA, arg = arg, call = call)
 }

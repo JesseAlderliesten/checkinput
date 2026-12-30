@@ -8,7 +8,6 @@ is_logical(
   x,
   allow_zerolength = FALSE,
   allow_NA = FALSE,
-  warn = TRUE,
   arg = "x",
   call = match.call()
 )
@@ -22,14 +21,12 @@ is_logical(
 \item{allow_NA}{\code{TRUE} or \code{FALSE}: allow \code{\link{NA}} of the correct
 \link[=typeof]{type} in \code{x}?}
 
-\item{warn}{\code{TRUE} or \code{FALSE}: issue a \link{warning} describing the offending
-feature when returning \code{FALSE}?}
-
 \item{arg}{the name of the argument the invalid input was supplied to.}
 
 \item{call}{the call that generated the invalid input. This is intended to be
 the call that was entered by the user, instead of the final call in which
-invalid input was encountered.}
+invalid input was encountered. If \link{NULL}, no warning is issued when invalid
+input is encountered.}
 }
 \value{
 \code{TRUE} or \code{FALSE}

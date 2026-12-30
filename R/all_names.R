@@ -3,7 +3,7 @@
 #' Check that `x` is a character vector with unique, syntactically valid names
 #' that do **not** suggest they were adjusted or automatically created.
 #'
-#' @inheritParams is_logical x warn
+#' @inheritParams is_logical x
 #' @inheritParams warn_invalid arg call
 #'
 #' @details
@@ -187,14 +187,11 @@
 #' all_names(13) # FALSE: 'x' has type 'double' instead of 'character'
 #'
 #' @export
-all_names <- function(x, warn = TRUE, arg = "x", call = match.call()) {
-  stopifnot(is_logical(warn, arg = "warn", call = call))
-
+all_names <- function(x, arg = "x", call = match.call()) {
   # empty strings and 'NA_character_' are catched below as syntactically invalid
   if(!all_characters(x,
                      allow_empty = TRUE,
                      allow_NA = TRUE,
-                     warn = warn,
                      arg = arg,
                      call = call)) {
     return(FALSE)
@@ -213,7 +210,7 @@ all_names <- function(x, warn = TRUE, arg = "x", call = match.call()) {
     ", unique = TRUE)' to create unique, syntactically valid names")
 
   if(anyDuplicated(x) != 0L) {
-    if(warn) {
+    if(!is.null(call)) {
       warn_invalid(x,
                    arg = arg,
                    text = paste0("contains names that occur more than once: ",
@@ -244,7 +241,7 @@ all_names <- function(x, warn = TRUE, arg = "x", call = match.call()) {
   #   test if 'x' contains NAs, see section 'Details' in help('==').
   bool_invalid <- is.na(x) | x != out_make_names | bool_dots
   if(any(bool_invalid)) {
-    if(warn) {
+    if(!is.null(call)) {
       warn_invalid(
         x,
         arg = arg,
@@ -268,7 +265,7 @@ all_names <- function(x, warn = TRUE, arg = "x", call = match.call()) {
   }
 
   if(any(bool_suspicious)) {
-    if(warn) {
+    if(!is.null(call)) {
       warn_invalid(x,
                    arg = arg,
                    text = paste0("contains suspicious names: ",

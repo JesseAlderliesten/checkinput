@@ -13,31 +13,31 @@ test_list_char  <- list("nco")
 
 
 #### Test the examples ####
-expect_true(is_zerolength(x = character(0), warn = TRUE))
-expect_true(is_zerolength(x = NULL, warn = TRUE))
+expect_true(is_zerolength(x = character(0)))
+expect_true(is_zerolength(x = NULL))
 expect_warning(
-  expect_false(is_zerolength(x = 0, warn = TRUE)),
+  expect_false(is_zerolength(x = 0)),
   pattern = "has length 1 instead of zero: '0'",
   strict = TRUE, fixed = TRUE)
 expect_warning(
-  expect_false(is_zerolength(x = "", warn = TRUE)),
+  expect_false(is_zerolength(x = "")),
   pattern = "has length 1 instead of zero: '\"\"'",
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(is_zerolength(x = character(0), invert = TRUE, warn = TRUE)),
+  expect_false(is_zerolength(x = character(0), invert = TRUE)),
   pattern = "has length 0 instead of non-zero: 'character(0)'",
   strict = TRUE, fixed = TRUE)
 expect_warning(
-  expect_false(is_zerolength(x = NULL, invert = TRUE, warn = TRUE)),
+  expect_false(is_zerolength(x = NULL, invert = TRUE)),
   pattern = "has length 0 instead of non-zero: 'NULL'",
   strict = TRUE, fixed = TRUE)
-expect_true(is_zerolength(x = 0, invert = TRUE, warn = TRUE))
-expect_true(is_zerolength(x = "", invert = TRUE, warn = TRUE))
+expect_true(is_zerolength(x = 0, invert = TRUE))
+expect_true(is_zerolength(x = "", invert = TRUE))
 
-expect_true(is_zerolength(x = test_mat_num[numeric(0), , drop = FALSE], warn = TRUE))
+expect_true(is_zerolength(x = test_mat_num[numeric(0), , drop = FALSE]))
 expect_warning(
-  expect_false(is_zerolength(x = test_df_num[numeric(0), , drop = FALSE], warn = TRUE)),
+  expect_false(is_zerolength(x = test_df_num[numeric(0), , drop = FALSE])),
   pattern = "has length 1 instead of zero: ''",
   strict = TRUE, fixed = TRUE)
 
@@ -50,9 +50,9 @@ for(x in list(NULL, numeric(0), character(0), vector(mode = "list"),
               test_mat_num[, numeric(0), drop = FALSE],
               test_mat_num[numeric(0), , drop = FALSE],
               test_list_num[numeric(0)])) {
-  expect_true(is_zerolength(x = x, warn = TRUE))
+  expect_true(is_zerolength(x = x))
   expect_warning(
-    expect_false(is_zerolength(x = x, invert = TRUE, warn = TRUE)),
+    expect_false(is_zerolength(x = x, invert = TRUE)),
     pattern = "has length 0 instead of non-zero:",
     strict = TRUE, fixed = TRUE)
 }
@@ -63,27 +63,21 @@ for(x in list(FALSE, TRUE, NA, -Inf, -314, 0, 314, Inf, NaN, NA_character_, "",
               test_df_char, test_mat_char, test_list_char,
               test_df_num[numeric(0), , drop = FALSE])) {
   expect_warning(
-    expect_false(is_zerolength(x = x, warn = TRUE)),
+    expect_false(is_zerolength(x = x)),
     pattern = "has length 1 instead of zero:",
     strict = TRUE, fixed = TRUE)
-  expect_true(is_zerolength(x = x, invert = TRUE, warn = TRUE))
+  expect_true(is_zerolength(x = x, invert = TRUE))
 }
 
-##### respect 'warn' #####
-expect_silent(expect_false(is_zerolength(x = NULL, invert = TRUE, warn = FALSE)))
-expect_silent(expect_false(is_zerolength(x = FALSE, invert = FALSE, warn = FALSE)))
+##### respect 'call' #####
+expect_silent(expect_false(is_zerolength(x = NULL, invert = TRUE, call = NULL)))
+expect_silent(expect_false(is_zerolength(x = FALSE, invert = FALSE, call = NULL)))
 
 ##### erroneous arguments #####
 expect_warning(
   expect_error(
-    is_zerolength(x = NULL, invert = NA, warn = TRUE),
+    is_zerolength(x = NULL, invert = NA),
     pattern = "is_logical(invert", fixed = TRUE),
-  pattern = "contains 'NA' while 'allow_NA' is 'FALSE'",
-  strict = TRUE, fixed = TRUE)
-expect_warning(
-  expect_error(
-    is_zerolength(x = NULL, warn = NA),
-    pattern = "is_logical(warn", fixed = TRUE),
   pattern = "contains 'NA' while 'allow_NA' is 'FALSE'",
   strict = TRUE, fixed = TRUE)
 

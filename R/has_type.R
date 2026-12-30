@@ -3,7 +3,7 @@
 #' Check that `x` has the correct type, also allowing 'types' `numeric` and
 #' `factor`.
 #'
-#' @inheritParams is_logical x warn
+#' @inheritParams is_logical x
 #' @inheritParams warn_invalid arg call
 #' @param type [character string][is_character()] indicating the desired type of
 #' `x`, see 'Details'.
@@ -36,7 +36,6 @@
 has_type <- function(x,
                      type,
                      factors_are_integer = FALSE,
-                     warn = TRUE,
                      arg = "x",
                      call = match.call()) {
   stopifnot(is.character(type), length(type) == 1L, !is.na(type),
@@ -72,7 +71,7 @@ has_type <- function(x,
     }
   }
 
-  if(!res && warn) {
+  if(!res && !is.null(call)) {
     warn_invalid(x = x,
                  arg = arg,
                  text = paste0(describe_type_x, " instead of ", desired_type),

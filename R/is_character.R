@@ -3,7 +3,7 @@
 #' Check that `x` is a [character vector][is.character()] of the correct length
 #' with only allowed values.
 #'
-#' @inheritParams is_logical x allow_zerolength allow_NA warn
+#' @inheritParams is_logical x allow_zerolength allow_NA
 #' @inheritParams warn_invalid arg call
 #' @param allow_empty `TRUE` or `FALSE`: allow empty strings (`""`) in `x`?
 #'
@@ -39,25 +39,22 @@ all_characters <- function(x,
                            allow_empty = FALSE,
                            allow_zerolength = FALSE,
                            allow_NA = FALSE,
-                           warn = TRUE,
                            arg = "x",
                            call = match.call()) {
 
   stopifnot(is_logical(allow_empty, arg = "allow_empty", call = call),
             is_logical(allow_zerolength, arg = "allow_zerolength", call = call),
-            is_logical(allow_NA, arg = "allow_NA", call = call),
-            is_logical(warn, arg = "warn", call = call))
+            is_logical(allow_NA, arg = "allow_NA", call = call))
 
-  has_type(x, type = "character", warn = warn, call = call) &&
-    .dim_NULL(x, warn = warn, call = call) &&
+  has_type(x, type = "character", call = call) &&
+    .dim_NULL(x, call = call) &&
     .length_OK(x,
                allow_vector = TRUE,
                allow_zerolength = allow_zerolength,
-               warn = warn,
                arg = arg,
                call = call) &&
-    .NAs_OK(x, allow_NA = allow_NA, warn = warn, arg = arg, call = call) &&
-    .empty_OK(x, allow_empty = allow_empty, warn = warn, arg = arg, call = call)
+    .NAs_OK(x, allow_NA = allow_NA, arg = arg, call = call) &&
+    .empty_OK(x, allow_empty = allow_empty, arg = arg, call = call)
 }
 
 #' @rdname all_characters
@@ -66,7 +63,6 @@ is_character <- function(x,
                          allow_empty = FALSE,
                          allow_zerolength = FALSE,
                          allow_NA = FALSE,
-                         warn = TRUE,
                          arg = "x",
                          call = match.call()) {
   # Argument checking is deferred to all_characters()
@@ -74,13 +70,11 @@ is_character <- function(x,
                  allow_empty = allow_empty,
                  allow_zerolength = allow_zerolength,
                  allow_NA = allow_NA,
-                 warn = warn,
                  arg = arg,
                  call = call) &&
     .length_OK(x,
                allow_vector = FALSE,
                allow_zerolength = allow_zerolength,
-               warn = warn,
                arg = arg,
                call = call)
 }

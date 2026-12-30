@@ -4,7 +4,7 @@
 \alias{is_path}
 \title{Check that x is a Valid Path}
 \usage{
-is_path(x, require_sep = TRUE, warn = TRUE, arg = "x", call = match.call())
+is_path(x, require_sep = TRUE, arg = "x", call = match.call())
 }
 \arguments{
 \item{x}{object to check.}
@@ -12,14 +12,12 @@ is_path(x, require_sep = TRUE, warn = TRUE, arg = "x", call = match.call())
 \item{require_sep}{should \code{x} include a file separator? Ignored if \code{x} is
 \code{"."} or \code{".."}.}
 
-\item{warn}{\code{TRUE} or \code{FALSE}: issue a \link{warning} describing the offending
-feature when returning \code{FALSE}?}
-
 \item{arg}{the name of the argument the invalid input was supplied to.}
 
 \item{call}{the call that generated the invalid input. This is intended to be
 the call that was entered by the user, instead of the final call in which
-invalid input was encountered.}
+invalid input was encountered. If \link{NULL}, no warning is issued when invalid
+input is encountered.}
 }
 \value{
 \code{TRUE} or \code{FALSE}

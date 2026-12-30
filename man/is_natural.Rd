@@ -13,7 +13,6 @@ is_natural(
   allow_NA = FALSE,
   allow_NaN = FALSE,
   tol = .Machine$double.eps^0.5,
-  warn = TRUE,
   arg = "x",
   call = match.call()
 )
@@ -25,7 +24,6 @@ all_natural(
   allow_NA = FALSE,
   allow_NaN = FALSE,
   tol = .Machine$double.eps^0.5,
-  warn = TRUE,
   arg = "x",
   call = match.call()
 )
@@ -58,14 +56,12 @@ make_natural(
 \item{tol}{a \link[=is_positive]{positive} number smaller than \code{0.5}. Numbers
 that differ less than \code{tol} are considered equal.}
 
-\item{warn}{\code{TRUE} or \code{FALSE}: issue a \link{warning} describing the offending
-feature when returning \code{FALSE}?}
-
 \item{arg}{the name of the argument the invalid input was supplied to.}
 
 \item{call}{the call that generated the invalid input. This is intended to be
 the call that was entered by the user, instead of the final call in which
-invalid input was encountered.}
+invalid input was encountered. If \link{NULL}, no warning is issued when invalid
+input is encountered.}
 
 \item{all}{\code{TRUE} or \code{FALSE}: use \code{all_natural()} instead of \code{is_natural()}?}
 }

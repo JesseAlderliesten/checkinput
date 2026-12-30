@@ -83,45 +83,45 @@ warn_mknm <- ", unique = TRUE)' to create unique, syntactically valid names"
 
 #### Test the examples ####
 valid_names <- c("a", "b2a")
-expect_true(all_names(x = valid_names, warn = TRUE))
+expect_true(all_names(x = valid_names))
 expect_warning(
-  expect_false(all_names(x = c(valid_names, valid_names[1L]), warn = TRUE)),
+  expect_false(all_names(x = c(valid_names, valid_names[1L]))),
   pattern = paste0(warn_dupl, "'a'", use_mknm_mult),
   strict = TRUE, fixed = FALSE)
 
 invalid_names <- c("a", "ab#cd", "", "for")
 expect_warning(
-  expect_false(all_names(x = invalid_names, warn = TRUE)),
+  expect_false(all_names(x = invalid_names)),
   pattern = paste0(warn_syntax, paste_quoted(invalid_names[-1]), use_mknm,
                    "' to create unique, syntactically valid names"),
   strict = TRUE, fixed = FALSE)
 
 expect_warning(
-  expect_false(all_names(x = make.names(invalid_names), warn = TRUE)),
+  expect_false(all_names(x = make.names(invalid_names))),
   pattern = paste0(warn_suspicious, "'ab.cd', 'X', 'for.'"),
   strict = TRUE, fixed = FALSE)
 
 expect_warning(
-  expect_false(all_names(x = make.names(c("..", "..23")), warn = TRUE)),
+  expect_false(all_names(x = make.names(c("..", "..23")))),
   pattern = paste0(warn_syntax, "'..', '..23'"),
   strict = TRUE, fixed = FALSE)
 
 x_susp_example <- c("e.2", "a.1b", ".TRUE", "..22c", "a...2",
                     "V3", "X.2", "X0...11", "X0.3", "X3")
 expect_warning(
-  expect_false(all_names(x = x_susp_example, warn = TRUE)),
+  expect_false(all_names(x = x_susp_example)),
   pattern = paste0(warn_suspicious, paste_quoted(x_susp_example)),
   strict = TRUE, fixed = TRUE)
 
-expect_silent(expect_true(all_names(x = "abc_def", warn = TRUE)))
+expect_silent(expect_true(all_names(x = "abc_def")))
 
 expect_warning(
-  expect_false(all_names(x = names(1:3), warn = TRUE)),
+  expect_false(all_names(x = names(1:3))),
   pattern = "has type 'NULL' instead of 'character'",
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(13, warn = TRUE)),
+  expect_false(all_names(13)),
   pattern = "is numeric with type 'double' instead of 'character'",
   strict = TRUE, fixed = TRUE)
 
@@ -145,115 +145,114 @@ expect_silent(expect_identical(make.names(x_susp_undersc), x_susp_undersc))
 # Names that consist of all dots are syntactically invalid but were handled
 # separately before version 2.0.0.
 expect_warning(
-  expect_false(all_names("..", warn = TRUE)),
+  expect_false(all_names("..")),
   pattern = paste0(warn_syntax, paste_quoted("..")),
   strict = TRUE)
 
 # Catch using a dot (i.e., 'any character') instead of a literal dot to create
 # bool_susp_csv
-expect_silent(expect_true(all_names(x = "Xa123", warn = TRUE)))
+expect_silent(expect_true(all_names(x = "Xa123")))
 
 # Catch using any digit instead of digits one to nine for first digit to create
 # bool_susp_csv_dataframe
 expect_silent(expect_true(all_names(x = "V023")))
 
 # Catch using dots (i.e., 'any character') instead of literal dots
-expect_silent(expect_true(all_names(x = "abc123", warn = TRUE)))
+expect_silent(expect_true(all_names(x = "abc123")))
 
 
 #### Tests ####
 ##### Non-character-vector #####
 expect_warning(
-  expect_false(all_names(x = NA, warn = TRUE)),
+  expect_false(all_names(x = NA)),
   pattern = "has type 'logical' instead of 'character'",
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
   expect_false(
-    all_names(x = as.matrix(data.frame(a = "nco", stringsAsFactors = FALSE)),
-              warn = TRUE)),
+    all_names(x = as.matrix(data.frame(a = "nco", stringsAsFactors = FALSE)))),
   pattern = "has dimensions c(1L, 1L) instead of 'NULL'",
   strict = TRUE, fixed = TRUE)
 
 for(x in list(data.frame(a = "nco", stringsAsFactors = FALSE), list(a = "abc"),
               list())) {
   expect_warning(
-    expect_false(all_names(x = x, warn = TRUE)),
+    expect_false(all_names(x = x)),
     pattern = "has type 'list' instead of 'character'",
     strict = TRUE, fixed = TRUE)
 }
 
 expect_warning(
-  expect_false(all_names(x = 314, warn = TRUE)),
+  expect_false(all_names(x = 314)),
   pattern = "is numeric with type 'double' instead of 'character'",
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = NA_character_, warn = TRUE)),
+  expect_false(all_names(x = NA_character_)),
   pattern = paste0(warn_syntax, paste_quoted(NA_character_)),
   strict = TRUE, fixed = TRUE)
 
 ##### Zero-length values #####
 expect_warning(
-  expect_false(all_names(x = NULL, warn = TRUE)),
+  expect_false(all_names(x = NULL)),
   pattern = "has type 'NULL' instead of 'character'",
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = character(0), warn = TRUE)),
+  expect_false(all_names(x = character(0))),
   pattern = "has length '0' while 'allow_zerolength' is 'FALSE'",
   strict = TRUE, fixed = TRUE)
 
 ##### Duplicated values #####
 expect_warning(
-  expect_false(all_names(x = c(x_vld, x_vld[c(2, 3)]), warn = TRUE)),
+  expect_false(all_names(x = c(x_vld, x_vld[c(2, 3)]))),
   pattern = paste0(warn_dupl, paste_quoted(x_vld[c(2, 3)])),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = c(x_invld, x_invld[c(2, 3)]), warn = TRUE)),
+  expect_false(all_names(x = c(x_invld, x_invld[c(2, 3)]))),
   pattern = paste0(warn_dupl, paste_quoted(x_invld[c(2, 3)]), use_mknm_mult),
   strict = TRUE, fixed = FALSE)
 
 expect_warning(
-  expect_false(all_names(x = c(x_susp_dot, x_susp_dot[c(2, 3)]), warn = TRUE)),
+  expect_false(all_names(x = c(x_susp_dot, x_susp_dot[c(2, 3)]))),
   pattern = paste0(warn_dupl, paste_quoted(x_susp_dot[c(2, 3)])),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = c(x_vld_undersc, x_vld_undersc[c(2, 3)]), warn = TRUE)),
+  expect_false(all_names(x = c(x_vld_undersc, x_vld_undersc[c(2, 3)]))),
   pattern = paste0(warn_dupl,
                    paste_quoted(x_vld_undersc[c(2, 3)]),
                    use_mknm_mult),
   strict = TRUE, fixed = FALSE)
 
 ##### Valid and invalid names #####
-expect_silent(expect_true(all_names(x = c(x_vld, x_vld_undersc), warn = TRUE)))
+expect_silent(expect_true(all_names(x = c(x_vld, x_vld_undersc))))
 
 # Invalid names are not created by make.names(), so should not be suspicious
 expect_warning(
   expect_false(
-    all_names(x = c(x_vld, x_vld_undersc, x_invld), warn = TRUE)
+    all_names(x = c(x_vld, x_vld_undersc, x_invld))
   ),
   pattern = paste0(warn_syntax, x_invld_q, use_mknm_mult),
   strict = TRUE, fixed = FALSE)
 
 expect_warning(
-  expect_false(all_names(x = "", warn = TRUE)),
+  expect_false(all_names(x = "")),
   pattern = paste0(warn_syntax, paste_quoted(""), use_mknm_mult),
   strict = TRUE, fixed = FALSE)
 
 ##### Only dots or patterned dots #####
 for(x in list(".", "..", "...", "....")) {
   expect_warning(
-    expect_false(all_names(x = x, warn = TRUE)),
+    expect_false(all_names(x = x)),
     pattern = paste0(warn_syntax, paste_quoted(x)),
     strict = TRUE, fixed = TRUE)
 }
 
 for(x in list("..1", "..314")) {
   expect_warning(
-    expect_false(all_names(x = x, warn = TRUE)),
+    expect_false(all_names(x = x)),
     pattern = paste0(warn_syntax, paste_quoted(x)),
     strict = TRUE, fixed = TRUE)
 }
@@ -261,67 +260,67 @@ for(x in list("..1", "..314")) {
 ##### Suspicious names #####
 expect_warning(
   # Also created by read.csv(x, header = TRUE) to name the first unnamed column
-  expect_false(all_names(x = make.names(""), warn = TRUE)), # "X"
+  expect_false(all_names(x = make.names(""))), # "X"
   pattern = paste0(warn_suspicious, "'X'"),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_csv_df, warn = TRUE)),
+  expect_false(all_names(x = x_csv_df)),
   pattern = paste0(warn_suspicious, paste_quoted(x_csv_df)),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_invld_mn_made, warn = TRUE)),
+  expect_false(all_names(x = x_invld_mn_made)),
   pattern = paste0(warn_suspicious, paste_quoted(x_invld_mn_made)),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_invld_vcsnm_repaired, warn = TRUE)),
+  expect_false(all_names(x = x_invld_vcsnm_repaired)),
   pattern = paste0(warn_suspicious, paste_quoted(x_invld_vcsnm_repaired)),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_mknm_false, warn = TRUE)),
+  expect_false(all_names(x = x_mknm_false)),
   pattern = paste0(warn_suspicious, paste_quoted(x_mknm_false)),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_mknm_true, warn = TRUE)),
+  expect_false(all_names(x = x_mknm_true)),
   pattern = paste0(warn_suspicious, x_mknm_true_q),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_mknm, warn = TRUE)),
+  expect_false(all_names(x = x_mknm)),
   pattern = paste0(warn_suspicious, x_mknm_q),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_mknm_csv, warn = TRUE)),
+  expect_false(all_names(x = x_mknm_csv)),
   pattern = paste0(warn_suspicious, x_mknm_csv_q),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_mknm_true_vcsnm, warn = TRUE)),
+  expect_false(all_names(x = x_mknm_true_vcsnm)),
   pattern = paste0(warn_suspicious, x_mknm_true_vcsnm_q),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_mknm_vcsnm, warn = TRUE)),
+  expect_false(all_names(x = x_mknm_vcsnm)),
   pattern = paste0(warn_suspicious, paste_quoted(x_mknm_vcsnm)),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_susp_dot, warn = TRUE)),
+  expect_false(all_names(x = x_susp_dot)),
   pattern = paste0(warn_suspicious, paste_quoted(x_susp_dot)),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_vcsnm, warn = TRUE)),
+  expect_false(all_names(x = x_vcsnm)),
   pattern = paste0(warn_suspicious, x_vcsnm_q),
   strict = TRUE, fixed = TRUE)
 
 expect_warning(
-  expect_false(all_names(x = x_susp_undersc, warn = TRUE)),
+  expect_false(all_names(x = x_susp_undersc)),
   pattern = paste0(warn_suspicious, x_susp_undersc_q),
   strict = TRUE, fixed = TRUE)
 
@@ -329,7 +328,7 @@ expect_warning(
 expect_warning(
   expect_false(
     all_names(x = c(x_invld, x_vld, x_vld_undersc, x_mknm, x_mknm_csv,
-                    x_mknm_true, x_mknm_true_vcsnm, x_vcsnm), warn = TRUE)
+                    x_mknm_true, x_mknm_true_vcsnm, x_vcsnm))
   ),
   pattern = paste0(warn_syntax, x_invld_q, use_mknm_mult),
   strict = TRUE, fixed = FALSE)
@@ -337,7 +336,7 @@ expect_warning(
 expect_warning(
   expect_false(
     all_names(x = c(x_vld, x_mknm, x_mknm_csv, x_mknm_true, x_mknm_true_vcsnm,
-                    x_vcsnm, x_vld_undersc, x_invld), warn = TRUE)
+                    x_vcsnm, x_vld_undersc, x_invld))
   ),
   pattern = paste0(warn_syntax, x_invld_q, use_mknm_mult),
   strict = TRUE, fixed = FALSE)
@@ -345,36 +344,21 @@ expect_warning(
 ##### Warning messages #####
 x <- "a#"
 expect_warning(
-  expect_false(all_names(x, warn = TRUE)),
+  expect_false(all_names(x)),
   pattern = paste0(warn_syntax, "'a#'.\nUse 'x <- make.names(x", warn_mknm),
   strict = TRUE, fixed = TRUE)
 expect_warning(
-  expect_false(all_names(y, warn = TRUE)),
+  expect_false(all_names(y)),
   pattern = paste0(warn_syntax, "'b#'.\nUse 'y <- make.names(y", warn_mknm),
   strict = TRUE, fixed = TRUE)
 expect_warning(
-  expect_false(all_names(c(x, y), warn = TRUE)),
+  expect_false(all_names(c(x, y))),
   pattern = paste0(warn_syntax, "'a#', 'b#'.\nUse 'make.names(c(x, y)",
                    warn_mknm),
   strict = TRUE, fixed = TRUE)
 expect_warning(
-  expect_false(all_names("a#", warn = TRUE)),
+  expect_false(all_names("a#")),
   pattern = paste0(warn_syntax, "'a#'.\nUse 'make.names(\"a#\"", warn_mknm),
-  strict = TRUE, fixed = TRUE)
-
-##### Erroneous input #####
-expect_warning(
-  expect_error(all_names(x = "a", warn = NA),
-               pattern = "is_logical(warn",
-               fixed = TRUE),
-  pattern = "contains 'NA' while 'allow_NA' is 'FALSE'",
-  strict = TRUE, fixed = TRUE)
-
-expect_warning(
-  expect_error(all_names(x = "a", warn = 1),
-               pattern = "is_logical(warn",
-               fixed = TRUE),
-  pattern = "is numeric with type 'double' instead of 'logical'",
   strict = TRUE, fixed = TRUE)
 
 

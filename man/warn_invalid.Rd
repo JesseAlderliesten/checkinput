@@ -16,7 +16,8 @@ the input is invalid, or \code{character(0)}.}
 
 \item{call}{the call that generated the invalid input. This is intended to be
 the call that was entered by the user, instead of the final call in which
-invalid input was encountered.}
+invalid input was encountered. If \link{NULL}, no warning is issued when invalid
+input is encountered.}
 }
 \value{
 A list containing the input, returned \link[=invisible]{invisibly}.

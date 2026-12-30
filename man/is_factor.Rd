@@ -12,7 +12,6 @@ is_factor(
   allow_NA_vals = FALSE,
   allow_NA_unrepaired = TRUE,
   allow_unused = TRUE,
-  warn = TRUE,
   arg = "x",
   call = match.call()
 )
@@ -35,14 +34,12 @@ levels of \code{x}?}
 
 \item{allow_unused}{\code{TRUE} or \code{FALSE}: allow unused levels in \code{x}?}
 
-\item{warn}{\code{TRUE} or \code{FALSE}: issue a \link{warning} describing the offending
-feature when returning \code{FALSE}?}
-
 \item{arg}{the name of the argument the invalid input was supplied to.}
 
 \item{call}{the call that generated the invalid input. This is intended to be
 the call that was entered by the user, instead of the final call in which
-invalid input was encountered.}
+invalid input was encountered. If \link{NULL}, no warning is issued when invalid
+input is encountered.}
 }
 \value{
 \code{TRUE} or \code{FALSE}

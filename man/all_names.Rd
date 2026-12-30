@@ -4,19 +4,17 @@
 \alias{all_names}
 \title{Check that x Contains Unique, Syntactically Valid, Unadjusted Names}
 \usage{
-all_names(x, warn = TRUE, arg = "x", call = match.call())
+all_names(x, arg = "x", call = match.call())
 }
 \arguments{
 \item{x}{object to check.}
-
-\item{warn}{\code{TRUE} or \code{FALSE}: issue a \link{warning} describing the offending
-feature when returning \code{FALSE}?}
 
 \item{arg}{the name of the argument the invalid input was supplied to.}
 
 \item{call}{the call that generated the invalid input. This is intended to be
 the call that was entered by the user, instead of the final call in which
-invalid input was encountered.}
+invalid input was encountered. If \link{NULL}, no warning is issued when invalid
+input is encountered.}
 }
 \value{
 \code{TRUE} or \code{FALSE}
