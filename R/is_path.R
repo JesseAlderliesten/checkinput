@@ -2,7 +2,8 @@
 #'
 #' Check that `x` is a valid path, possibly containing a valid filename.
 #'
-#' @inheritParams is_logical x warn arg call
+#' @inheritParams is_logical x warn
+#' @inheritParams warn_invalid arg call
 #' @param require_sep should `x` include a file separator? Ignored if `x` is
 #' `"."` or `".."`.
 #'
@@ -174,22 +175,22 @@ is_path <- function(x,
 
   if(grepl(pattern = "^.:$", x = x)) {
     if(warn) {
-      .warn_FALSE(x,
-                  arg = arg,
-                  text = paste0("the path should end in a slash if it is only",
-                                " a volume name"),
-                  call = call)
+      warn_invalid(x,
+                   arg = arg,
+                   text = paste0("the path should end in a slash if it is only",
+                                 " a volume name"),
+                   call = call)
     }
     return(FALSE)
   }
 
   if(grepl(pattern = '["*?|<>]', x = x)) {
     if(warn) {
-      .warn_FALSE(x,
-                  arg = arg,
-                  text = paste0("the path should not contain '\"', '*',",
-                                " '?', '|', '<' or '>'"),
-                  call = call)
+      warn_invalid(x,
+                   arg = arg,
+                   text = paste0("the path should not contain '\"', '*',",
+                                 " '?', '|', '<' or '>'"),
+                   call = call)
     }
     return(FALSE)
   }
@@ -197,10 +198,10 @@ is_path <- function(x,
   # "[[:cntrl:]]" matches the control characters, see help("regex")
   if(grepl(pattern = "[[:cntrl:]]", x = x)) {
     if(warn) {
-      .warn_FALSE(x,
-                  arg = arg,
-                  text = "the path should not contain control characters",
-                  call = call)
+      warn_invalid(x,
+                   arg = arg,
+                   text = "the path should not contain control characters",
+                   call = call)
     }
     return(FALSE)
   }
@@ -216,11 +217,11 @@ is_path <- function(x,
   path_comp <- fs::path_split(path = x)[[1]]
   if(any(windows_reserved %in% tolower(path_comp))) {
     if(warn) {
-      .warn_FALSE(x = x,
-                  arg = arg,
-                  text = paste0(warning_path_comps,
-                                " be Windows-reserved terms"),
-                  call = call)
+      warn_invalid(x = x,
+                   arg = arg,
+                   text = paste0(warning_path_comps,
+                                 " be Windows-reserved terms"),
+                   call = call)
     }
     return(FALSE)
   }
@@ -229,10 +230,10 @@ is_path <- function(x,
   # colons are allowed in the first path component
   if(any(ind_colon > 1L)) {
     if(warn) {
-      .warn_FALSE(x,
-                  arg = arg,
-                  text = paste0(warning_path_comps, " contain ':'"),
-                  call = call)
+      warn_invalid(x,
+                   arg = arg,
+                   text = paste0(warning_path_comps, " contain ':'"),
+                   call = call)
     }
     return(FALSE)
   }
@@ -245,11 +246,11 @@ is_path <- function(x,
   }
   if(any(bool_path_dot | endsWith(path_comp, suffix = " "))) {
     if(warn) {
-      .warn_FALSE(x,
-                  arg = arg,
-                  text = paste0(warning_path_comps,
-                                " end with ' ' (i.e., a space) or '.'"),
-                  call = call)
+      warn_invalid(x,
+                   arg = arg,
+                   text = paste0(warning_path_comps,
+                                 " end with ' ' (i.e., a space) or '.'"),
+                   call = call)
     }
     return(FALSE)
   }
@@ -258,11 +259,11 @@ is_path <- function(x,
      !(x %in% c(".", "..")) &&
      !grepl(pattern = "\\\\|/", x = x)) {
     if(warn) {
-      .warn_FALSE(x = x,
-                  arg = arg,
-                  text = paste0(name_x, " should contain file separators",
-                                " ('/' or '\\') if 'require_sep' is 'TRUE')"),
-                  call = call)
+      warn_invalid(x = x,
+                   arg = arg,
+                   text = paste0(name_x, " should contain file separators",
+                                 " ('/' or '\\') if 'require_sep' is 'TRUE')"),
+                   call = call)
     }
     return(FALSE)
   }
@@ -280,19 +281,19 @@ is_path <- function(x,
   if(has_file_ext) {
     if(endsWith(x, suffix = "/") || endsWith(x, suffix = "\\")) {
       if(warn) {
-        .warn_FALSE(x,
-                    arg = arg,
-                    text = paste0(warning_filenames,
-                                  " end with a slash or backslash:\n",
-                                  paste_quoted(filename)),
-                    call = call)
+        warn_invalid(x,
+                     arg = arg,
+                     text = paste0(warning_filenames,
+                                   " end with a slash or backslash:\n",
+                                   paste_quoted(filename)),
+                     call = call)
       }
       return(FALSE)
     }
 
     if(length(filename_no_ext) == 0L || !nzchar(filename_no_ext)) {
       if(warn) {
-        .warn_FALSE(
+        warn_invalid(
           x = x,
           arg = arg,
           text = paste0(
@@ -314,23 +315,23 @@ is_path <- function(x,
     if(startsWith(filename, prefix = " ") ||
        startsWith(filename, prefix = "-")) {
       if(warn) {
-        .warn_FALSE(x,
-                    arg = arg,
-                    text = paste0(warning_filenames,
-                                  " start with ' ' (i.e., a space) or '-':\n",
-                                  paste_quoted(filename)),
-                    call = call)
+        warn_invalid(x,
+                     arg = arg,
+                     text = paste0(warning_filenames,
+                                   " start with ' ' (i.e., a space) or '-':\n",
+                                   paste_quoted(filename)),
+                     call = call)
       }
       return(FALSE)
     }
 
     if(grepl(pattern = ":", x = filename, fixed = TRUE)) {
       if(warn) {
-        .warn_FALSE(x,
-                    arg = arg,
-                    text = paste0(warning_filenames, " contain ':':\n",
-                                  paste_quoted(filename)),
-                    call = call)
+        warn_invalid(x,
+                     arg = arg,
+                     text = paste0(warning_filenames, " contain ':':\n",
+                                   paste_quoted(filename)),
+                     call = call)
       }
       return(FALSE)
     }
@@ -348,12 +349,12 @@ is_path <- function(x,
        endsWith(filename_no_ext, suffix = ".") ||
        filename_dot) {
       if(warn) {
-        .warn_FALSE(x = x,
-                    arg = arg,
-                    text = paste0(warning_filenames, " end with ' ' (i.e., a",
-                                  " space) or '.' before their extension:\n",
-                                  paste_quoted(filename_no_ext)),
-                    call = call)
+        warn_invalid(x = x,
+                     arg = arg,
+                     text = paste0(warning_filenames, " end with ' ' (i.e., a",
+                                   " space) or '.' before their extension:\n",
+                                   paste_quoted(filename_no_ext)),
+                     call = call)
       }
       return(FALSE)
     }

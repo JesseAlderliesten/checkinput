@@ -3,7 +3,8 @@
 #' Check that `x` is a [numeric] vector of the correct length with numbers of
 #' the correct [sign].
 #'
-#' @inheritParams is_logical x allow_zerolength allow_NA warn arg call
+#' @inheritParams is_logical x allow_zerolength allow_NA warn
+#' @inheritParams warn_invalid arg call
 #' @param allow_NaN `TRUE` or `FALSE`: allow [`NaN`] in `x`?
 #'
 #' @details

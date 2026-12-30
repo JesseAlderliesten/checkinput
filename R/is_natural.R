@@ -3,7 +3,9 @@
 #' Check element-wise near-equality to natural numbers while allowing for small
 #' numeric errors, or make such values natural numbers.
 #'
-#' @inheritParams is_number x allow_zerolength allow_NaN warn arg call
+#' @inheritParams is_number allow_NaN
+#' @inheritParams is_logical x allow_zerolength warn
+#' @inheritParams warn_invalid arg call
 #' @param include_zero include zero among the natural numbers?
 #' @param allow_NA `TRUE` or `FALSE`: allow [`NA_integer_`] and [`NA_real_`] in
 #' `x`?
@@ -221,7 +223,7 @@ all_natural <- function(x,
   if(any(x < tol_limit * !include_zero | x > .Machine$integer.max,
          na.rm = TRUE)) {
     if(warn) {
-      .warn_FALSE(
+      warn_invalid(
         x = x,
         arg = arg,
         text = paste0(
@@ -241,11 +243,11 @@ all_natural <- function(x,
   # - Make 'assert_nearly_natural()'?
   res <- is.integer(x) || all(abs(x - round(x)) < tol, na.rm = TRUE)
   if(!res && warn) {
-    .warn_FALSE(x = x,
-                arg = arg,
-                text = paste0("contains values that differ too much from",
-                              " the natural numbers"),
-                call = call)
+    warn_invalid(x = x,
+                 arg = arg,
+                 text = paste0("contains values that differ too much from",
+                               " the natural numbers"),
+                 call = call)
   }
 
   res

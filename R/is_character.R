@@ -3,7 +3,8 @@
 #' Check that `x` is a [character vector][is.character()] of the correct length
 #' with only allowed values.
 #'
-#' @inheritParams is_logical x allow_zerolength allow_NA warn arg call
+#' @inheritParams is_logical x allow_zerolength allow_NA warn
+#' @inheritParams warn_invalid arg call
 #' @param allow_empty `TRUE` or `FALSE`: allow empty strings (`""`) in `x`?
 #'
 #' @details

@@ -1,7 +1,7 @@
 .all_nonnegative <- function(x, warn = TRUE, arg = "x", call = match.call()) {
   res <- all(x >= 0, na.rm = TRUE)
   if(!res && warn) {
-    .warn_FALSE(x = x, arg = arg, text = "contains negative numbers", call = call)
+    warn_invalid(x = x, arg = arg, text = "contains negative numbers", call = call)
   }
 
   res
@@ -10,7 +10,7 @@
 .all_positive <- function(x, warn = TRUE, arg = "x", call = match.call()) {
   res <- all(x > 0, na.rm = TRUE)
   if(!res && warn) {
-    .warn_FALSE(x = x, arg = arg, text = "contains non-positive numbers", call = call)
+    warn_invalid(x = x, arg = arg, text = "contains non-positive numbers", call = call)
   }
 
   res
@@ -21,11 +21,11 @@
   dim_x <- dim(x)
   res <- is.null(dim_x)
   if(!res && warn) {
-    .warn_FALSE(x = x,
-                arg = arg,
-                text = paste0("has dimensions ", deparse1(dim_x),
-                              " instead of 'NULL'"),
-                call = call)
+    warn_invalid(x = x,
+                 arg = arg,
+                 text = paste0("has dimensions ", deparse1(dim_x),
+                               " instead of 'NULL'"),
+                 call = call)
   }
 
   res
@@ -38,11 +38,11 @@
                       call = match.call()) {
   res <- allow_empty || all(nzchar(x, keepNA = FALSE))
   if(!res && warn) {
-    .warn_FALSE(x = x,
-                arg = arg,
-                text = paste0("contains empty characters while",
-                              " 'allow_empty' is 'FALSE'"),
-                call = call)
+    warn_invalid(x = x,
+                 arg = arg,
+                 text = paste0("contains empty characters while",
+                               " 'allow_empty' is 'FALSE'"),
+                 call = call)
   }
 
   res
@@ -58,11 +58,11 @@
 
   res_p1 <- allow_zerolength || length_x > 0L
   if(!res_p1 && warn) {
-    .warn_FALSE(x = x,
-                arg = arg,
-                text = paste0("has length '", length_x,
-                              "' while 'allow_zerolength' is 'FALSE'"),
-                call = call)
+    warn_invalid(x = x,
+                 arg = arg,
+                 text = paste0("has length '", length_x,
+                               "' while 'allow_zerolength' is 'FALSE'"),
+                 call = call)
   }
   if(!res_p1) {
     return(FALSE)
@@ -70,11 +70,11 @@
 
   res_p2 <- allow_vector || length_x <= 1L
   if(!res_p2 && warn) {
-    .warn_FALSE(x = x,
-                arg = arg,
-                text = paste0("has length '", length_x, "' instead of ",
-                              if(allow_zerolength) {"'0' or "}, "'1'"),
-                call = call)
+    warn_invalid(x = x,
+                 arg = arg,
+                 text = paste0("has length '", length_x, "' instead of ",
+                               if(allow_zerolength) {"'0' or "}, "'1'"),
+                 call = call)
   }
   res_p2
 }
@@ -92,10 +92,10 @@
     is_nan_x <- is.nan(x)
     res_p2 <- allow_NaN || !any(is_nan_x)
     if(!res_p2 && warn) {
-      .warn_FALSE(x = x,
-                  arg = arg,
-                  text = "contains 'NaN' while 'allow_NaN' is 'FALSE'",
-                  call = call)
+      warn_invalid(x = x,
+                   arg = arg,
+                   text = "contains 'NaN' while 'allow_NaN' is 'FALSE'",
+                   call = call)
     }
     res_p1 <- allow_NA || !any(is.na(x) & !is_nan_x)
   } else {
@@ -112,43 +112,11 @@
   }
 
   if(!res_p1 && warn) {
-    .warn_FALSE(x = x,
-                arg = arg,
-                text = "contains 'NA' while 'allow_NA' is 'FALSE'",
-                call = call)
+    warn_invalid(x = x,
+                 arg = arg,
+                 text = "contains 'NA' while 'allow_NA' is 'FALSE'",
+                 call = call)
   }
 
   res_p1 && res_p2
-}
-
-#' Explain Why Returning FALSE
-#'
-#' @param x The offending value.
-#' @param text Object that can be coerced to a character string describing why
-#' `FALSE` is returned. Will be included as last part of the [warning] that is
-#' issued.
-#'
-#' @returns
-#' A list containing the call that generated the invalid input, the value of the
-#' invalid input, the name of the argument it was supplied to, and the value of
-#' argument `text`, returned [invisibly][invisible()].
-#'
-#' @examples
-#' h <- 3
-#' is_character(allow_N = TRUE, x = h)
-#' all_characters(allow_N = TRUE, x = h)
-#'
-#' k <- "a"
-#' is_character(allow_N = NA, x = k)
-#' all_characters(allow_N = NA, x = k)
-#'
-#' m <- NA
-#' is_character(allow_zerolength = TRUE, allow_empty = h, x = m)
-#'
-#' @noRd
-.warn_FALSE <- function(x, arg = "x", text = character(0), call = match.call()) {
-  warning("Input ", paste_quoted(deparse1(x)), " to argument '",  arg, "' ",
-          text, ".\nThis invalid input occurred in the call ",
-          paste_quoted(deparse1(call)), call. = FALSE)
-  invisible(list(x = x, arg = arg, text = text, call = call))
 }

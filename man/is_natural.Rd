@@ -61,11 +61,11 @@ that differ less than \code{tol} are considered equal.}
 \item{warn}{\code{TRUE} or \code{FALSE}: issue a \link{warning} describing the offending
 feature when returning \code{FALSE}?}
 
-\item{arg}{the argument name to be mentioned in the warning message if the
-function returns \code{FALSE}.}
+\item{arg}{the name of the argument the invalid input was supplied to.}
 
-\item{call}{the call to be mentioned in the warning message if the function
-returns \code{FALSE}.}
+\item{call}{the call that generated the invalid input. This is intended to be
+the call that was entered by the user, instead of the final call in which
+invalid input was encountered.}
 
 \item{all}{\code{TRUE} or \code{FALSE}: use \code{all_natural()} instead of \code{is_natural()}?}
 }

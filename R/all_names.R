@@ -3,7 +3,8 @@
 #' Check that `x` is a character vector with unique, syntactically valid names
 #' that do **not** suggest they were adjusted or automatically created.
 #'
-#' @inheritParams is_logical x warn arg call
+#' @inheritParams is_logical x warn
+#' @inheritParams warn_invalid arg call
 #'
 #' @details
 #' ## Character
@@ -213,12 +214,12 @@ all_names <- function(x, warn = TRUE, arg = "x", call = match.call()) {
 
   if(anyDuplicated(x) != 0L) {
     if(warn) {
-      .warn_FALSE(x,
-                  arg = arg,
-                  text = paste0("contains names that occur more than once: ",
-                                paste_quoted(unique(x[duplicated(x)])),
-                                propose_make.names),
-                  call = call)
+      warn_invalid(x,
+                   arg = arg,
+                   text = paste0("contains names that occur more than once: ",
+                                 paste_quoted(unique(x[duplicated(x)])),
+                                 propose_make.names),
+                   call = call)
     }
     return(FALSE)
   }
@@ -244,7 +245,7 @@ all_names <- function(x, warn = TRUE, arg = "x", call = match.call()) {
   bool_invalid <- is.na(x) | x != out_make_names | bool_dots
   if(any(bool_invalid)) {
     if(warn) {
-      .warn_FALSE(
+      warn_invalid(
         x,
         arg = arg,
         text = paste0("contains syntactically invalid names: ",
@@ -268,11 +269,11 @@ all_names <- function(x, warn = TRUE, arg = "x", call = match.call()) {
 
   if(any(bool_suspicious)) {
     if(warn) {
-      .warn_FALSE(x,
-                  arg = arg,
-                  text = paste0("contains suspicious names: ",
-                                paste_quoted(x[bool_suspicious])),
-                  call = call)
+      warn_invalid(x,
+                   arg = arg,
+                   text = paste0("contains suspicious names: ",
+                                 paste_quoted(x[bool_suspicious])),
+                   call = call)
     }
     return(FALSE)
   }

@@ -3,7 +3,8 @@
 #' Check that the length of `x` is zero, or, if `invert` is `TRUE`, that the
 #' length of `x` is **not** zero.
 #'
-#' @inheritParams is_logical x warn arg call
+#' @inheritParams is_logical x warn
+#' @inheritParams warn_invalid arg call
 #' @param invert check that `x` is **not** a zero-length object?
 #'
 #' @returns
@@ -89,11 +90,11 @@ is_zerolength <- function(x,
   }
 
   if(warn && !res) {
-    .warn_FALSE(x = x,
-                arg = arg,
-                text = paste0("has length ", length_x, " instead of ",
-                              if(invert) {"non-"}, "zero: ", paste_quoted(x)),
-                call = call)
+    warn_invalid(x = x,
+                 arg = arg,
+                 text = paste0("has length ", length_x, " instead of ",
+                               if(invert) {"non-"}, "zero: ", paste_quoted(x)),
+                 call = call)
   }
   res
 }

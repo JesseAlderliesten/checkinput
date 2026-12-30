@@ -9,10 +9,7 @@
 #' [type][typeof()] in `x`?
 #' @param warn `TRUE` or `FALSE`: issue a [warning] describing the offending
 #' feature when returning `FALSE`?
-#' @param arg the argument name to be mentioned in the warning message if the
-#' function returns `FALSE`.
-#' @param call the call to be mentioned in the warning message if the function
-#' returns `FALSE`.
+#' @inheritParams warn_invalid arg call
 #'
 #' @details
 #' `is_logical()` returns `TRUE` if `x` is
