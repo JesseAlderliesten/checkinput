@@ -48,13 +48,14 @@ is_logical <- function(x,
                        arg = "x",
                        call = match.call()) {
   stopifnot(isFALSE(allow_zerolength) || isTRUE(allow_zerolength),
-            is.null(dim(allow_zerolength)),
+            .dim_NULL(allow_zerolength, warn = warn, arg = "allow_zerolength",
+                      call = call),
             isFALSE(allow_NA) || isTRUE(allow_NA),
-            is.null(dim(allow_NA)),
+            .dim_NULL(allow_NA, warn = warn, arg = "allow_NA", call = call),
             isFALSE(warn) || isTRUE(warn),
-            is.null(dim(warn)))
+            .dim_NULL(warn, warn = warn, arg = "warn", call = call))
 
-  is_type(x, type = "logical", warn = warn, arg = arg, call = call) &&
+  has_type(x, type = "logical", warn = warn, arg = arg, call = call) &&
     .dim_NULL(x, warn = warn, arg = arg, call = call) &&
     .length_OK(x,
                allow_vector = FALSE,

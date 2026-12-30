@@ -1,6 +1,6 @@
 #' Check that x has the Correct Type
 #'
-#' @param type [character][is_character()] string indicating the desired type of
+#' @param type [character string][is_character()] indicating the desired type of
 #' `x`, see 'Details'
 #' @param factors_are_integer `TRUE` or `FALSE`: allow [factor]s in `x` if
 #' `type` is [integer]?
@@ -9,22 +9,35 @@
 #' @details
 #' `type` is used in the sense of [typeof()], with the following changes:
 #'
-#' - `is_type(x, type = "numeric", ...)` returns `TRUE` if `x` is of
+#' - `has_type(x, type = "numeric", ...)` returns `TRUE` if `x` is of
 #'   [type][typeof()] [integer] or [double]
-#' - `is_type(x, type = "factor", ...)` returns `TRUE` if `x` is a [factor]
-#' - `is_type(x, type = "integer", ...)` only returns `TRUE` for [factor]s if
+#' - `has_type(x, type = "factor", ...)` returns `TRUE` if `x` is a [factor]
+#' - `has_type(x, type = "integer", ...)` only returns `TRUE` for [factor]s if
 #'   `factors_are_integer` is `TRUE`
 #'
 #' @returns
 #' `TRUE` or `FALSE`
 #'
+#' @examples
+#' has_type(x = 3L, type = "integer") # TRUE
+#' has_type(x = 3L, type = "numeric") # TRUE
+#' has_type(x = 3L, type = "double") # FALSE: 'integer' instead of 'double'
+#' has_type(x = 3.2, type = "double") # TRUE
+#' has_type(x = 3.2, type = "numeric") # TRUE
+#'
+#' has_type(x = factor(3L), type = "factor") # TRUE
+#' has_type(x = factor(3L), factors_are_integer = TRUE, type = "integer") # TRUE
+#' has_type(x = factor(3L), factors_are_integer = FALSE, type = "integer") # FALSE
+#'
+#' has_type(x = list(3L, 3.2), type = "list") # TRUE
+#'
 #' @export
-is_type <- function(x,
-                    type,
-                    factors_are_integer = FALSE,
-                    warn = TRUE,
-                    arg = "x",
-                    call = match.call()) {
+has_type <- function(x,
+                     type,
+                     factors_are_integer = FALSE,
+                     warn = TRUE,
+                     arg = "x",
+                     call = match.call()) {
   stopifnot(is.character(type), length(type) == 1L, !is.na(type),
             isFALSE(factors_are_integer) || isTRUE(factors_are_integer))
 
