@@ -98,6 +98,7 @@ is_factor <- function(x,
                      allow_empty = allow_empty,
                      allow_zerolength = allow_zerolength,
                      allow_NA = allow_NA,
+                     arg = arg,
                      call = call)) {
     if(!is.null(call)) {
       bool_problem <- !vapply(

@@ -86,8 +86,8 @@ is_number <- function(x,
             is_logical(allow_NA, arg = "allow_NA", call = call),
             is_logical(allow_NaN, arg = "allow_NaN", call = call))
 
-  has_type(x, type = "numeric", call = call) &&
-    .dim_NULL(x, call = call) &&
+  has_type(x, type = "numeric", arg = arg, call = call) &&
+    .dim_NULL(x, arg = arg, call = call) &&
     .length_OK(x,
                allow_vector = FALSE,
                allow_zerolength = allow_zerolength,
@@ -112,8 +112,8 @@ all_numbers <- function(x,
             is_logical(allow_NA, arg = "allow_NA", call = call),
             is_logical(allow_NaN, arg = "allow_NaN", call = call))
 
-  has_type(x, type = "numeric", call = call) &&
-    .dim_NULL(x, call = call) &&
+  has_type(x, type = "numeric", arg = arg, call = call) &&
+    .dim_NULL(x, arg = arg, call = call) &&
     .length_OK(x,
                allow_vector = TRUE,
                allow_zerolength = allow_zerolength,
@@ -136,7 +136,7 @@ is_nonnegative <- function(x,
             allow_NaN = allow_NaN,
             arg = arg,
             call = call) &&
-    .all_nonnegative(x, call = call)
+    .all_nonnegative(x, arg = arg, call = call)
 }
 
 #' @rdname is_number
@@ -171,5 +171,5 @@ is_positive <- function(x,
             allow_NaN = allow_NaN,
             arg = arg,
             call = call) &&
-    .all_positive(x, call = call)
+    .all_positive(x, arg = arg, call = call)
 }

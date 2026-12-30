@@ -46,8 +46,8 @@ all_characters <- function(x,
             is_logical(allow_zerolength, arg = "allow_zerolength", call = call),
             is_logical(allow_NA, arg = "allow_NA", call = call))
 
-  has_type(x, type = "character", call = call) &&
-    .dim_NULL(x, call = call) &&
+  has_type(x, type = "character", arg = arg, call = call) &&
+    .dim_NULL(x, arg = arg, call = call) &&
     .length_OK(x,
                allow_vector = TRUE,
                allow_zerolength = allow_zerolength,
