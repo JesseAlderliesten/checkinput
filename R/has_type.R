@@ -1,19 +1,20 @@
-#' Check that x has the Correct Type
+#' Check that x Has the Correct Type
 #'
+#' Check that `x` has the correct type, also allowing 'types' `numeric` and
+#' `factor`.
+#'
+#' @inheritParams is_logical x warn
+#' @inheritParams warn_invalid arg call
 #' @param type [character string][is_character()] indicating the desired type of
-#' `x`, see 'Details'
+#' `x`, see 'Details'.
 #' @param factors_are_integer `TRUE` or `FALSE`: allow [factor]s in `x` if
 #' `type` is [integer]?
-#' @inheritParams is_logical x warn arg call
 #'
 #' @details
-#' `type` is used in the sense of [typeof()], with the following changes:
-#'
-#' - `has_type(x, type = "numeric", ...)` returns `TRUE` if `x` is of
-#'   [type][typeof()] [integer] or [double]
-#' - `has_type(x, type = "factor", ...)` returns `TRUE` if `x` is a [factor]
-#' - `has_type(x, type = "integer", ...)` only returns `TRUE` for [factor]s if
-#'   `factors_are_integer` is `TRUE`
+#' `type` is used in the sense of [typeof()], with additional 'types' `numeric`
+#' (`TRUE` for `x` of [type][typeof()] [integer] or [double]) and `factor`
+#' (`TRUE` for [factor]s). In addition, `has_type(x, type = "integer", ...)`
+#' only returns `TRUE` for [factor]s if `factors_are_integer` is `TRUE`.
 #'
 #' @returns
 #' `TRUE` or `FALSE`
@@ -72,10 +73,10 @@ has_type <- function(x,
   }
 
   if(!res && warn) {
-    .warn_FALSE(x = x,
-                arg = arg,
-                text = paste0(describe_type_x, " instead of ", desired_type),
-                call = call)
+    warn_invalid(x = x,
+                 arg = arg,
+                 text = paste0(describe_type_x, " instead of ", desired_type),
+                 call = call)
   }
 
   res

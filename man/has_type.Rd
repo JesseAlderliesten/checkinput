@@ -2,7 +2,7 @@
 % Please edit documentation in R/has_type.R
 \name{has_type}
 \alias{has_type}
-\title{Check that x has the Correct Type}
+\title{Check that x Has the Correct Type}
 \usage{
 has_type(
   x,
@@ -17,7 +17,7 @@ has_type(
 \item{x}{object to check.}
 
 \item{type}{\link[=is_character]{character string} indicating the desired type of
-\code{x}, see 'Details'}
+\code{x}, see 'Details'.}
 
 \item{factors_are_integer}{\code{TRUE} or \code{FALSE}: allow \link{factor}s in \code{x} if
 \code{type} is \link{integer}?}
@@ -25,27 +25,24 @@ has_type(
 \item{warn}{\code{TRUE} or \code{FALSE}: issue a \link{warning} describing the offending
 feature when returning \code{FALSE}?}
 
-\item{arg}{the argument name to be mentioned in the warning message if the
-function returns \code{FALSE}.}
+\item{arg}{the name of the argument the invalid input was supplied to.}
 
-\item{call}{the call to be mentioned in the warning message if the function
-returns \code{FALSE}.}
+\item{call}{the call that generated the invalid input. This is intended to be
+the call that was entered by the user, instead of the final call in which
+invalid input was encountered.}
 }
 \value{
 \code{TRUE} or \code{FALSE}
 }
 \description{
-Check that x has the Correct Type
+Check that \code{x} has the correct type, also allowing 'types' \code{numeric} and
+\code{factor}.
 }
 \details{
-\code{type} is used in the sense of \code{\link[=typeof]{typeof()}}, with the following changes:
-\itemize{
-\item \code{has_type(x, type = "numeric", ...)} returns \code{TRUE} if \code{x} is of
-\link[=typeof]{type} \link{integer} or \link{double}
-\item \code{has_type(x, type = "factor", ...)} returns \code{TRUE} if \code{x} is a \link{factor}
-\item \code{has_type(x, type = "integer", ...)} only returns \code{TRUE} for \link{factor}s if
-\code{factors_are_integer} is \code{TRUE}
-}
+\code{type} is used in the sense of \code{\link[=typeof]{typeof()}}, with additional 'types' \code{numeric}
+(\code{TRUE} for \code{x} of \link[=typeof]{type} \link{integer} or \link{double}) and \code{factor}
+(\code{TRUE} for \link{factor}s). In addition, \code{has_type(x, type = "integer", ...)}
+only returns \code{TRUE} for \link{factor}s if \code{factors_are_integer} is \code{TRUE}.
 }
 \examples{
 has_type(x = 3L, type = "integer") # TRUE
