@@ -99,9 +99,11 @@
 #' the problem that the numbers are **not** exact anymore, while creating exact
 #' numbers is the point of the `*_natural` functions.
 #'
-#' @family
-#' collections of checks on content
-#' collections of utility functions
+#' @seealso [is_number()], [is_nonnegative()] etc. to check that `x` contains
+#' numbers
+#'
+#' @family collections of checks on content
+#' @family collections of utility functions
 #'
 #' @seealso
 #' [`progutils::are_equal()`](https://jessealderliesten.github.io/progutils/reference/are_equal.html)

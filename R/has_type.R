@@ -19,8 +19,7 @@
 #' @returns
 #' `TRUE` or `FALSE`
 #'
-#' @family
-#' collections of checks on type
+#' @family collections of checks on type
 #'
 #' @examples
 #' has_type(x = 3L, type = "integer") # TRUE

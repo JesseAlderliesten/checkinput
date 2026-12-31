@@ -53,6 +53,7 @@ has_type(x = list(3L, 3.2), type = "list") # TRUE
 Other collections of checks on type:
 \code{\link[=all_characters]{all_characters()}},
 \code{\link[=is_factor]{is_factor()}},
-\code{\link[=is_logical]{is_logical()}}
+\code{\link[=is_logical]{is_logical()}},
+\code{\link[=is_number]{is_number()}}
 }
 \concept{collections of checks on type}

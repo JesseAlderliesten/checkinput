@@ -211,6 +211,9 @@ try(make_natural(Inf))
 
 }
 \seealso{
+\code{\link[=is_number]{is_number()}}, \code{\link[=is_nonnegative]{is_nonnegative()}} etc. to check that \code{x} contains
+numbers
+
 \href{https://jessealderliesten.github.io/progutils/reference/are_equal.html}{\code{progutils::are_equal()}}
 to check for element-wise near-equality of numbers;
 \code{\link[=all.equal]{all.equal()}} to check more generally for near-equality; \code{\link[=identical]{identical()}} to
@@ -222,6 +225,15 @@ to compare character vectors;
 section 'Warning' in \code{\link[=round]{round()}} and
 \href{https://CRAN.R-project.org/doc/manuals/R-FAQ.html#Why-doesn_0027t-R-think-these-numbers-are-equal_003f}{\R FAQ 7.31}
 for background on numerical equality and its pitfalls.
+
+Other collections of checks on content:
+\code{\link[=all_names]{all_names()}},
+\code{\link[=is_number]{is_number()}},
+\code{\link[=is_path]{is_path()}}
+
+Other collections of utility functions:
+\code{\link[=paste_quoted]{paste_quoted()}},
+\code{\link[=warn_invalid]{warn_invalid()}}
 }
-\concept{collections of checks on content
-collections of utility functions}
+\concept{collections of checks on content}
+\concept{collections of utility functions}

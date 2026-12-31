@@ -135,8 +135,7 @@
 #' [shell](https://happygitwithr.com/shell):
 #' `vignette("git_github", package = "checkrpkgs")`.
 #'
-#' @family
-#' collections of checks on content
+#' @family collections of checks on content
 #'
 #' @examples
 #' is_path(getwd()) # TRUE

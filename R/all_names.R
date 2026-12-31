@@ -153,8 +153,7 @@
 #' [`rlang::names_inform_repair()`](https://rlang.r-lib.org/reference/names_inform_repair.html)
 #' for a method to report name changes if old and new names are provided.
 #'
-#' @family
-#' collections of checks on content
+#' @family collections of checks on content
 #'
 #' @examples
 #' valid_names <- c("a", "b2a")

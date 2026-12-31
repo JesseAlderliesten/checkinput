@@ -9,8 +9,7 @@
 #' @returns
 #' `TRUE` or `FALSE`
 #'
-#' @family
-#' collections of checks on length and dimensions
+#' @family collections of checks on length and dimensions
 #'
 #' @examples
 #' has_dim(1:6, dim = NULL) # TRUE

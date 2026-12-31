@@ -18,8 +18,7 @@
 #' @returns
 #' A list containing the input, returned [invisibly][invisible()].
 #'
-#' @family
-#' collections of utility functions
+#' @family collections of utility functions
 #'
 #' @examples
 #' h <- 3

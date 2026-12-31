@@ -46,6 +46,7 @@ try(is_character(allow_zerolength = TRUE, allow_empty = h, x = m)) # Error
 }
 \seealso{
 Other collections of utility functions:
+\code{\link[=is_natural]{is_natural()}},
 \code{\link[=paste_quoted]{paste_quoted()}}
 }
 \concept{collections of utility functions}

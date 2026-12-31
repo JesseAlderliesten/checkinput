@@ -42,8 +42,7 @@
 #' case for `all(numeric(0))` and `all(character(0))` that get coerced to type
 #' `logical`.
 #'
-#' @family
-#' collections of checks on length and dimensions
+#' @family collections of checks on length and dimensions
 #'
 #' @seealso
 #' Vignette *Type coercion*: `vignette("type_coercion", package = "checkinput")`.

@@ -95,6 +95,7 @@ on factors
 Other collections of checks on type:
 \code{\link[=all_characters]{all_characters()}},
 \code{\link[=has_type]{has_type()}},
-\code{\link[=is_logical]{is_logical()}}
+\code{\link[=is_logical]{is_logical()}},
+\code{\link[=is_number]{is_number()}}
 }
 \concept{collections of checks on type}

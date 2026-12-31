@@ -43,8 +43,7 @@
 #' [progutils::reorder_levels()] and [progutils::replace_vals()] for operations
 #' on factors
 #'
-#' @family
-#' collections of checks on type
+#' @family collections of checks on type
 #'
 #' @examples
 #' char <- letters[c(1:2, 2:3)]

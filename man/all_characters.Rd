@@ -74,6 +74,7 @@ all_characters(matrix("a")) # FALSE: dimensions (1, 1) instead of 'NULL'
 Other collections of checks on type:
 \code{\link[=has_type]{has_type()}},
 \code{\link[=is_factor]{is_factor()}},
-\code{\link[=is_logical]{is_logical()}}
+\code{\link[=is_logical]{is_logical()}},
+\code{\link[=is_number]{is_number()}}
 }
 \concept{collections of checks on type}

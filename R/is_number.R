@@ -42,9 +42,11 @@
 #' in vignette *type_coercion*:
 #' `vignette("type_coercion", package = "checkinput")`.
 #'
-#' @family
-#' collections of checks on type
-#' collections of checks on content
+#' @seealso [is_natural()] and [all_natural()] to check if numbers are nearly
+#' equal to natural numbers
+#'
+#' @family collections of checks on type
+#' @family collections of checks on content
 #'
 #' @examples
 #' is_number(x = 1) # TRUE

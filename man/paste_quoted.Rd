@@ -60,6 +60,7 @@ message(paste_quoted(as.factor(logical(0))))
 for a fuller version of this function.
 
 Other collections of utility functions:
+\code{\link[=is_natural]{is_natural()}},
 \code{\link[=warn_invalid]{warn_invalid()}}
 }
 \concept{collections of utility functions}

@@ -224,6 +224,8 @@ to adjust names;
 for a method to report name changes if old and new names are provided.
 
 Other collections of checks on content:
+\code{\link[=is_natural]{is_natural()}},
+\code{\link[=is_number]{is_number()}},
 \code{\link[=is_path]{is_path()}}
 }
 \concept{collections of checks on content}

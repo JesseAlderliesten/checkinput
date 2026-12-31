@@ -186,6 +186,8 @@ in the vignette \emph{Git and GitHub} of package
 \code{vignette("git_github", package = "checkrpkgs")}.
 
 Other collections of checks on content:
-\code{\link[=all_names]{all_names()}}
+\code{\link[=all_names]{all_names()}},
+\code{\link[=is_natural]{is_natural()}},
+\code{\link[=is_number]{is_number()}}
 }
 \concept{collections of checks on content}

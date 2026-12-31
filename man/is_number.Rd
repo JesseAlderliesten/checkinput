@@ -143,5 +143,20 @@ is_positive(x = 3) # TRUE
 is_positive(x = 0) # FALSE: contains non-positive numbers
 
 }
-\concept{collections of checks on type
-collections of checks on content}
+\seealso{
+\code{\link[=is_natural]{is_natural()}} and \code{\link[=all_natural]{all_natural()}} to check if numbers are nearly
+equal to natural numbers
+
+Other collections of checks on type:
+\code{\link[=all_characters]{all_characters()}},
+\code{\link[=has_type]{has_type()}},
+\code{\link[=is_factor]{is_factor()}},
+\code{\link[=is_logical]{is_logical()}}
+
+Other collections of checks on content:
+\code{\link[=all_names]{all_names()}},
+\code{\link[=is_natural]{is_natural()}},
+\code{\link[=is_path]{is_path()}}
+}
+\concept{collections of checks on content}
+\concept{collections of checks on type}
