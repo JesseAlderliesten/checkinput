@@ -2,7 +2,7 @@
 false_true <- list(FALSE, TRUE)
 warn_character <- "has type 'character' instead of being 'numeric'"
 warn_complex <- "has type 'complex' instead of being 'numeric'"
-warn_dim <- "has dimensions c(1L, 1L) instead of 'NULL'"
+warn_dim <- "has dimensions 'c(1L, 1L)' instead of 'NULL'"
 warn_double <- "is numeric with type 'double' instead of 'logical'"
 warn_list <- "has type 'list' instead of being 'numeric'"
 warn_logical <- "has type 'logical' instead of being 'numeric'"

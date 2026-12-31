@@ -25,7 +25,7 @@ expect_warning(
   strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_false(is_logical(matrix(TRUE))),
-  pattern = "has dimensions c(1L, 1L) instead of 'NULL'",
+  pattern = "has dimensions 'c(1L, 1L)' instead of 'NULL'",
   strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_false(is_logical(data.frame(TRUE))),
@@ -105,7 +105,7 @@ expect_warning(
 
 expect_warning(
   expect_false(is_logical(matrix(TRUE))),
-  pattern = "has dimensions c(1L, 1L) instead of 'NULL'",
+  pattern = "has dimensions 'c(1L, 1L)' instead of 'NULL'",
   strict = TRUE, fixed = TRUE)
 
 # x for which return of is_logical() is equal to argument 'allow_zerolength'

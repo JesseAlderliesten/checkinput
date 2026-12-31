@@ -171,7 +171,7 @@ expect_warning(
 expect_warning(
   expect_false(
     all_names(x = as.matrix(data.frame(a = "nco", stringsAsFactors = FALSE)))),
-  pattern = "has dimensions c(1L, 1L) instead of 'NULL'",
+  pattern = "has dimensions 'c(1L, 1L)' instead of 'NULL'",
   strict = TRUE, fixed = TRUE)
 
 for(x in list(data.frame(a = "nco", stringsAsFactors = FALSE), list(a = "abc"),

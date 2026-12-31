@@ -98,7 +98,7 @@ expect_warning(
   fixed = TRUE, strict = TRUE)
 expect_warning(
   expect_false(all_natural(matrix(1:3))),
-  pattern = "has dimensions c(3L, 1L) instead of 'NULL'",
+  pattern = "has dimensions 'c(3L, 1L)' instead of 'NULL'",
   fixed = TRUE, strict = TRUE)
 
 expect_identical(make_natural(5 + 1e-9), 5L)

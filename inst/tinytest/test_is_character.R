@@ -28,7 +28,7 @@ expect_warning(
   strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_false(all_characters(x = matrix("a"))),
-  pattern = "has dimensions c(1L, 1L) instead of 'NULL'",
+  pattern = "has dimensions 'c(1L, 1L)' instead of 'NULL'",
   strict = TRUE, fixed = TRUE)
 expect_warning(
   expect_false(all_characters(x = data.frame("a"))),
@@ -142,13 +142,13 @@ for(allow_empty in false_true) {
         expect_false(all_characters(x = matrix("nco"), allow_empty = allow_empty,
                                     allow_zerolength = allow_zerolength,
                                     allow_NA = allow_NA)),
-        pattern = "has dimensions c(1L, 1L) instead of 'NULL'",
+        pattern = "has dimensions 'c(1L, 1L)' instead of 'NULL'",
         strict = TRUE, fixed = TRUE)
       expect_warning(
         expect_false(is_character(x = matrix("nco"), allow_empty = allow_empty,
                                   allow_zerolength = allow_zerolength,
                                   allow_NA = allow_NA)),
-        pattern = "has dimensions c(1L, 1L) instead of 'NULL'",
+        pattern = "has dimensions 'c(1L, 1L)' instead of 'NULL'",
         strict = TRUE, fixed = TRUE)
     }
   }
