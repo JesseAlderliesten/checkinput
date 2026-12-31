@@ -14,9 +14,9 @@ is_zerolength(x, invert = FALSE, arg = "x", call = match.call())
 \item{arg}{the name of the argument the invalid input was supplied to.}
 
 \item{call}{the call that generated the invalid input. This is intended to be
-the call that was entered by the user, instead of the final call in which
-invalid input was encountered. If \link{NULL}, no warning is issued when invalid
-input is encountered.}
+the call that was entered by the user instead of the final call in which
+invalid input was encountered. \strong{No} warning is issued when invalid input is
+encountered but \code{call} is \link{NULL}.}
 }
 \value{
 \code{TRUE} or \code{FALSE}
@@ -88,13 +88,7 @@ str(c(num, zerochar)) # chr "314", not num 314
 \seealso{
 Vignette \emph{Type coercion}: \code{vignette("type_coercion", package = "checkinput")}.
 
-Other collections of checks on type and length:
-\code{\link[=all_characters]{all_characters()}},
-\code{\link[=all_names]{all_names()}},
-\code{\link[=is_factor]{is_factor()}},
-\code{\link[=is_logical]{is_logical()}},
-\code{\link[=is_natural]{is_natural()}},
-\code{\link[=is_number]{is_number()}},
-\code{\link[=is_path]{is_path()}}
+Other collections of checks on length and dimensions:
+\code{\link[=has_dim]{has_dim()}}
 }
-\concept{collections of checks on type and length}
+\concept{collections of checks on length and dimensions}

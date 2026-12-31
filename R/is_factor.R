@@ -44,7 +44,7 @@
 #' on factors
 #'
 #' @family
-#' collections of checks on type and length
+#' collections of checks on type
 #'
 #' @examples
 #' char <- letters[c(1:2, 2:3)]
@@ -81,13 +81,11 @@ is_factor <- function(x,
             is_logical(allow_unused, arg = "allow_unused", call = call))
 
   if(!is.factor(x)) {
-    if(!is.null(call)) {
-      warn_invalid(x,
-                   arg = arg,
-                   text = paste0("is not a factor but an object of class ",
-                                 paste_quoted(class(x))),
-                   call = call)
-    }
+    warn_invalid(x,
+                 arg = arg,
+                 text = paste0("is not a factor but an object of class ",
+                               paste_quoted(class(x))),
+                 call = call)
     return(FALSE)
   }
 
@@ -122,37 +120,31 @@ is_factor <- function(x,
   # Need 'as.character()' to work if 'NA' is present as level
   # in 'x', i.e., if 'x <- addNA(x)' has been called.
   if(!allow_NA_vals && anyNA(as.character(x))) {
-    if(!is.null(call)) {
-      warn_invalid(x,
-                   arg = arg,
-                   text = "contains 'NA' while 'allow_NA_vals' is 'FALSE'",
-                   call = call)
-    }
+    warn_invalid(x,
+                 arg = arg,
+                 text = "contains 'NA' while 'allow_NA_vals' is 'FALSE'",
+                 call = call)
     return(FALSE)
   }
 
   if(!allow_NA_unrepaired && !anyNA(levels(x)) && anyNA(as.character(x))) {
-    if(!is.null(call)) {
-      warn_invalid(x,
-                   arg = arg,
-                   text = paste0("contains 'NA' as value but not as level",
-                                 " while 'allow_NA_unrepaired' is 'FALSE'"),
-                   call = call)
-    }
+    warn_invalid(x,
+                 arg = arg,
+                 text = paste0("contains 'NA' as value but not as level",
+                               " while 'allow_NA_unrepaired' is 'FALSE'"),
+                 call = call)
     return(FALSE)
   }
 
   if(!allow_unused) {
     levels_unused <- levels_x[!(levels_x %in% levels(droplevels(x)))]
     if(length(levels_unused) > 0L) {
-      if(!is.null(call)) {
-        warn_invalid(x,
-                     arg = arg,
-                     text = paste0("contains levels that are not present as",
-                                   " values while 'allow_unused' is 'FALSE':\n",
-                                   paste_quoted(levels_unused)),
-                     call = call)
-      }
+      warn_invalid(x,
+                   arg = arg,
+                   text = paste0("contains levels that are not present as",
+                                 " values while 'allow_unused' is 'FALSE':\n",
+                                 paste_quoted(levels_unused)),
+                   call = call)
       return(FALSE)
     }
   }

@@ -20,7 +20,7 @@
 #' `TRUE` or `FALSE`
 #'
 #' @family
-#' collections of checks on type and length
+#' collections of checks on type
 #'
 #' @examples
 #' is_character("a") # TRUE
@@ -47,7 +47,7 @@ all_characters <- function(x,
             is_logical(allow_NA, arg = "allow_NA", call = call))
 
   has_type(x, type = "character", arg = arg, call = call) &&
-    .dim_NULL(x, arg = arg, call = call) &&
+    has_dim(x, dim = NULL, arg = arg, call = call) &&
     .length_OK(x,
                allow_vector = TRUE,
                allow_zerolength = allow_zerolength,

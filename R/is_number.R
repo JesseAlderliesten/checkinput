@@ -43,7 +43,8 @@
 #' `vignette("type_coercion", package = "checkinput")`.
 #'
 #' @family
-#' collections of checks on type and length
+#' collections of checks on type
+#' collections of checks on content
 #'
 #' @examples
 #' is_number(x = 1) # TRUE
@@ -87,7 +88,7 @@ is_number <- function(x,
             is_logical(allow_NaN, arg = "allow_NaN", call = call))
 
   has_type(x, type = "numeric", arg = arg, call = call) &&
-    .dim_NULL(x, arg = arg, call = call) &&
+    has_dim(x, dim = NULL, arg = arg, call = call) &&
     .length_OK(x,
                allow_vector = FALSE,
                allow_zerolength = allow_zerolength,
@@ -113,7 +114,7 @@ all_numbers <- function(x,
             is_logical(allow_NaN, arg = "allow_NaN", call = call))
 
   has_type(x, type = "numeric", arg = arg, call = call) &&
-    .dim_NULL(x, arg = arg, call = call) &&
+    has_dim(x, dim = NULL, arg = arg, call = call) &&
     .length_OK(x,
                allow_vector = TRUE,
                allow_zerolength = allow_zerolength,

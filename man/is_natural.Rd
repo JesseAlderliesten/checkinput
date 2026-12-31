@@ -59,9 +59,9 @@ that differ less than \code{tol} are considered equal.}
 \item{arg}{the name of the argument the invalid input was supplied to.}
 
 \item{call}{the call that generated the invalid input. This is intended to be
-the call that was entered by the user, instead of the final call in which
-invalid input was encountered. If \link{NULL}, no warning is issued when invalid
-input is encountered.}
+the call that was entered by the user instead of the final call in which
+invalid input was encountered. \strong{No} warning is issued when invalid input is
+encountered but \code{call} is \link{NULL}.}
 
 \item{all}{\code{TRUE} or \code{FALSE}: use \code{all_natural()} instead of \code{is_natural()}?}
 }
@@ -222,14 +222,6 @@ to compare character vectors;
 section 'Warning' in \code{\link[=round]{round()}} and
 \href{https://CRAN.R-project.org/doc/manuals/R-FAQ.html#Why-doesn_0027t-R-think-these-numbers-are-equal_003f}{\R FAQ 7.31}
 for background on numerical equality and its pitfalls.
-
-Other collections of checks on type and length:
-\code{\link[=all_characters]{all_characters()}},
-\code{\link[=all_names]{all_names()}},
-\code{\link[=is_factor]{is_factor()}},
-\code{\link[=is_logical]{is_logical()}},
-\code{\link[=is_number]{is_number()}},
-\code{\link[=is_path]{is_path()}},
-\code{\link[=is_zerolength]{is_zerolength()}}
 }
-\concept{collections of checks on type and length}
+\concept{collections of checks on content
+collections of utility functions}

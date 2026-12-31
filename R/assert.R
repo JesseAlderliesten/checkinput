@@ -1,6 +1,6 @@
 .all_nonnegative <- function(x, arg = "x", call = match.call()) {
   res <- all(x >= 0, na.rm = TRUE)
-  if(!res && !is.null(call)) {
+  if(!res) {
     warn_invalid(x = x, arg = arg, text = "contains negative numbers", call = call)
   }
 
@@ -9,23 +9,8 @@
 
 .all_positive <- function(x, arg = "x", call = match.call()) {
   res <- all(x > 0, na.rm = TRUE)
-  if(!res && !is.null(call)) {
+  if(!res) {
     warn_invalid(x = x, arg = arg, text = "contains non-positive numbers", call = call)
-  }
-
-  res
-}
-
-# Useful to return `FALSE` for matrices with a single logical value
-.dim_NULL <- function(x, arg = "x", call = match.call()) {
-  dim_x <- dim(x)
-  res <- is.null(dim_x)
-  if(!res && !is.null(call)) {
-    warn_invalid(x = x,
-                 arg = arg,
-                 text = paste0("has dimensions ", deparse1(dim_x),
-                               " instead of 'NULL'"),
-                 call = call)
   }
 
   res
@@ -36,7 +21,7 @@
                       arg = "x",
                       call = match.call()) {
   res <- allow_empty || all(nzchar(x, keepNA = FALSE))
-  if(!res && !is.null(call)) {
+  if(!res) {
     warn_invalid(x = x,
                  arg = arg,
                  text = paste0("contains empty characters while",
@@ -55,7 +40,7 @@
   length_x <- length(x)
 
   res_p1 <- allow_zerolength || length_x > 0L
-  if(!res_p1 && !is.null(call)) {
+  if(!res_p1) {
     warn_invalid(x = x,
                  arg = arg,
                  text = paste0("has length '", length_x,
@@ -67,7 +52,7 @@
   }
 
   res_p2 <- allow_vector || length_x <= 1L
-  if(!res_p2 && !is.null(call)) {
+  if(!res_p2) {
     warn_invalid(x = x,
                  arg = arg,
                  text = paste0("has length '", length_x, "' instead of ",
@@ -88,7 +73,7 @@
   if(is.double(x)) {
     is_nan_x <- is.nan(x)
     res_p2 <- allow_NaN || !any(is_nan_x)
-    if(!res_p2 && !is.null(call)) {
+    if(!res_p2) {
       warn_invalid(x = x,
                    arg = arg,
                    text = "contains 'NaN' while 'allow_NaN' is 'FALSE'",
@@ -108,7 +93,7 @@
     }
   }
 
-  if(!res_p1 && !is.null(call)) {
+  if(!res_p1) {
     warn_invalid(x = x,
                  arg = arg,
                  text = "contains 'NA' while 'allow_NA' is 'FALSE'",

@@ -12,9 +12,9 @@ all_names(x, arg = "x", call = match.call())
 \item{arg}{the name of the argument the invalid input was supplied to.}
 
 \item{call}{the call that generated the invalid input. This is intended to be
-the call that was entered by the user, instead of the final call in which
-invalid input was encountered. If \link{NULL}, no warning is issued when invalid
-input is encountered.}
+the call that was entered by the user instead of the final call in which
+invalid input was encountered. \strong{No} warning is issued when invalid input is
+encountered but \code{call} is \link{NULL}.}
 }
 \value{
 \code{TRUE} or \code{FALSE}
@@ -223,13 +223,7 @@ to adjust names;
 \href{https://rlang.r-lib.org/reference/names_inform_repair.html}{\code{rlang::names_inform_repair()}}
 for a method to report name changes if old and new names are provided.
 
-Other collections of checks on type and length:
-\code{\link[=all_characters]{all_characters()}},
-\code{\link[=is_factor]{is_factor()}},
-\code{\link[=is_logical]{is_logical()}},
-\code{\link[=is_natural]{is_natural()}},
-\code{\link[=is_number]{is_number()}},
-\code{\link[=is_path]{is_path()}},
-\code{\link[=is_zerolength]{is_zerolength()}}
+Other collections of checks on content:
+\code{\link[=is_path]{is_path()}}
 }
-\concept{collections of checks on type and length}
+\concept{collections of checks on content}

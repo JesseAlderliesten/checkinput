@@ -43,7 +43,7 @@
 #' `logical`.
 #'
 #' @family
-#' collections of checks on type and length
+#' collections of checks on length and dimensions
 #'
 #' @seealso
 #' Vignette *Type coercion*: `vignette("type_coercion", package = "checkinput")`.
@@ -87,7 +87,7 @@ is_zerolength <- function(x,
     res <- length_x == 0L
   }
 
-  if(!is.null(call) && !res) {
+  if(!res) {
     warn_invalid(x = x,
                  arg = arg,
                  text = paste0("has length ", length_x, " instead of ",

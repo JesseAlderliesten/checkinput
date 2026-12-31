@@ -15,9 +15,9 @@ is_path(x, require_sep = TRUE, arg = "x", call = match.call())
 \item{arg}{the name of the argument the invalid input was supplied to.}
 
 \item{call}{the call that generated the invalid input. This is intended to be
-the call that was entered by the user, instead of the final call in which
-invalid input was encountered. If \link{NULL}, no warning is issued when invalid
-input is encountered.}
+the call that was entered by the user instead of the final call in which
+invalid input was encountered. \strong{No} warning is issued when invalid input is
+encountered but \code{call} is \link{NULL}.}
 }
 \value{
 \code{TRUE} or \code{FALSE}
@@ -185,13 +185,7 @@ in the vignette \emph{Git and GitHub} of package
 \href{https://happygitwithr.com/shell}{shell}:
 \code{vignette("git_github", package = "checkrpkgs")}.
 
-Other collections of checks on type and length:
-\code{\link[=all_characters]{all_characters()}},
-\code{\link[=all_names]{all_names()}},
-\code{\link[=is_factor]{is_factor()}},
-\code{\link[=is_logical]{is_logical()}},
-\code{\link[=is_natural]{is_natural()}},
-\code{\link[=is_number]{is_number()}},
-\code{\link[=is_zerolength]{is_zerolength()}}
+Other collections of checks on content:
+\code{\link[=all_names]{all_names()}}
 }
-\concept{collections of checks on type and length}
+\concept{collections of checks on content}

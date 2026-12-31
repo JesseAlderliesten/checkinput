@@ -18,9 +18,9 @@ has_type(x, type, factors_are_integer = FALSE, arg = "x", call = match.call())
 \item{arg}{the name of the argument the invalid input was supplied to.}
 
 \item{call}{the call that generated the invalid input. This is intended to be
-the call that was entered by the user, instead of the final call in which
-invalid input was encountered. If \link{NULL}, no warning is issued when invalid
-input is encountered.}
+the call that was entered by the user instead of the final call in which
+invalid input was encountered. \strong{No} warning is issued when invalid input is
+encountered but \code{call} is \link{NULL}.}
 }
 \value{
 \code{TRUE} or \code{FALSE}
@@ -49,3 +49,10 @@ has_type(x = factor(3L), factors_are_integer = FALSE, type = "integer") # FALSE
 has_type(x = list(3L, 3.2), type = "list") # TRUE
 
 }
+\seealso{
+Other collections of checks on type:
+\code{\link[=all_characters]{all_characters()}},
+\code{\link[=is_factor]{is_factor()}},
+\code{\link[=is_logical]{is_logical()}}
+}
+\concept{collections of checks on type}

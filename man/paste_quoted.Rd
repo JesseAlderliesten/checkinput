@@ -58,4 +58,8 @@ message(paste_quoted(as.factor(logical(0))))
 \seealso{
 \href{https://jessealderliesten.github.io/progutils/reference/paste_quoted.html}{\code{progutils::paste_quoted()}}
 for a fuller version of this function.
+
+Other collections of utility functions:
+\code{\link[=warn_invalid]{warn_invalid()}}
 }
+\concept{collections of utility functions}

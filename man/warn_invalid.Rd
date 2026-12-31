@@ -15,9 +15,9 @@ warn_invalid(x, arg = "x", text = character(0), call = match.call())
 the input is invalid, or \code{character(0)}.}
 
 \item{call}{the call that generated the invalid input. This is intended to be
-the call that was entered by the user, instead of the final call in which
-invalid input was encountered. If \link{NULL}, no warning is issued when invalid
-input is encountered.}
+the call that was entered by the user instead of the final call in which
+invalid input was encountered. \strong{No} warning is issued when invalid input is
+encountered but \code{call} is \link{NULL}.}
 }
 \value{
 A list containing the input, returned \link[=invisible]{invisibly}.
@@ -44,3 +44,8 @@ m <- NA
 try(is_character(allow_zerolength = TRUE, allow_empty = h, x = m)) # Error
 
 }
+\seealso{
+Other collections of utility functions:
+\code{\link[=paste_quoted]{paste_quoted()}}
+}
+\concept{collections of utility functions}

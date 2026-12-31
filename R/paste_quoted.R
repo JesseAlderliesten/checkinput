@@ -23,6 +23,9 @@
 #' https://jessealderliesten.github.io/progutils/reference/paste_quoted.html)
 #' for a fuller version of this function.
 #'
+#' @family
+#' collections of utility functions
+#'
 #' @examples
 #' paste_quoted(c(3, 4)) # "'3', '4'"
 #'

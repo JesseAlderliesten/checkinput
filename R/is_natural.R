@@ -100,7 +100,8 @@
 #' numbers is the point of the `*_natural` functions.
 #'
 #' @family
-#' collections of checks on type and length
+#' collections of checks on content
+#' collections of utility functions
 #'
 #' @seealso
 #' [`progutils::are_equal()`](https://jessealderliesten.github.io/progutils/reference/are_equal.html)
@@ -217,27 +218,26 @@ all_natural <- function(x,
 
   if(any(x < tol_limit * !include_zero | x > .Machine$integer.max,
          na.rm = TRUE)) {
-    if(!is.null(call)) {
-      warn_invalid(
-        x = x,
-        arg = arg,
-        text = paste0(
-          "contains values that are smaller than ",
-          if(include_zero) {"'0'"
-          } else {
-            paste0(paste_quoted(1 - tol_limit),
-                   " while 'include_zero' is 'FALSE'")
-          },
-          ", or values that are larger than '.Machine$integer.max'"),
-        call = call)
-    }
+    warn_invalid(
+      x = x,
+      arg = arg,
+      text = paste0(
+        "contains values that are smaller than ",
+        if(include_zero) {
+          "'0'"
+        } else {
+          paste0(paste_quoted(1 - tol_limit),
+                 " while 'include_zero' is 'FALSE'")
+        },
+        ", or values that are larger than '.Machine$integer.max'"),
+      call = call)
     return(FALSE)
   }
 
   # To do:
   # - Make 'assert_nearly_natural()'?
   res <- is.integer(x) || all(abs(x - round(x)) < tol, na.rm = TRUE)
-  if(!res && !is.null(call)) {
+  if(!res) {
     warn_invalid(x = x,
                  arg = arg,
                  text = paste0("contains values that differ too much from",

@@ -37,9 +37,9 @@ levels of \code{x}?}
 \item{arg}{the name of the argument the invalid input was supplied to.}
 
 \item{call}{the call that generated the invalid input. This is intended to be
-the call that was entered by the user, instead of the final call in which
-invalid input was encountered. If \link{NULL}, no warning is issued when invalid
-input is encountered.}
+the call that was entered by the user instead of the final call in which
+invalid input was encountered. \strong{No} warning is issued when invalid input is
+encountered but \code{call} is \link{NULL}.}
 }
 \value{
 \code{TRUE} or \code{FALSE}
@@ -92,13 +92,9 @@ is_factor(f3)
 \code{\link[progutils:reorder_levels]{progutils::reorder_levels()}} and \code{\link[progutils:replace_vals]{progutils::replace_vals()}} for operations
 on factors
 
-Other collections of checks on type and length:
+Other collections of checks on type:
 \code{\link[=all_characters]{all_characters()}},
-\code{\link[=all_names]{all_names()}},
-\code{\link[=is_logical]{is_logical()}},
-\code{\link[=is_natural]{is_natural()}},
-\code{\link[=is_number]{is_number()}},
-\code{\link[=is_path]{is_path()}},
-\code{\link[=is_zerolength]{is_zerolength()}}
+\code{\link[=has_type]{has_type()}},
+\code{\link[=is_logical]{is_logical()}}
 }
-\concept{collections of checks on type and length}
+\concept{collections of checks on type}

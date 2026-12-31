@@ -5,9 +5,9 @@
 #' @param text a [character string][checkinput::is_character()] describing why
 #' the input is invalid, or `character(0)`.
 #' @param call the call that generated the invalid input. This is intended to be
-#' the call that was entered by the user, instead of the final call in which
-#' invalid input was encountered. If [NULL], no warning is issued when invalid
-#' input is encountered.
+#' the call that was entered by the user instead of the final call in which
+#' invalid input was encountered. **No** warning is issued when invalid input is
+#' encountered but `call` is [NULL].
 #'
 #' @details
 #' A [warning] is issued indicating the invalid input, the argument to which it
@@ -17,6 +17,9 @@
 #'
 #' @returns
 #' A list containing the input, returned [invisibly][invisible()].
+#'
+#' @family
+#' collections of utility functions
 #'
 #' @examples
 #' h <- 3
@@ -36,17 +39,16 @@ warn_invalid <- function(x,
                          text = character(0),
                          call = match.call()) {
   stopifnot(is.character(text), length(text) < 2L)
-
-  # Alternative for hardcoded '"x"' as default 'arg', based on
-  # 'rlang::caller_arg()' and 'rlang::caller_env()' (see
-  # https://rlang.r-lib.org/reference/topic-error-call.html) works less well
-  # (1405 instead of 1749 correct):
-  # alt_arg <- deparse1(
-  #   do.call(substitute, list(substitute(x)), envir = parent.frame(2L)))
+  res <- list(x = x, arg = arg, text = text, call = call)
+  if(is.null(call)) {
+    return(invisible(res))
+  }
 
   warning("Input ", paste_quoted(deparse1(x)), " to argument ",
           paste_quoted(arg), " ", text,
           ".\nThis invalid input occurred in the call ",
           paste_quoted(deparse1(call)), call. = FALSE)
-  invisible(list(x = x, arg = arg, text = text, call = call))
+
+  # An early return occurs if 'call' is 'NULL'
+  invisible(res)
 }

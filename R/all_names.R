@@ -154,7 +154,7 @@
 #' for a method to report name changes if old and new names are provided.
 #'
 #' @family
-#' collections of checks on type and length
+#' collections of checks on content
 #'
 #' @examples
 #' valid_names <- c("a", "b2a")
@@ -210,14 +210,12 @@ all_names <- function(x, arg = "x", call = match.call()) {
     ", unique = TRUE)' to create unique, syntactically valid names")
 
   if(anyDuplicated(x) != 0L) {
-    if(!is.null(call)) {
-      warn_invalid(x,
-                   arg = arg,
-                   text = paste0("contains names that occur more than once: ",
-                                 paste_quoted(unique(x[duplicated(x)])),
-                                 propose_make.names),
-                   call = call)
-    }
+    warn_invalid(x,
+                 arg = arg,
+                 text = paste0("contains names that occur more than once: ",
+                               paste_quoted(unique(x[duplicated(x)])),
+                               propose_make.names),
+                 call = call)
     return(FALSE)
   }
 
@@ -241,15 +239,13 @@ all_names <- function(x, arg = "x", call = match.call()) {
   #   test if 'x' contains NAs, see section 'Details' in help('==').
   bool_invalid <- is.na(x) | x != out_make_names | bool_dots
   if(any(bool_invalid)) {
-    if(!is.null(call)) {
-      warn_invalid(
-        x,
-        arg = arg,
-        text = paste0("contains syntactically invalid names: ",
-                      paste_quoted(x[bool_invalid]),
-                      if(!all(bool_dots)) {propose_make.names}),
-        call = call)
-    }
+    warn_invalid(
+      x,
+      arg = arg,
+      text = paste0("contains syntactically invalid names: ",
+                    paste_quoted(x[bool_invalid]),
+                    if(!all(bool_dots)) {propose_make.names}),
+      call = call)
     return(FALSE)
   }
 
@@ -265,13 +261,11 @@ all_names <- function(x, arg = "x", call = match.call()) {
   }
 
   if(any(bool_suspicious)) {
-    if(!is.null(call)) {
-      warn_invalid(x,
-                   arg = arg,
-                   text = paste0("contains suspicious names: ",
-                                 paste_quoted(x[bool_suspicious])),
-                   call = call)
-    }
+    warn_invalid(x,
+                 arg = arg,
+                 text = paste0("contains suspicious names: ",
+                               paste_quoted(x[bool_suspicious])),
+                 call = call)
     return(FALSE)
   }
 

@@ -19,6 +19,9 @@
 #' @returns
 #' `TRUE` or `FALSE`
 #'
+#' @family
+#' collections of checks on type
+#'
 #' @examples
 #' has_type(x = 3L, type = "integer") # TRUE
 #' has_type(x = 3L, type = "numeric") # TRUE
@@ -71,7 +74,7 @@ has_type <- function(x,
     }
   }
 
-  if(!res && !is.null(call)) {
+  if(!res) {
     warn_invalid(x = x,
                  arg = arg,
                  text = paste0(describe_type_x, " instead of ", desired_type),

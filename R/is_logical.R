@@ -23,7 +23,7 @@
 #' `TRUE` or `FALSE`
 #'
 #' @family
-#' collections of checks on type and length
+#' collections of checks on type
 #'
 #' @examples
 #' is_logical(TRUE) # TRUE
@@ -42,12 +42,13 @@ is_logical <- function(x,
                        arg = "x",
                        call = match.call()) {
   stopifnot(isFALSE(allow_zerolength) || isTRUE(allow_zerolength),
-            .dim_NULL(allow_zerolength, arg = "allow_zerolength", call = call),
+            has_dim(allow_zerolength, dim = NULL, arg = "allow_zerolength",
+                    call = call),
             isFALSE(allow_NA) || isTRUE(allow_NA),
-            .dim_NULL(allow_NA, arg = "allow_NA", call = call))
+            has_dim(allow_NA, dim = NULL, arg = "allow_NA", call = call))
 
   has_type(x, type = "logical", arg = arg, call = call) &&
-    .dim_NULL(x, arg = arg, call = call) &&
+    has_dim(x, dim = NULL, arg = arg, call = call) &&
     .length_OK(x,
                allow_vector = FALSE,
                allow_zerolength = allow_zerolength,
