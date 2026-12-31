@@ -1,21 +1,3 @@
-.all_nonnegative <- function(x, arg = "x", call = match.call()) {
-  res <- all(x >= 0, na.rm = TRUE)
-  if(!res) {
-    warn_invalid(x = x, arg = arg, text = "contains negative numbers", call = call)
-  }
-
-  res
-}
-
-.all_positive <- function(x, arg = "x", call = match.call()) {
-  res <- all(x > 0, na.rm = TRUE)
-  if(!res) {
-    warn_invalid(x = x, arg = arg, text = "contains non-positive numbers", call = call)
-  }
-
-  res
-}
-
 .empty_OK <- function(x,
                       allow_empty = allow_empty,
                       arg = "x",

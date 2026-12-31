@@ -6,6 +6,7 @@
 \alias{is_nonnegative}
 \alias{all_nonnegative}
 \alias{is_positive}
+\alias{all_positive}
 \title{Check that x Contains Numbers}
 \usage{
 is_number(
@@ -52,6 +53,15 @@ is_positive(
   arg = "x",
   call = match.call()
 )
+
+all_positive(
+  x,
+  allow_zerolength = FALSE,
+  allow_NA = FALSE,
+  allow_NaN = FALSE,
+  arg = "x",
+  call = match.call()
+)
 }
 \arguments{
 \item{x}{object to check.}
@@ -80,11 +90,12 @@ the correct \link{sign}.
 }
 \details{
 \code{is_number()}, \code{all_numbers()}, \code{all_nonnegative()} and \code{is_nonnegative()}
-return \code{TRUE} for zero, whereas \code{is_positive()} returns \code{FALSE} for zero.
+return \code{TRUE} for zero, whereas \code{is_positive()} and \code{all_positive()} return
+\code{FALSE} for zero.
 
 \code{is_number()}, \code{is_nonnegative()}, and \code{is_positive()} return \code{TRUE} for \code{x}
-with length one. \code{all_numbers()} and \code{all_nonnegative()} return \code{TRUE} for
-\code{x} with length larger than zero.
+with length one. \code{all_numbers()}, \code{all_nonnegative()} and \code{all_positive()}
+return \code{TRUE} for \code{x} with length larger than zero.
 
 All these functions return \code{TRUE}:
 \itemize{
@@ -97,6 +108,8 @@ instead of \code{\link{numeric}}.
 \item for \code{\link{NaN}} (which is \code{numeric}, despite meaning 'not a number') if
 \code{allow_NaN} is \code{TRUE}.
 }
+
+All these functions return \strong{\code{FALSE}} for \link{complex} numbers.
 }
 \section{Programming Notes}{
 
@@ -141,6 +154,8 @@ all_nonnegative(x = numeric(0), allow_zerolength = TRUE) # TRUE
 
 is_positive(x = 3) # TRUE
 is_positive(x = 0) # FALSE: contains non-positive numbers
+all_positive(x = c(3, 4)) # TRUE
+all_positive(x = c(3, 0)) # FALSE: contains non-positive numbers
 
 }
 \seealso{

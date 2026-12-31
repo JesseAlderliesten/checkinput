@@ -9,11 +9,12 @@
 #'
 #' @details
 #' `is_number()`, `all_numbers()`, `all_nonnegative()` and `is_nonnegative()`
-#' return `TRUE` for zero, whereas `is_positive()` returns `FALSE` for zero.
+#' return `TRUE` for zero, whereas `is_positive()` and `all_positive()` return
+#' `FALSE` for zero.
 #'
 #' `is_number()`, `is_nonnegative()`, and `is_positive()` return `TRUE` for `x`
-#' with length one. `all_numbers()` and `all_nonnegative()` return `TRUE` for
-#' `x` with length larger than zero.
+#' with length one. `all_numbers()`, `all_nonnegative()` and `all_positive()`
+#' return `TRUE` for `x` with length larger than zero.
 #'
 #' All these functions return `TRUE`:
 #'
@@ -25,6 +26,8 @@
 #'   instead of [`numeric`].
 #' - for [`NaN`] (which is `numeric`, despite meaning 'not a number') if
 #'   `allow_NaN` is `TRUE`.
+#'
+#' All these functions return **`FALSE`** for [complex] numbers.
 #'
 #' @returns
 #' `TRUE` or `FALSE`
@@ -77,6 +80,8 @@
 #'
 #' is_positive(x = 3) # TRUE
 #' is_positive(x = 0) # FALSE: contains non-positive numbers
+#' all_positive(x = c(3, 4)) # TRUE
+#' all_positive(x = c(3, 0)) # FALSE: contains non-positive numbers
 #'
 #' @export
 is_number <- function(x,
@@ -122,7 +127,11 @@ all_numbers <- function(x,
                allow_zerolength = allow_zerolength,
                arg = arg,
                call = call) &&
-    .NAs_OK(x, allow_NA = allow_NA, allow_NaN = allow_NaN, arg = arg, call = call)
+    .NAs_OK(x,
+            allow_NA = allow_NA,
+            allow_NaN = allow_NaN,
+            arg = arg,
+            call = call)
 }
 
 #' @rdname is_number
@@ -133,13 +142,24 @@ is_nonnegative <- function(x,
                            allow_NaN = FALSE,
                            arg = "x",
                            call = match.call()) {
-  is_number(x,
-            allow_zerolength = allow_zerolength,
-            allow_NA = allow_NA,
-            allow_NaN = allow_NaN,
-            arg = arg,
-            call = call) &&
-    .all_nonnegative(x, arg = arg, call = call)
+  if(!is_number(x,
+                allow_zerolength = allow_zerolength,
+                allow_NA = allow_NA,
+                allow_NaN = allow_NaN,
+                arg = arg,
+                call = call)) {
+    return(FALSE)
+  }
+
+  if(!all(x >= 0, na.rm = TRUE)) {
+    warn_invalid(x = x,
+                 arg = arg,
+                 text = "contains negative numbers",
+                 call = call)
+    return(FALSE)
+  }
+
+  TRUE
 }
 
 #' @rdname is_number
@@ -150,13 +170,24 @@ all_nonnegative <- function(x,
                             allow_NaN = FALSE,
                             arg = "x",
                             call = match.call()) {
-  all_numbers(x,
-              allow_zerolength = allow_zerolength,
-              allow_NA = allow_NA,
-              allow_NaN = allow_NaN,
-              arg = arg,
-              call = call) &&
-    .all_nonnegative(x, call = call)
+  if(!all_numbers(x,
+                  allow_zerolength = allow_zerolength,
+                  allow_NA = allow_NA,
+                  allow_NaN = allow_NaN,
+                  arg = arg,
+                  call = call)) {
+    return(FALSE)
+  }
+
+  if(!all(x >= 0, na.rm = TRUE)) {
+    warn_invalid(x = x,
+                 arg = arg,
+                 text = "contains negative numbers",
+                 call = call)
+    return(FALSE)
+  }
+
+  TRUE
 }
 
 #' @rdname is_number
@@ -167,12 +198,50 @@ is_positive <- function(x,
                         allow_NaN = FALSE,
                         arg = "x",
                         call = match.call()) {
+  if(!is_number(x,
+                allow_zerolength = allow_zerolength,
+                allow_NA = allow_NA,
+                allow_NaN = allow_NaN,
+                arg = arg,
+                call = call)) {
+    return(FALSE)
+  }
 
-  is_number(x,
-            allow_zerolength = allow_zerolength,
-            allow_NA = allow_NA,
-            allow_NaN = allow_NaN,
-            arg = arg,
-            call = call) &&
-    .all_positive(x, arg = arg, call = call)
+  if(!all(x > 0, na.rm = TRUE)) {
+    warn_invalid(x = x,
+                 arg = arg,
+                 text = "contains non-positive numbers",
+                 call = call)
+    return(FALSE)
+  }
+
+  TRUE
+}
+
+#' @rdname is_number
+#' @export
+all_positive <- function(x,
+                         allow_zerolength = FALSE,
+                         allow_NA = FALSE,
+                         allow_NaN = FALSE,
+                         arg = "x",
+                         call = match.call()) {
+  if(!all_numbers(x,
+                  allow_zerolength = allow_zerolength,
+                  allow_NA = allow_NA,
+                  allow_NaN = allow_NaN,
+                  arg = arg,
+                  call = call)) {
+    return(FALSE)
+  }
+
+  if(!all(x > 0, na.rm = TRUE)) {
+    warn_invalid(x = x,
+                 arg = arg,
+                 text = "contains non-positive numbers",
+                 call = call)
+    return(FALSE)
+  }
+
+  TRUE
 }
