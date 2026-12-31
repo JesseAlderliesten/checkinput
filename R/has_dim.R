@@ -1,8 +1,8 @@
 #' Check that x Has the Correct Dimensions
 #'
-#' @param dim a [numeric vector][all_numbers()] indicating the desired
-#' [dimensions][dim()] of `x`, or [NULL] to check that `x` does **not** have
-#' dimensions, i.e., that `x` is a vector.
+#' @param dim a [numeric vector][all_numbers()] containing at least two elements
+#' indicating the desired [dimensions][dim()] of `x`, or [NULL] to check that
+#' `x` does **not** have dimensions, i.e., that `x` is a vector.
 #' @inheritParams is_logical x
 #' @inheritParams warn_invalid arg call
 #'
@@ -20,6 +20,10 @@
 #'
 #' @export
 has_dim <- function(x, dim = NULL, arg = "x", call = match.call()) {
+  if(!is.null(dim)) {
+    stopifnot(has_type(x = dim, type = "numeric", arg = "dim", call = call),
+              length(dim) >= 2L, !is.na(dim))
+  }
   dim_x <- dim(x)
 
   res <- isTRUE(all.equal(dim, dim_x))

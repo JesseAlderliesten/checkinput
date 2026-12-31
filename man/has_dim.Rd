@@ -9,9 +9,9 @@ has_dim(x, dim = NULL, arg = "x", call = match.call())
 \arguments{
 \item{x}{object to check.}
 
-\item{dim}{a \link[=all_numbers]{numeric vector} indicating the desired
-\link[=dim]{dimensions} of \code{x}, or \link{NULL} to check that \code{x} does \strong{not} have
-dimensions, i.e., that \code{x} is a vector.}
+\item{dim}{a \link[=all_numbers]{numeric vector} containing at least two elements
+indicating the desired \link[=dim]{dimensions} of \code{x}, or \link{NULL} to check that
+\code{x} does \strong{not} have dimensions, i.e., that \code{x} is a vector.}
 
 \item{arg}{the name of the argument the invalid input was supplied to.}
 
