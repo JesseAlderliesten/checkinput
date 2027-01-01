@@ -52,7 +52,7 @@ message(paste_quoted(as.factor(c(TRUE, NA))))
 # Zero-length input to factors shows the complete structure:
 message(paste_quoted(as.factor(logical(0))))
 # 'structure(integer(0), levels = character(0), class = "factor")'
-# which is verbose but correct, see dput(as.factor(logical(0))):
+# which is verbose but correct, see dput(as.factor(logical(0))).
 
 }
 \seealso{
