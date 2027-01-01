@@ -156,16 +156,16 @@ License](LICENSE.md).
 
     To cite package 'checkinput' in publications use:
 
-      Alderliesten J (2026). _checkinput: Check Function Input_. R package
-      version 1.10.0, <https://github.com/JesseAlderliesten/checkinput>.
+      Alderliesten J (2027). _checkinput: Check Function Input_. R package
+      version 2.0.0, <https://github.com/JesseAlderliesten/checkinput>.
 
     A BibTeX entry for LaTeX users is
 
       @Manual{,
         title = {checkinput: Check Function Input},
         author = {Jesse Alderliesten},
-        year = {2026},
-        note = {R package version 1.10.0},
+        year = {2027},
+        note = {R package version 2.0.0},
         url = {https://github.com/JesseAlderliesten/checkinput},
       }
 
