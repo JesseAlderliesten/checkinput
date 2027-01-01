@@ -89,8 +89,9 @@ is_factor(f3)
 \seealso{
 \code{\link[=addNA]{addNA()}}, \code{\link[=factor]{factor()}}, \code{\link[=levels]{levels()}} used by this function
 
-\code{\link[progutils:reorder_levels]{progutils::reorder_levels()}} and \code{\link[progutils:replace_vals]{progutils::replace_vals()}} for operations
-on factors
+\href{https://jessealderliesten.github.io/progutils/reference/reorder_levels.html}{progutils::reorder_levels()}
+and \href{https://jessealderliesten.github.io/progutils/reference/replace_vals.html}{progutils::replace_vals()}
+for operations on factors
 
 Other collections of checks on type:
 \code{\link[=all_characters]{all_characters()}},

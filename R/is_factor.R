@@ -40,8 +40,11 @@
 #' @seealso
 #' [addNA()], [factor()], [levels()] used by this function
 #'
-#' [progutils::reorder_levels()] and [progutils::replace_vals()] for operations
-#' on factors
+#' [progutils::reorder_levels()](
+#' https://jessealderliesten.github.io/progutils/reference/reorder_levels.html)
+#' and [progutils::replace_vals()](
+#' https://jessealderliesten.github.io/progutils/reference/replace_vals.html)
+#' for operations on factors
 #'
 #' @family collections of checks on type
 #'
