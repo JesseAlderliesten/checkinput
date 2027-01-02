@@ -27,10 +27,24 @@ expect_identical(
   paste_quoted(as.factor(c(1, NA_real_, 1))),
   "'1', 'NA', '1'")
 
-identical(paste_quoted(as.factor(logical(0))), # TRUE in R 4.5.2 and R 4.6.2
-          "'structure(integer(0), levels = character(0), class = \"factor\")'") # ||
-identical(paste_quoted(as.factor(logical(0))), # TRUE in R 4.1.0
-          "structure(integer(0), .Label = character(0), class = \"factor\")")
+# This changed in R 4.2.0, with the NEWS-entry 'Deparsing no longer remaps
+# attribute names dim, dimnames, levels, names and tsp to historical
+# S-compatible names (which structure() maps back).'
+if(getRversion() < "4.2.0") {
+  expect_true(
+    identical(
+      paste_quoted(as.factor(logical(0))),
+      "structure(integer(0), .Label = character(0), class = \"factor\")")
+  )
+}
+
+if(getRversion() >= "4.2.0") {
+  expect_true(
+    identical(
+      paste_quoted(as.factor(logical(0))),
+      "'structure(integer(0), levels = character(0), class = \"factor\")'")
+  )
+}
 
 
 #### Tests ####
@@ -54,10 +68,23 @@ expect_identical(paste_quoted(NA_character_), "'NA_character_'")
 # no need to test factor(NA): that is converted to factor(NA_character_)
 expect_identical(paste_quoted(factor(NA_character_, exclude = NULL)), "'NA'")
 
-identical(paste_quoted(as.factor(NULL)), # TRUE in R 4.5.2 and R 4.6.2
-          "'structure(integer(0), levels = character(0), class = \"factor\")'") # ||
-identical(paste_quoted(as.factor(NULL)), # TRUE in R 4.1.0
-          "structure(integer(0), .Label = character(0), class = \"factor\")")
+# This changed in R 4.2.0, with the NEWS-entry 'Deparsing no longer remaps
+# attribute names dim, dimnames, levels, names and tsp to historical
+# S-compatible names (which structure() maps back).'
+if(getRversion() < "4.2.0") {
+  expect_true(
+    identical(
+      paste_quoted(as.factor(NULL)),
+      "structure(integer(0), .Label = character(0), class = \"factor\")")
+  )
+}
+if(getRversion() >= "4.2.0") {
+  expect_true(
+    identical(
+      paste_quoted(as.factor(NULL)),
+      "'structure(integer(0), levels = character(0), class = \"factor\")'")
+  )
+}
 
 expect_identical(paste_quoted(logical(0)), "'logical(0)'")
 expect_identical(
