@@ -34,7 +34,7 @@ if(getRversion() < "4.2.0") {
   expect_true(
     identical(
       paste_quoted(as.factor(logical(0))),
-      "structure(integer(0), .Label = character(0), class = \"factor\")")
+      "'structure(integer(0), .Label = character(0), class = \"factor\")'")
   )
 }
 
@@ -75,7 +75,7 @@ if(getRversion() < "4.2.0") {
   expect_true(
     identical(
       paste_quoted(as.factor(NULL)),
-      "structure(integer(0), .Label = character(0), class = \"factor\")")
+      "'structure(integer(0), .Label = character(0), class = \"factor\")'")
   )
 }
 if(getRversion() >= "4.2.0") {
