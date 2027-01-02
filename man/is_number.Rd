@@ -6,27 +6,62 @@
 \alias{is_nonnegative}
 \alias{all_nonnegative}
 \alias{is_positive}
+\alias{all_positive}
 \title{Check that x Contains Numbers}
 \usage{
-is_number(x, allow_zerolength = FALSE, allow_NA = FALSE, allow_NaN = FALSE)
+is_number(
+  x,
+  allow_zerolength = FALSE,
+  allow_NA = FALSE,
+  allow_NaN = FALSE,
+  arg = "x",
+  call = match.call()
+)
 
-all_numbers(x, allow_zerolength = FALSE, allow_NA = FALSE, allow_NaN = FALSE)
+all_numbers(
+  x,
+  allow_zerolength = FALSE,
+  allow_NA = FALSE,
+  allow_NaN = FALSE,
+  arg = "x",
+  call = match.call()
+)
 
 is_nonnegative(
   x,
   allow_zerolength = FALSE,
   allow_NA = FALSE,
-  allow_NaN = FALSE
+  allow_NaN = FALSE,
+  arg = "x",
+  call = match.call()
 )
 
 all_nonnegative(
   x,
   allow_zerolength = FALSE,
   allow_NA = FALSE,
-  allow_NaN = FALSE
+  allow_NaN = FALSE,
+  arg = "x",
+  call = match.call()
 )
 
-is_positive(x, allow_zerolength = FALSE, allow_NA = FALSE, allow_NaN = FALSE)
+is_positive(
+  x,
+  allow_zerolength = FALSE,
+  allow_NA = FALSE,
+  allow_NaN = FALSE,
+  arg = "x",
+  call = match.call()
+)
+
+all_positive(
+  x,
+  allow_zerolength = FALSE,
+  allow_NA = FALSE,
+  allow_NaN = FALSE,
+  arg = "x",
+  call = match.call()
+)
 }
 \arguments{
 \item{x}{object to check.}
@@ -34,47 +69,58 @@ is_positive(x, allow_zerolength = FALSE, allow_NA = FALSE, allow_NaN = FALSE)
 \item{allow_zerolength}{\code{TRUE} or \code{FALSE}: allow
 \link[=is_zerolength]{zero-length} \code{x} of the correct \link[=typeof]{type}?}
 
-\item{allow_NA}{\code{TRUE} or \code{FALSE}: allow \code{\link{NA}} of the correct type in \code{x}?}
+\item{allow_NA}{\code{TRUE} or \code{FALSE}: allow \code{\link{NA}} of the correct
+\link[=typeof]{type} in \code{x}?}
 
 \item{allow_NaN}{\code{TRUE} or \code{FALSE}: allow \code{\link{NaN}} in \code{x}?}
+
+\item{arg}{the name of the argument the invalid input was supplied to.}
+
+\item{call}{the call that generated the invalid input. This is intended to be
+the call that was entered by the user instead of the final call in which
+invalid input was encountered. \strong{No} warning is issued when invalid input is
+encountered but \code{call} is \link{NULL}.}
 }
 \value{
-\code{TRUE} or \code{FALSE} indicating if \code{x} is a vector of the correct length only
-containing allowed numbers.
+\code{TRUE} or \code{FALSE}
 }
 \description{
-Check that \code{x} is a vector of the correct length with \link[=is.numeric]{numbers}
-of the correct sign.
+Check that \code{x} is a \link{numeric} vector of the correct length with numbers of
+the correct \link{sign}.
 }
 \details{
 \code{is_number()}, \code{all_numbers()}, \code{all_nonnegative()} and \code{is_nonnegative()}
-return \code{TRUE} for zero, whereas \code{is_positive()} returns \code{FALSE} for zero.
+return \code{TRUE} for zero, whereas \code{is_positive()} and \code{all_positive()} return
+\code{FALSE} for zero.
 
 \code{is_number()}, \code{is_nonnegative()}, and \code{is_positive()} return \code{TRUE} for \code{x}
-with length one. \code{all_numbers()} and \code{all_nonnegative()} return \code{TRUE} for
-\code{x} with length larger than zero.
+with length one. \code{all_numbers()}, \code{all_nonnegative()} and \code{all_positive()}
+return \code{TRUE} for \code{x} with length larger than zero.
 
 All these functions return \code{TRUE}:
 \itemize{
 \item for numeric-type \link[=is_zerolength]{zero-length} \code{x} if \code{allow_zerolength}
 is \code{TRUE}.
-\item for \code{-Inf} and \code{Inf} if it has the correct sign
-\item for \code{NA_integer_} and \code{NA_real_} if \code{allow_NA} is \code{TRUE} (even then they
-return \code{FALSE} for \code{NA_complex_} because that is \code{\link[=is.complex]{complex}}
-instead of \code{\link[=is.numeric]{numeric}}.)
-\item for \code{\link{NaN}} (which has \code{\link{mode}} \code{numeric}, despite meaning 'not a number')
-if \code{allow_NaN} is \code{TRUE}.
+\item for \code{-Inf} and \code{\link{Inf}} if it has the correct sign
+\item for \code{\link{NA_integer_}} and \code{NA_real_} if \code{allow_NA} is \code{TRUE}. Even then these
+functions return \code{FALSE} for \code{NA_complex_} because that is \code{\link{complex}}
+instead of \code{\link{numeric}}.
+\item for \code{\link{NaN}} (which is \code{numeric}, despite meaning 'not a number') if
+\code{allow_NaN} is \code{TRUE}.
 }
+
+All these functions return \strong{\code{FALSE}} for \link{complex} numbers.
 }
 \section{Programming Notes}{
 
-\code{\link[=is.numeric]{is.numeric()}} checks the \code{\link[=mode]{mode()}} of \code{x}, which is \code{numeric} for
-floating-point numbers such as \code{3.2} and integers such as \code{3L}. In contrast,
+\code{\link[=is.numeric]{is.numeric()}} returns \code{TRUE} if its input is of \link{type} \code{\link{double}} or
+\code{\link{integer}}, i.e., a floating-point number such as \code{3.2} or an integer such
+as \code{3L}, respectively, and is \strong{not} a factor. In contrast,
 \code{class(x) == "numeric"} (or, more robust, \code{inherits(x = x, what = "numeric")})
-would check the \code{\link[=class]{class()}} of \code{x} which is \code{numeric} for floating-point numbers
-but \code{integer} for integers, see the 'Note on names' in \code{help("is.numeric")}
-and section
-\href{https://jessealderliesten.github.io/checkinput/articles/type_coercion.html#class-type-and-mode}{class, type, and mode}
+returns \code{TRUE} if the \link{class} of \code{x} is \code{numeric}, which is the case for
+floating-point numbers but not for integers that have class \code{integer}, see
+the 'Note on names' in \code{help("is.numeric")} and section
+\href{https://jessealderliesten.github.io/checkinput/articles/type_coercion.html#class-type-and-mode}{'class, type, and mode'}
 in vignette \emph{type_coercion}:
 \code{vignette("type_coercion", package = "checkinput")}.
 }
@@ -83,20 +129,23 @@ in vignette \emph{type_coercion}:
 is_number(x = 1) # TRUE
 is_number(x = 3.14) # TRUE
 is_number(x = Inf) # TRUE
-is_number(x = c(1, 2)) # FALSE: incorrect length
+is_number(x = c(1, 2)) # FALSE: length '2' instead of '1'
 all_numbers(x = c(1, 2)) # TRUE
-is_number(x = "a") # FALSE: incorrect type
+is_number(x = "a") # FALSE: type 'character' instead of 'numeric'
 
-is_number(x = numeric(0)) # FALSE: incorrect length
+is_number(x = numeric(0), allow_zerolength = FALSE) # FALSE: length '0'
 is_number(x = numeric(0), allow_zerolength = TRUE) # TRUE
 
-is_number(x = NA_real_) # FALSE
+is_number(x = NA_real_, allow_NA = FALSE) # FALSE
 is_number(x = NA_real_, allow_NA = TRUE) # TRUE
-# FALSE: incorrect type:
+# FALSE: type 'character' instead of 'numeric':
 is_number(x = NA_character_, allow_NA = TRUE)
 # FALSE, need allow_NaN = TRUE to allow NaN:
 is_number(x = NaN, allow_NA = TRUE)
 is_number(x = NaN, allow_NaN = TRUE) # TRUE
+
+all_numbers(matrix(2)) # FALSE: dimensions (1, 1) instead of 'NULL'
+all_numbers(data.frame(2)) # FALSE: type 'list' instead of 'numeric'
 
 is_nonnegative(x = 3) # TRUE
 is_nonnegative(x = 0) # TRUE
@@ -104,16 +153,25 @@ all_nonnegative(x = c(3, 0)) # TRUE
 all_nonnegative(x = numeric(0), allow_zerolength = TRUE) # TRUE
 
 is_positive(x = 3) # TRUE
-is_positive(x = 0) # FALSE
+is_positive(x = 0) # FALSE: contains non-positive numbers
+all_positive(x = c(3, 4)) # TRUE
+all_positive(x = c(3, 0)) # FALSE: contains non-positive numbers
 
 }
 \seealso{
-Other collections of checks on type and length:
+\code{\link[=is_natural]{is_natural()}} and \code{\link[=all_natural]{all_natural()}} to check if numbers are nearly
+equal to natural numbers
+
+Other collections of checks on type:
 \code{\link[=all_characters]{all_characters()}},
+\code{\link[=has_type]{has_type()}},
+\code{\link[=is_factor]{is_factor()}},
+\code{\link[=is_logical]{is_logical()}}
+
+Other collections of checks on content:
 \code{\link[=all_names]{all_names()}},
-\code{\link[=is_logical]{is_logical()}},
 \code{\link[=is_natural]{is_natural()}},
-\code{\link[=is_path]{is_path()}},
-\code{\link[=is_zerolength]{is_zerolength()}}
+\code{\link[=is_path]{is_path()}}
 }
-\concept{collections of checks on type and length}
+\concept{collections of checks on content}
+\concept{collections of checks on type}

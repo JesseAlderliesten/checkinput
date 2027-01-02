@@ -4,80 +4,63 @@
 \alias{paste_quoted}
 \title{Quote and Concatenate to a String}
 \usage{
-paste_quoted(x, collapse = ", ")
+paste_quoted(x)
 }
 \arguments{
-\item{x}{Object to be converted to a single character string.}
-
-\item{collapse}{Non-empty \link[=is_character]{character string} used to separate
-the quoted elements of \code{x}.}
+\item{x}{Object to be converted to a character string.}
 }
 \value{
 A character string consisting of the elements of \code{x} surrounded by single
-quotes, separated by the string given in \code{collapse}. See 'Details' on the
-handling of some special values in \code{x}.
+quotes, separated by commas.
 }
 \description{
-Quote elements of a vector and concatenate the result to a single character
-string.
+Quote elements of a vector and concatenate the result to a character string.
 }
 \details{
-\link[=is.list]{Lists}, objects with non-\link{NULL} \link[=dim]{dimensions}, and
-\link[=factor]{factors} are converted to a character vector through
-\code{\link[=as.vector]{as.vector(x = x, mode = "character")}}, with a warning unless
-\code{x} is a \link{factor} and the coercion occurs silently.
+Empty quotes (\code{""}) and zero-length objects are modified to show which kind
+of object is involved instead of showing empty line.
 
-Some values are handled specially to print clearer:
-\itemize{
-\item \code{NULL} is returned as \code{"'NULL'"}
-\item non-\code{NULL} zero-length objects are returned as \code{"'<type>(0)'"}, e.g.,
-\code{"'character(0)'"}; for \code{numeric(0)} this is \code{"'double(0)'"} and for
-\code{"factor()"} this is \code{integer(0)}
-\item logical \code{NA} is returned as \code{"'NA'"}
-\item non-logical \code{NA} is returned as \code{"'NA_<type>_'"} (e.g., \code{"'NA_integer_'"};
-for \code{NA_real_} this is \code{"'NA_double_'"} and for \code{NA}s in \link[=factor]{factors}
-this is \code{"'NA_character_'"})
-\item \code{""} is returned as \code{'""'}
-}
-}
-\section{Notes}{
+\code{\link{NA}}s other than \code{\link{NaN}} are modified to show which kind of \code{NA} is
+involved instead of showing \code{NA} for any type of \code{NA}, except when \code{NA}s
+occur in \link[=factor]{factors} which \strong{are} shown as \code{NA}.
 
-\link{names} and \link{dimnames} of \code{x} are dropped, with a
-\link{warning} suggesting to use
-\href{https://jessealderliesten.github.io/progutils/reference/vect_to_char.html}{\code{progutils::vect_to_char(x)}}
-to preserve names. Use \code{\link[=unname]{unname()}} on named \code{x} to prevent such warnings.
+The handling of factors \strong{might change} in future releases.
 }
-
 \examples{
 paste_quoted(c(3, 4)) # "'3', '4'"
 
-# Handling of special values
-paste_quoted(NULL) # "'NULL'"
-paste_quoted(NA_character_) # "'NA_character_'"
-paste_quoted(NA_real_) # "'NA_double_'"
-paste_quoted(numeric(0)) # "'double(0)'"
+# Nicer handling of special values
+message(paste_quoted(NULL))       # 'NULL'
+message(NULL)                     # <empty>
+message(paste_quoted(logical(0))) # 'logical(0)'
+message(logical(0))               # <empty>
+message(paste_quoted(""))         # '""'
+message("")                       # <empty>
+message(paste_quoted(NA))         # 'NA'
+message(NA)                       # 'NA'
+message(paste_quoted(NA_real_))   # 'NA_real_'
+message(NA_real_)                 # 'NA'
 
-# Warns about dropping names:
-paste_quoted(c(a = 3, b = 4)) # "'3', '4'"
+# NAs in factors are all shown as 'NA', irrespective of their type
+message(paste_quoted(as.factor(c("a", NA_character_, "a"))))
+# 'a', 'NA', 'a'
+message(paste_quoted(as.factor(c(1, NA_real_, 1))))
+# '1', 'NA', '1'
+message(paste_quoted(as.factor(c(TRUE, NA))))
+# 'TRUE', 'NA'
 
-# separate '3' and '4' by a newline:
-paste_quoted(c(3, 4), collapse = "\n") # "'3'\n'4'"
-
-# data frames and matrices in 'x' lead to warnings about discarding
-# dimnames and using as.vector(x, mode = "character")
-x_df <- data.frame(a = c(3.14, 6.28), b = 1:2)
-paste_quoted(x_df) # "'c(3.14, 6.28)', '1:2'"
-paste_quoted(as.matrix(x_df)) # "'3.14', '6.28', '1', '2'"
+# Zero-length input to factors shows the complete structure:
+message(paste_quoted(as.factor(logical(0))))
+# 'structure(integer(0), levels = character(0), class = "factor")'
+# which is verbose but correct, see dput(as.factor(logical(0))).
 
 }
 \seealso{
-\code{\link{Quotes}} and \code{\link[=sQuote]{sQuote()}} for documentation on quotes;
-\code{\link[=toString]{toString()}} which is shorthand for \code{paste(x, collapse = ", ")};
-\code{\link[=paste0]{paste0()}};
-\href{https://jessealderliesten.github.io/progutils/reference/unpaste_unquote}{\code{progutils::unpaste_unquote()}}
-for the approximate opposite of
-\code{paste_quoted()};
-\href{https://jessealderliesten.github.io/progutils/reference/vect_to_char.html}{\code{progutils::vect_to_char(x)}}
-to preserve names and round values of numeric \code{x}
+\href{https://jessealderliesten.github.io/progutils/reference/paste_quoted.html}{\code{progutils::paste_quoted()}}
+for a fuller version of this function.
+
+Other collections of utility functions:
+\code{\link[=is_natural]{is_natural()}},
+\code{\link[=warn_invalid]{warn_invalid()}}
 }
-\concept{functions to modify character vectors}
+\concept{collections of utility functions}

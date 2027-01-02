@@ -4,17 +4,23 @@
 \alias{is_path}
 \title{Check that x is a Valid Path}
 \usage{
-is_path(x, require_sep = TRUE)
+is_path(x, require_sep = TRUE, arg = "x", call = match.call())
 }
 \arguments{
 \item{x}{object to check.}
 
 \item{require_sep}{should \code{x} include a file separator? Ignored if \code{x} is
 \code{"."} or \code{".."}.}
+
+\item{arg}{the name of the argument the invalid input was supplied to.}
+
+\item{call}{the call that generated the invalid input. This is intended to be
+the call that was entered by the user instead of the final call in which
+invalid input was encountered. \strong{No} warning is issued when invalid input is
+encountered but \code{call} is \link{NULL}.}
 }
 \value{
-\code{TRUE} or \code{FALSE} indicating if \code{x} is a valid path, possibly containing a
-valid filename.
+\code{TRUE} or \code{FALSE}
 }
 \description{
 Check that \code{x} is a valid path, possibly containing a valid filename.
@@ -179,12 +185,9 @@ in the vignette \emph{Git and GitHub} of package
 \href{https://happygitwithr.com/shell}{shell}:
 \code{vignette("git_github", package = "checkrpkgs")}.
 
-Other collections of checks on type and length:
-\code{\link[=all_characters]{all_characters()}},
+Other collections of checks on content:
 \code{\link[=all_names]{all_names()}},
-\code{\link[=is_logical]{is_logical()}},
 \code{\link[=is_natural]{is_natural()}},
-\code{\link[=is_number]{is_number()}},
-\code{\link[=is_zerolength]{is_zerolength()}}
+\code{\link[=is_number]{is_number()}}
 }
-\concept{collections of checks on type and length}
+\concept{collections of checks on content}

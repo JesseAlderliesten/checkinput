@@ -1,118 +1,108 @@
 #' Quote and Concatenate to a String
 #'
-#' Quote elements of a vector and concatenate the result to a single character
-#' string.
+#' Quote elements of a vector and concatenate the result to a character string.
 #'
-#' @param x Object to be converted to a single character string.
-#' @param collapse Non-empty [character string][is_character()] used to separate
-#' the quoted elements of `x`.
+#' @param x Object to be converted to a character string.
 #'
 #' @details
-#' [Lists][is.list()], objects with non-[NULL] [dimensions][dim()], and
-#' [factors][factor()] are converted to a character vector through
-#' [`as.vector(x = x, mode = "character")`][as.vector()], with a warning unless
-#' `x` is a [factor] and the coercion occurs silently.
+#' Empty quotes (`""`) and zero-length objects are modified to show which kind
+#' of object is involved instead of showing empty line.
 #'
-#' Some values are handled specially to print clearer:
+#' [`NA`]s other than [`NaN`] are modified to show which kind of `NA` is
+#' involved instead of showing `NA` for any type of `NA`, except when `NA`s
+#' occur in [factors][factor()] which **are** shown as `NA`.
 #'
-#' - `NULL` is returned as `"'NULL'"`
-#' - non-`NULL` zero-length objects are returned as `"'<type>(0)'"`, e.g.,
-#'   `"'character(0)'"`; for `numeric(0)` this is `"'double(0)'"` and for
-#'   `"factor()"` this is `integer(0)`
-#' - logical `NA` is returned as `"'NA'"`
-#' - non-logical `NA` is returned as `"'NA_<type>_'"` (e.g., `"'NA_integer_'"`;
-#'   for `NA_real_` this is `"'NA_double_'"` and for `NA`s in [factors][factor]
-#'   this is `"'NA_character_'"`)
-#' - `""` is returned as `'""'`
+#' The handling of factors **might change** in future releases.
 #'
 #' @returns
 #' A character string consisting of the elements of `x` surrounded by single
-#' quotes, separated by the string given in `collapse`. See 'Details' on the
-#' handling of some special values in `x`.
-#'
-#' @section Notes:
-#' [names][names()] and [dimnames][dimnames()] of `x` are dropped, with a
-#' [warning][warning()] suggesting to use
-#' [`progutils::vect_to_char(x)`](
-#' https://jessealderliesten.github.io/progutils/reference/vect_to_char.html)
-#' to preserve names. Use [unname()] on named `x` to prevent such warnings.
+#' quotes, separated by commas.
 #'
 #' @seealso
-#' [`Quotes`] and [sQuote()] for documentation on quotes;
-#' [toString()] which is shorthand for `paste(x, collapse = ", ")`;
-#' [paste0()];
-#' [`progutils::unpaste_unquote()`](
-#' https://jessealderliesten.github.io/progutils/reference/unpaste_unquote)
-#' for the approximate opposite of
-#' `paste_quoted()`;
-#' [`progutils::vect_to_char(x)`](
-#' https://jessealderliesten.github.io/progutils/reference/vect_to_char.html)
-#' to preserve names and round values of numeric `x`
+#' [`progutils::paste_quoted()`](
+#' https://jessealderliesten.github.io/progutils/reference/paste_quoted.html)
+#' for a fuller version of this function.
 #'
-#' @family functions to modify character vectors
+#' @family collections of utility functions
 #'
 #' @examples
 #' paste_quoted(c(3, 4)) # "'3', '4'"
 #'
-#' # Handling of special values
-#' paste_quoted(NULL) # "'NULL'"
-#' paste_quoted(NA_character_) # "'NA_character_'"
-#' paste_quoted(NA_real_) # "'NA_double_'"
-#' paste_quoted(numeric(0)) # "'double(0)'"
+#' # Nicer handling of special values
+#' message(paste_quoted(NULL))       # 'NULL'
+#' message(NULL)                     # <empty>
+#' message(paste_quoted(logical(0))) # 'logical(0)'
+#' message(logical(0))               # <empty>
+#' message(paste_quoted(""))         # '""'
+#' message("")                       # <empty>
+#' message(paste_quoted(NA))         # 'NA'
+#' message(NA)                       # 'NA'
+#' message(paste_quoted(NA_real_))   # 'NA_real_'
+#' message(NA_real_)                 # 'NA'
 #'
-#' # Warns about dropping names:
-#' paste_quoted(c(a = 3, b = 4)) # "'3', '4'"
+#' # NAs in factors are all shown as 'NA', irrespective of their type
+#' message(paste_quoted(as.factor(c("a", NA_character_, "a"))))
+#' # 'a', 'NA', 'a'
+#' message(paste_quoted(as.factor(c(1, NA_real_, 1))))
+#' # '1', 'NA', '1'
+#' message(paste_quoted(as.factor(c(TRUE, NA))))
+#' # 'TRUE', 'NA'
 #'
-#' # separate '3' and '4' by a newline:
-#' paste_quoted(c(3, 4), collapse = "\n") # "'3'\n'4'"
-#'
-#' # data frames and matrices in 'x' lead to warnings about discarding
-#' # dimnames and using as.vector(x, mode = "character")
-#' x_df <- data.frame(a = c(3.14, 6.28), b = 1:2)
-#' paste_quoted(x_df) # "'c(3.14, 6.28)', '1:2'"
-#' paste_quoted(as.matrix(x_df)) # "'3.14', '6.28', '1', '2'"
+#' # Zero-length input to factors shows the complete structure:
+#' message(paste_quoted(as.factor(logical(0))))
+#' # 'structure(integer(0), levels = character(0), class = "factor")'
+#' # which is verbose but correct, see dput(as.factor(logical(0))).
 #'
 #' @export
-paste_quoted <- function(x, collapse = ", ") {
-  stopifnot(is_character(collapse))
+paste_quoted <- function(x) {
+  length_x <- length(x)
 
-  if(!is.null(names(x)) && is.null(dimnames(x))) {
-    warning("'x' has names, these will be discarded. Use",
-            " progutils::vect_to_char(x)\ninstead of",
-            " paste_quoted(x) to preserve names of 'x'.")
+  if(is.list(x) && length_x > 0L) {
+    x <- unlist(x)
   }
 
-  if(length(x) == 0L) {
-    if(is.null(x)) {
-      x <- "NULL"
+  # Using 'is_zerolength(x)' would lead to errors caused by infinite recursion
+  if(length_x == 0L) {
+    x <- deparse(x)
+  }
+
+  if(is.factor(x)) {
+    # Prevent warning 'In `[<-.factor`(`*tmp*`, bool_NA, value = "NA_integer_"):
+    # invalid factor level, NA generated' in the assignment 'x[bool_NA] <- ...'
+    # later on for factors with 'NA' in its values but not in its levels, e.g.,
+    # when 'x <- addNA(x)' was not called.
+    x <- addNA(x)
+  }
+
+  if(is.double(x)) {
+    bool_NA <- is.na(x) & !is.nan(x)
+  } else {
+    # 'is.language(x)' is 'TRUE' for 'x' of types 'language' and 'symbol'
+    # (= type 'name'), created from 'deparse(x)', for which 'is.na(x)' throws
+    # warnings like 'is.na() applied to non-(list or vector) of type 'language''
+    if(is.language(x)) {
+      bool_NA <- FALSE
     } else {
-      x <- paste0(typeof(x), "(0)")
+      bool_NA <- is.na(x)
     }
   }
 
-  if(is.list(x) || !is.null(dim(x)) || is.factor(x = x)) {
-    if(!is.null(dimnames(x))) {
-      warning("'x' has dimnames, these will be discarded.")
-    }
-    if(!is.factor(x)) {
-      warning("Used as.vector(x, mode = \"character\") to convert 'x' of type ",
-              typeof(x), " to a vector")
-    }
-    x <- as.vector(x = x, mode = "character")
-  }
-
-  bool_NA <- is.na(x) & !is.nan(x)
   if(any(bool_NA)) {
-    if(!is.logical(x)) {
-      x[bool_NA] <- paste0("NA_", typeof(x), "_")
+    x[bool_NA] <- switch(
+      typeof(x),
+      "logical" = "NA",
+      "double" = "NA_real_",
+      paste0("NA_", typeof(x), "_")
+    )
+  }
+
+  if(is.character(x)) {
+    bool_zchar <- !nzchar(x)
+    if(any(bool_zchar)) {
+      x[bool_zchar] <- "\"\""
     }
   }
 
-  bool_zchar <- !nzchar(x)
-  if(any(bool_zchar)) {
-    x[bool_zchar] <- "\"\""
-  }
-
-  # Same as paste0(sQuote(x, q = FALSE), collapse = collapse) but much faster
-  paste0("'", paste(x, collapse = paste0("'", collapse, "'")), "'")
+  # Same as paste0(sQuote(x, q = FALSE), collapse = ", ") but much faster
+  paste0("'", paste0(x, collapse = "', '"), "'")
 }

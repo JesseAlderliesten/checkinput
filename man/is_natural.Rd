@@ -12,7 +12,9 @@ is_natural(
   allow_zerolength = FALSE,
   allow_NA = FALSE,
   allow_NaN = FALSE,
-  tol = .Machine$double.eps^0.5
+  tol = .Machine$double.eps^0.5,
+  arg = "x",
+  call = match.call()
 )
 
 all_natural(
@@ -21,7 +23,9 @@ all_natural(
   allow_zerolength = FALSE,
   allow_NA = FALSE,
   allow_NaN = FALSE,
-  tol = .Machine$double.eps^0.5
+  tol = .Machine$double.eps^0.5,
+  arg = "x",
+  call = match.call()
 )
 
 make_natural(
@@ -31,7 +35,9 @@ make_natural(
   allow_NA = FALSE,
   allow_NaN = FALSE,
   tol = .Machine$double.eps^0.5,
-  all = FALSE
+  all = FALSE,
+  arg = "x",
+  call = match.call()
 )
 }
 \arguments{
@@ -50,23 +56,28 @@ make_natural(
 \item{tol}{a \link[=is_positive]{positive} number smaller than \code{0.5}. Numbers
 that differ less than \code{tol} are considered equal.}
 
+\item{arg}{the name of the argument the invalid input was supplied to.}
+
+\item{call}{the call that generated the invalid input. This is intended to be
+the call that was entered by the user instead of the final call in which
+invalid input was encountered. \strong{No} warning is issued when invalid input is
+encountered but \code{call} is \link{NULL}.}
+
 \item{all}{\code{TRUE} or \code{FALSE}: use \code{all_natural()} instead of \code{is_natural()}?}
 }
 \value{
-\code{is_natural()} and \code{all_natural()} return \code{TRUE} or \code{FALSE} indicating if \code{x}
-is a vector of the appropriate length with only natural numbers according to
-the values of their other arguments.
+\code{is_natural()} and \code{all_natural()}: \code{TRUE} or \code{FALSE} indicating if \code{x} is a
+vector of the appropriate length with only natural numbers.
 
-\code{make_natural(x, ..., all = FALSE)} and \code{make_natural(x, ..., all = TRUE)}
-throw an \link[=stop]{error} if \code{x} contains values that are not natural
-according to \code{is_natural(x, ...)} or \code{all_natural(x, ...)}, respectively. If
-no error is thrown, \code{make_natural(x, ...)} \link[=round]{rounds} \code{x} to a whole
-number and coerces it to \code{\link[=typeof]{type}} \code{\link{integer}}, which might lead to
-the return containing \code{integer(0)} or \code{NA_integer_}, see 'Details'.
+\code{make_natural()}: \code{x}, \link[=round]{rounded} to a whole number and coerced to
+\code{\link{type}} \code{\link{integer}}, which might lead to the return containing \code{integer(0)}
+or \code{NA_integer_}, see 'Details'. An \link[=stop]{error} is thrown if \code{x} contains
+values that are not natural according to \code{is_natural(x, ...)} or
+\code{all_natural(x, ...)} if \code{all} is \code{FALSE} or \code{TRUE}, respectively.
 }
 \description{
-Check element-wise near-equality to natural \link[=is.numeric]{numbers} while
-allowing for small numeric errors.
+Check element-wise near-equality to natural numbers while allowing for small
+numeric errors, or make such values natural numbers.
 }
 \details{
 Natural numbers are the positive integers (\code{1}, \code{2}, \code{3}, etc.). The
@@ -85,10 +96,10 @@ are \strong{not} considered natural numbers.
 \code{allow_zerolength} is \code{TRUE}. \code{make_natural()} then returns \code{integer(0)} for
 both.
 
-\code{\link[=NA]{NA_integer_}} and \code{NA_real_} are considered natural numbers if
-\code{allow_NA} is \code{TRUE}. \code{make_natural()} then returns \code{NA_integer_} for both.
-Even then \code{NA_complex_} is \strong{not} considered a natural number because it is
-\code{\link[=is.complex]{complex}} instead of \code{\link[=is.numeric]{numeric}}.
+\code{\link{NA_integer_}} and \code{NA_real_} are considered natural numbers if \code{allow_NA}
+is \code{TRUE}. \code{make_natural()} then returns \code{NA_integer_} for both. Even then
+\code{NA_complex_} is \strong{not} considered a natural number because it is \code{\link{complex}}
+instead of \code{\link{numeric}}.
 
 \code{\link{NaN}} is considered a natural number if \code{allow_NaN} is \code{TRUE}.
 \code{make_natural()} then returns \code{NA_integer_} for \code{NaN}.
@@ -125,8 +136,8 @@ throw an \link[=stop]{error} if \code{x} is not natural according to
 to \code{x} without the need to use \code{\link[=stopifnot]{stopifnot()}}.
 
 \code{\link[=is.integer]{is.integer()}} does \strong{not} check that \code{x} is a natural number (nor that \code{x}
-is a whole number) but rather that \code{x} is of \link[=typeof]{type} integer, see
-the section 'Note' in \code{help("is.integer")}.
+is a whole number) but rather that \code{x} is of \link{type} integer, see the section
+'Note' in \code{\link[=is.integer]{is.integer()}}.
 
 The check for near-equality to the natural numbers in the last line of code
 of \code{all_natural()} is partly based on function \code{is.wholenumber()} from the
@@ -159,41 +170,50 @@ seq_len(make_natural(x)) # 1:3 (correct)
 
 # Normal behaviour
 is_natural(5 + 1e-9, tol = 1e-8) # TRUE
-is_natural(5 + 1e-7, tol = 1e-8) # FALSE
-is_natural(1:2)  # FALSE: wrong length
+is_natural(5 + 1e-7, tol = 1e-8) # FALSE: differ too much from the natural numbers
+is_natural(1:2)  # FALSE: length '2' instead of '1'
 all_natural(1:2) # TRUE
-is_natural("a")  # FALSE: wrong type
+is_natural("a")  # FALSE: type 'character' instead of 'numeric'
 
 # Zero is considered a natural number if 'include_zero' is TRUE:
-is_natural(1e-9, include_zero = FALSE) # FALSE
+is_natural(1e-9, include_zero = FALSE) # FALSE: 'include_zero' is 'FALSE'
 is_natural(1e-9, include_zero = TRUE)  # TRUE
-is_natural(-1e-9, include_zero = TRUE) # FALSE: wrong sign
+is_natural(-1e-9, include_zero = TRUE) # FALSE: values that are smaller than '0'
 
 # Zero-length input
-is_natural(integer(0), allow_zerolength = FALSE) # FALSE
+is_natural(integer(0), allow_zerolength = FALSE) # FALSE: length '0'
 is_natural(integer(0), allow_zerolength = TRUE)  # TRUE
-is_natural(numeric(0), allow_zerolength = FALSE) # FALSE
+is_natural(numeric(0), allow_zerolength = FALSE) # FALSE: length '0'
 is_natural(numeric(0), allow_zerolength = TRUE)  # TRUE
-is_natural(logical(0), allow_zerolength = TRUE)  # FALSE: wrong type
-is_natural(NULL, allow_zerolength = TRUE)        # FALSE: wrong type
+is_natural(logical(0), allow_zerolength = TRUE)  # FALSE: type 'logical'
+is_natural(NULL, allow_zerolength = TRUE)        # FALSE: type 'NULL'
+
+# Data frames and matrices return FALSE
+all_natural(data.frame(1:3)) # FALSE: type 'list' instead of 'numeric'
+all_natural(matrix(1:3)) # FALSE: dimensions (3, 1) instead of 'NULL'
 
 # make_natural()
 make_natural(5 + 1e-9) # 5L
-try(make_natural(5 + 1e-7)) # error: checkinput::is_natural(5 + 1e-07) is not TRUE
-try(make_natural(c(3, 5 + 1e-9), all = FALSE)) # error: wrong length
+try(make_natural(5 + 1e-7)) # error: values that differ too much from the natural numbers
+try(make_natural(c(3, 5 + 1e-9), all = FALSE)) # error: length '2' instead of '1'
 make_natural(c(3, 5 + 1e-9), all = TRUE) # c(3L, 5L)
 
 # Handling of large numbers
 large_double <- .Machine$integer.max + 1
-is_natural(large_double) # FALSE
+is_natural(large_double) # FALSE: values that are larger than '.Machine$integer.max'
 try(make_natural(c(4, large_double), all = TRUE))
-# error: checkinput::all_natural(c(4, large_double)) is not TRUE
-is_natural(Inf) # FALSE
+# Error: checkinput::all_natural(c(4, large_double)) is not TRUE
+# Warning: values that are larger than '.Machine$integer.max
+is_natural(Inf) # FALSE: values that are larger than '.Machine$integer.max'
 try(make_natural(Inf))
 # Error: checkinput::is_natural(Inf) is not TRUE
+# Warning: values that are larger than '.Machine$integer.max'
 
 }
 \seealso{
+\code{\link[=is_number]{is_number()}}, \code{\link[=is_nonnegative]{is_nonnegative()}} etc. to check that \code{x} contains
+numbers
+
 \href{https://jessealderliesten.github.io/progutils/reference/are_equal.html}{\code{progutils::are_equal()}}
 to check for element-wise near-equality of numbers;
 \code{\link[=all.equal]{all.equal()}} to check more generally for near-equality; \code{\link[=identical]{identical()}} to
@@ -206,12 +226,14 @@ section 'Warning' in \code{\link[=round]{round()}} and
 \href{https://CRAN.R-project.org/doc/manuals/R-FAQ.html#Why-doesn_0027t-R-think-these-numbers-are-equal_003f}{\R FAQ 7.31}
 for background on numerical equality and its pitfalls.
 
-Other collections of checks on type and length:
-\code{\link[=all_characters]{all_characters()}},
+Other collections of checks on content:
 \code{\link[=all_names]{all_names()}},
-\code{\link[=is_logical]{is_logical()}},
 \code{\link[=is_number]{is_number()}},
-\code{\link[=is_path]{is_path()}},
-\code{\link[=is_zerolength]{is_zerolength()}}
+\code{\link[=is_path]{is_path()}}
+
+Other collections of utility functions:
+\code{\link[=paste_quoted]{paste_quoted()}},
+\code{\link[=warn_invalid]{warn_invalid()}}
 }
-\concept{collections of checks on type and length}
+\concept{collections of checks on content}
+\concept{collections of utility functions}

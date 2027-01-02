@@ -22,15 +22,20 @@ This vignette explains the design choices of **checkinput**. It also shows how
 to get a named boolean vector indicating for each element of `x` if it is `TRUE`
 or `FALSE` according to the check functions.
 
-## Type of `x`
+## Errors and warnings
 The check functions of **checkinput** return either `TRUE` or `FALSE` and do
 **not** throw errors for any input to `x`: throwing an error about `x` is
 deferred to `stopifnot()` in which calls to functions from **checkinput**
-are typically wrapped when they are used inside other functions. Errors **are**
-thrown about invalid input to arguments other than `x`, e.g., when a value other
-than `TRUE` or `FALSE` is used for argument `allow_NA`. In addition, the utility
-function `make_natural(x)` throws an error if `x` is **not** a natural number
-according to `is_natural(x)` or `all_natural(x)`.
+are typically wrapped when they are used inside other functions. However, the
+check functions issue a warning when returning `FALSE`, indicating what feature
+of the input led them to return `FALSE` and how that should be adjusted to make
+them return `TRUE`. Set argument `warn` to `FALSE` to suppress this, e.g., when
+using the check functions in if-else statements inside functions.
+
+Errors **are** thrown about invalid input to arguments other than `x`, e.g.,
+when a value other than `TRUE` or `FALSE` is used for argument `allow_NA`. In
+addition, the utility function `make_natural(x)` throws an error if `x` is
+**not** a natural number according to `is_natural(x)` or `all_natural(x)`.
 
 The default arguments make functions of **checkinput** more restrictive than the
 equivalent functions in base **R** because the functions of **checkinput** are

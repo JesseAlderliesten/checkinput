@@ -45,9 +45,9 @@ list_hobbies <- function(name, age, hobbies) {
 ```
 
 The checks inside `stopifnot()` ensure that `name` contains a single
-character string that might be empty (`""`) or `NA`; `age` contains a
-single non-negative number; `hobbies` contains at least one character
-string and does not contain empty strings or `NA`s.
+character string that might be empty (`""`) or `NA_character_`; `age`
+contains a single non-negative number; `hobbies` contains at least one
+character string and does not contain empty strings or `NA`s.
 
 The base R equivalent of `list_hobbies()` would require much more code
 to check the input, increasing the chance of coding errors and making it
@@ -81,14 +81,20 @@ identical(baby_checkinput, baby_base)
 #> [1] TRUE
 ```
 
-When a check fails, error messages indicate the offending arguments:
+When a check fails, an error indicates the offending argument, and a
+warning indicates what feature of the input should be adjusted to make
+the test pass:
 
 ``` r
 library(checkinput)
 try(list_hobbies(name = "John", age = 25, hobbies = c(hobbies_John, "")))
+#> Warning: Input 'c("books", "construction sets", "")' to argument 'x' contains empty characters while 'allow_empty' is 'FALSE'.
+#> This invalid input occurred in the call 'all_characters(x = hobbies)'
 #> Error in list_hobbies(name = "John", age = 25, hobbies = c(hobbies_John,  : 
 #>   all_characters(hobbies) is not TRUE
 try(list_hobbies(name = "", age = -1, hobbies = hobbies_baby))
+#> Warning: Input '-1' to argument 'x' contains negative numbers.
+#> This invalid input occurred in the call 'is_nonnegative(x = age)'
 #> Error in list_hobbies(name = "", age = -1, hobbies = hobbies_baby) : 
 #>   is_nonnegative(age) is not TRUE
 ```
@@ -100,29 +106,32 @@ based on the kind of **input** to `x` for which they return `TRUE`:
 
 - zero-length values: `is_zerolength()`
 - logical values: `is_logical()`
+- factors: `is_factor()`
 - characters: `is_character()`, `all_characters()`, `is_path()`,
   `all_names()`
 - numbers: `is_number()`, `all_numbers()`, `is_nonnegative()`,
-  `all_nonnegative()`, `is_positive()`, `is_natural()`, `all_natural()`
+  `all_nonnegative()`, `is_positive()`, `all_positive()`,
+  `is_natural()`, `all_natural()`
+- any object: `has_dim()`, `has_type()`
 
 The check functions return either `TRUE` or `FALSE` and do **not** throw
 errors for any input to `x`. Errors **are** thrown about invalid input
 to other arguments, e.g., when a value other than `TRUE` or `FALSE` is
-used for argument `allow_NA`. In addition, check functions `all_names()`
-and `is_path()` issue warnings when they return `FALSE`, indicating what
-feature of the input led them to return `FALSE`.
+used for argument `allow_NA`. In addition, the check functions issue
+warnings when returning `FALSE`, indicating what feature of the input
+led them to return `FALSE` and how that should be adjusted to make them
+return `TRUE`.
 
 **checkinput** also contains utility-functions:
 
 - `make_natural()` which returns a natural number if the input is nearly
-  equal to such a number
+  equal to such a number. `make_natural(x)` **does** throw an error if
+  `x` is not a natural number according to `is_natural(x)` or
+  `all_natural(x)`
 - `paste_quoted()` to concatenate input to a character string with
   quoted elements
-
-`make_natural(x)` **does** throw an error if `x` is not a natural number
-according to `is_natural(x)` or `all_natural(x)`. In addition,
-`paste_quoted()` issues a warning if `x` contains names or dimnames, or
-has to be coerced to a character vector.
+- `warn_invalid()` to indicate what part of the input is invalid and
+  explain how that should be adjusted
 
 ## Vignettes
 
@@ -147,16 +156,16 @@ License](LICENSE.md).
 
     To cite package 'checkinput' in publications use:
 
-      Alderliesten J (2026). _checkinput: Check Function Input_. R package
-      version 1.10.0, <https://github.com/JesseAlderliesten/checkinput>.
+      Alderliesten J (2027). _checkinput: Check Function Input_. R package
+      version 2.0.0, <https://github.com/JesseAlderliesten/checkinput>.
 
     A BibTeX entry for LaTeX users is
 
       @Manual{,
         title = {checkinput: Check Function Input},
         author = {Jesse Alderliesten},
-        year = {2026},
-        note = {R package version 1.10.0},
+        year = {2027},
+        note = {R package version 2.0.0},
         url = {https://github.com/JesseAlderliesten/checkinput},
       }
 

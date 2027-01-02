@@ -4,16 +4,26 @@
 \alias{is_zerolength}
 \title{Check that x is a Zero-Length Object}
 \usage{
-is_zerolength(x)
+is_zerolength(x, invert = FALSE, arg = "x", call = match.call())
 }
 \arguments{
 \item{x}{object to check.}
+
+\item{invert}{check that \code{x} is \strong{not} a zero-length object?}
+
+\item{arg}{the name of the argument the invalid input was supplied to.}
+
+\item{call}{the call that generated the invalid input. This is intended to be
+the call that was entered by the user instead of the final call in which
+invalid input was encountered. \strong{No} warning is issued when invalid input is
+encountered but \code{call} is \link{NULL}.}
 }
 \value{
-\code{TRUE} or \code{FALSE} indicating if \code{x} is a zero-length object.
+\code{TRUE} or \code{FALSE}
 }
 \description{
-Check that \code{x} is a Zero-Length Object
+Check that the length of \code{x} is zero, or, if \code{invert} is \code{TRUE}, that the
+length of \code{x} is \strong{not} zero.
 }
 \section{Notes}{
 
@@ -25,8 +35,8 @@ Check that \code{x} is a Zero-Length Object
 \code{""} is \strong{not} a zero-length object: it has a \code{length} of one despite its
 \link[=nchar]{width} of zero characters. A \link[=data.frame]{data frame} with zero
 rows is \strong{not} a zero-length object: it has \code{length} equal to the number of
-columns. In contrast, a \link{matrix} with zero rows \strong{is} a
-zero-length object, see the \code{Examples}.
+columns. In contrast, a \link{matrix} with zero rows \strong{is} a zero-length object,
+see the \code{Examples}.
 
 \code{\link[=is.null]{is.null()}} should be used to check that an object is \code{NULL} and, more
 generally, \verb{isTRUE(all.equal(x, <zero-length object>))} should be used to
@@ -39,10 +49,10 @@ Although zero-length objects are discarded when combined into a vector with
 other values, their types \strong{are} taken into account for type coercion, see
 the vignette \emph{Type coercion}:
 \href{https://jessealderliesten.github.io/checkinput/articles/type_coercion.html}{\code{vignette("type_coercion", package = "checkinput")}}.
-For example, numeric
-\code{314} will be coerced to character \code{"314"} when it is combined into a vector
-with zero-length \code{character(0)}, such that \code{c(314, character(0))} results in
-the character string \code{"314"}, \strong{not} in the numeric value \code{314}.
+For example, the numeric vector \code{314} will be coerced to the character vector
+\code{"314"} when it is combined into a vector with zero-length \code{character(0)},
+such that \code{c(314, character(0))} results in the character vector \code{"314"},
+\strong{not} in the numeric vector \code{314}.
 
 \code{all(logical(0))} returns \code{TRUE}, see the 'Note' in \code{\link[=all]{all()}}. This is also the
 case for \code{all(numeric(0))} and \code{all(character(0))} that get coerced to type
@@ -53,6 +63,13 @@ case for \code{all(numeric(0))} and \code{all(character(0))} that get coerced to
 is_zerolength(x = character(0)) # TRUE
 is_zerolength(x = NULL) # TRUE
 is_zerolength(x = 0) # FALSE
+is_zerolength(x = "") # FALSE
+
+is_zerolength(x = character(0), invert = TRUE) # FALSE
+is_zerolength(x = NULL, invert = TRUE) # FALSE
+is_zerolength(x = 0, invert = TRUE) # TRUE
+is_zerolength(x = "", invert = TRUE) # TRUE
+
 df <- data.frame(a = 314)
 zerorow_df <- df[numeric(0), , drop = FALSE]
 # A matrix with zero rows *is* a zero-length object
@@ -71,12 +88,7 @@ str(c(num, zerochar)) # chr "314", not num 314
 \seealso{
 Vignette \emph{Type coercion}: \code{vignette("type_coercion", package = "checkinput")}.
 
-Other collections of checks on type and length:
-\code{\link[=all_characters]{all_characters()}},
-\code{\link[=all_names]{all_names()}},
-\code{\link[=is_logical]{is_logical()}},
-\code{\link[=is_natural]{is_natural()}},
-\code{\link[=is_number]{is_number()}},
-\code{\link[=is_path]{is_path()}}
+Other collections of checks on length and dimensions:
+\code{\link[=has_dim]{has_dim()}}
 }
-\concept{collections of checks on type and length}
+\concept{collections of checks on length and dimensions}
