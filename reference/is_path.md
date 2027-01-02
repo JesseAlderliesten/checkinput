@@ -5,7 +5,7 @@ Check that `x` is a valid path, possibly containing a valid filename.
 ## Usage
 
 ``` r
-is_path(x, require_sep = TRUE)
+is_path(x, require_sep = TRUE, arg = "x", call = match.call())
 ```
 
 ## Arguments
@@ -19,10 +19,21 @@ is_path(x, require_sep = TRUE)
   should `x` include a file separator? Ignored if `x` is `"."` or
   `".."`.
 
+- arg:
+
+  the name of the argument the invalid input was supplied to.
+
+- call:
+
+  the call that generated the invalid input. This is intended to be the
+  call that was entered by the user instead of the final call in which
+  invalid input was encountered. **No** warning is issued when invalid
+  input is encountered but `call` is
+  [NULL](https://rdrr.io/r/base/NULL.html).
+
 ## Value
 
-`TRUE` or `FALSE` indicating if `x` is a valid path, possibly containing
-a valid filename.
+`TRUE` or `FALSE`
 
 ## Details
 
@@ -193,13 +204,10 @@ in the vignette *Git and GitHub* of package **checkrpkgs** on paths and
 file separators in the [shell](https://happygitwithr.com/shell):
 `vignette("git_github", package = "checkrpkgs")`.
 
-Other collections of checks on type and length:
-[`all_characters()`](https://jessealderliesten.github.io/checkinput/reference/all_characters.md),
+Other collections of checks on content:
 [`all_names()`](https://jessealderliesten.github.io/checkinput/reference/all_names.md),
-[`is_logical()`](https://jessealderliesten.github.io/checkinput/reference/is_logical.md),
 [`is_natural()`](https://jessealderliesten.github.io/checkinput/reference/is_natural.md),
-[`is_number()`](https://jessealderliesten.github.io/checkinput/reference/is_number.md),
-[`is_zerolength()`](https://jessealderliesten.github.io/checkinput/reference/is_zerolength.md)
+[`is_number()`](https://jessealderliesten.github.io/checkinput/reference/is_number.md)
 
 ## Examples
 
@@ -209,8 +217,8 @@ is_path(getwd()) # TRUE
 is_path(fs::path_wd("abcd")) # TRUE
 #> [1] TRUE
 is_path(fs::path_wd("ab|cd")) # FALSE, warning about '|'
-#> Warning: 'fs::path_wd("ab|cd")' should not contain '"', '*', '?', '|', '<' or '>':
-#> '/home/runner/work/checkinput/checkinput/docs/reference/ab|cd'
+#> Warning: Input 'structure("/home/runner/work/checkinput/checkinput/docs/reference/ab|cd", class = c("fs_path", "character"))' to argument 'x' the path should not contain '"', '*', '?', '|', '<' or '>'.
+#> This invalid input occurred in the call 'is_path(x = fs::path_wd("ab|cd"))'
 #> [1] FALSE
 
 is_path(fs::path_wd("abcd.txt")) # TRUE
@@ -224,24 +232,22 @@ is_path(fs::path_wd("abcd.gz")) # TRUE
 is_path("D:/") # TRUE
 #> [1] TRUE
 is_path(fs::path_wd("ab:cd")) # FALSE, warning about ':'
-#> Warning: Components 9 of 'fs::path_wd("ab:cd")' should not contain ':':
-#> '/home/runner/work/checkinput/checkinput/docs/reference/ab:cd'
+#> Warning: Input 'structure("/home/runner/work/checkinput/checkinput/docs/reference/ab:cd", class = c("fs_path", "character"))' to argument 'x' path components in 'x' should not contain ':'.
+#> This invalid input occurred in the call 'is_path(x = fs::path_wd("ab:cd"))'
 #> [1] FALSE
 is_path(fs::path_wd("ab:cd.txt")) # FALSE, warning about ':'
-#> Warning: Components 9 of 'fs::path_wd("ab:cd.txt")' should not contain ':':
-#> '/home/runner/work/checkinput/checkinput/docs/reference/ab:cd.txt'
-#> Warning: The filename ('ab:cd.txt') in 'fs::path_wd("ab:cd.txt")' should not contain ':':
-#> '/home/runner/work/checkinput/checkinput/docs/reference/ab:cd.txt'
+#> Warning: Input 'structure("/home/runner/work/checkinput/checkinput/docs/reference/ab:cd.txt", class = c("fs_path", "character"))' to argument 'x' path components in 'x' should not contain ':'.
+#> This invalid input occurred in the call 'is_path(x = fs::path_wd("ab:cd.txt"))'
 #> [1] FALSE
 
 # Other illegal characters are not allowed
 # in either paths or filenames
 is_path(fs::path_wd("ab|cd")) # FALSE, warning about '|'
-#> Warning: 'fs::path_wd("ab|cd")' should not contain '"', '*', '?', '|', '<' or '>':
-#> '/home/runner/work/checkinput/checkinput/docs/reference/ab|cd'
+#> Warning: Input 'structure("/home/runner/work/checkinput/checkinput/docs/reference/ab|cd", class = c("fs_path", "character"))' to argument 'x' the path should not contain '"', '*', '?', '|', '<' or '>'.
+#> This invalid input occurred in the call 'is_path(x = fs::path_wd("ab|cd"))'
 #> [1] FALSE
 is_path(fs::path_wd("ab|cd.txt")) # FALSE, warning about '|'
-#> Warning: 'fs::path_wd("ab|cd.txt")' should not contain '"', '*', '?', '|', '<' or '>':
-#> '/home/runner/work/checkinput/checkinput/docs/reference/ab|cd.txt'
+#> Warning: Input 'structure("/home/runner/work/checkinput/checkinput/docs/reference/ab|cd.txt", class = c("fs_path", "character"))' to argument 'x' the path should not contain '"', '*', '?', '|', '<' or '>'.
+#> This invalid input occurred in the call 'is_path(x = fs::path_wd("ab|cd.txt"))'
 #> [1] FALSE
 ```

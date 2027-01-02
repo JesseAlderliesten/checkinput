@@ -1,8 +1,7 @@
 # Check that x is Nearly Equal to Natural Numbers
 
-Check element-wise near-equality to natural
-[numbers](https://rdrr.io/r/base/numeric.html) while allowing for small
-numeric errors.
+Check element-wise near-equality to natural numbers while allowing for
+small numeric errors, or make such values natural numbers.
 
 ## Usage
 
@@ -13,7 +12,9 @@ is_natural(
   allow_zerolength = FALSE,
   allow_NA = FALSE,
   allow_NaN = FALSE,
-  tol = .Machine$double.eps^0.5
+  tol = .Machine$double.eps^0.5,
+  arg = "x",
+  call = match.call()
 )
 
 all_natural(
@@ -22,7 +23,9 @@ all_natural(
   allow_zerolength = FALSE,
   allow_NA = FALSE,
   allow_NaN = FALSE,
-  tol = .Machine$double.eps^0.5
+  tol = .Machine$double.eps^0.5,
+  arg = "x",
+  call = match.call()
 )
 
 make_natural(
@@ -32,7 +35,9 @@ make_natural(
   allow_NA = FALSE,
   allow_NaN = FALSE,
   tol = .Machine$double.eps^0.5,
-  all = FALSE
+  all = FALSE,
+  arg = "x",
+  call = match.call()
 )
 ```
 
@@ -70,26 +75,34 @@ make_natural(
   number smaller than `0.5`. Numbers that differ less than `tol` are
   considered equal.
 
+- arg:
+
+  the name of the argument the invalid input was supplied to.
+
+- call:
+
+  the call that generated the invalid input. This is intended to be the
+  call that was entered by the user instead of the final call in which
+  invalid input was encountered. **No** warning is issued when invalid
+  input is encountered but `call` is
+  [NULL](https://rdrr.io/r/base/NULL.html).
+
 - all:
 
   `TRUE` or `FALSE`: use `all_natural()` instead of `is_natural()`?
 
 ## Value
 
-`is_natural()` and `all_natural()` return `TRUE` or `FALSE` indicating
-if `x` is a vector of the appropriate length with only natural numbers
-according to the values of their other arguments.
+`is_natural()` and `all_natural()`: `TRUE` or `FALSE` indicating if `x`
+is a vector of the appropriate length with only natural numbers.
 
-`make_natural(x, ..., all = FALSE)` and
-`make_natural(x, ..., all = TRUE)` throw an
-[error](https://rdrr.io/r/base/stop.html) if `x` contains values that
-are not natural according to `is_natural(x, ...)` or
-`all_natural(x, ...)`, respectively. If no error is thrown,
-`make_natural(x, ...)` [rounds](https://rdrr.io/r/base/Round.html) `x`
-to a whole number and coerces it to
-[`type`](https://rdrr.io/r/base/typeof.html)
+`make_natural()`: `x`, [rounded](https://rdrr.io/r/base/Round.html) to a
+whole number and coerced to [`type`](https://rdrr.io/r/base/typeof.html)
 [`integer`](https://rdrr.io/r/base/integer.html), which might lead to
-the return containing `integer(0)` or `NA_integer_`, see 'Details'.
+the return containing `integer(0)` or `NA_integer_`, see 'Details'. An
+[error](https://rdrr.io/r/base/stop.html) is thrown if `x` contains
+values that are not natural according to `is_natural(x, ...)` or
+`all_natural(x, ...)` if `all` is `FALSE` or `TRUE`, respectively.
 
 ## Details
 
@@ -161,7 +174,7 @@ need to use [`stopifnot()`](https://rdrr.io/r/base/stopifnot.html).
 that `x` is a natural number (nor that `x` is a whole number) but rather
 that `x` is of [type](https://rdrr.io/r/base/typeof.html) integer, see
 the section 'Note' in
-[`help("is.integer")`](https://rdrr.io/r/base/integer.html).
+[`is.integer()`](https://rdrr.io/r/base/integer.html).
 
 The check for near-equality to the natural numbers in the last line of
 code of `all_natural()` is partly based on function `is.wholenumber()`
@@ -188,6 +201,10 @@ point of the `*_natural` functions.
 
 ## See also
 
+[`is_number()`](https://jessealderliesten.github.io/checkinput/reference/is_number.md),
+[`is_nonnegative()`](https://jessealderliesten.github.io/checkinput/reference/is_number.md)
+etc. to check that `x` contains numbers
+
 [`progutils::are_equal()`](https://jessealderliesten.github.io/progutils/reference/are_equal.html)
 to check for element-wise near-equality of numbers;
 [`all.equal()`](https://rdrr.io/r/base/all.equal.html) to check more
@@ -204,13 +221,14 @@ to compare character vectors;
 7.31](https://CRAN.R-project.org/doc/manuals/R-FAQ.html#Why-doesn_0027t-R-think-these-numbers-are-equal_003f)
 for background on numerical equality and its pitfalls.
 
-Other collections of checks on type and length:
-[`all_characters()`](https://jessealderliesten.github.io/checkinput/reference/all_characters.md),
+Other collections of checks on content:
 [`all_names()`](https://jessealderliesten.github.io/checkinput/reference/all_names.md),
-[`is_logical()`](https://jessealderliesten.github.io/checkinput/reference/is_logical.md),
 [`is_number()`](https://jessealderliesten.github.io/checkinput/reference/is_number.md),
-[`is_path()`](https://jessealderliesten.github.io/checkinput/reference/is_path.md),
-[`is_zerolength()`](https://jessealderliesten.github.io/checkinput/reference/is_zerolength.md)
+[`is_path()`](https://jessealderliesten.github.io/checkinput/reference/is_path.md)
+
+Other collections of utility functions:
+[`paste_quoted()`](https://jessealderliesten.github.io/checkinput/reference/paste_quoted.md),
+[`warn_invalid()`](https://jessealderliesten.github.io/checkinput/reference/warn_invalid.md)
 
 ## Examples
 
@@ -231,44 +249,76 @@ seq_len(make_natural(x)) # 1:3 (correct)
 # Normal behaviour
 is_natural(5 + 1e-9, tol = 1e-8) # TRUE
 #> [1] TRUE
-is_natural(5 + 1e-7, tol = 1e-8) # FALSE
+is_natural(5 + 1e-7, tol = 1e-8) # FALSE: differ too much from the natural numbers
+#> Warning: Input '5.0000001' to argument 'x' contains values that differ too much from the natural numbers.
+#> This invalid input occurred in the call 'is_natural(x = 5 + 1e-07, tol = 1e-08)'
 #> [1] FALSE
-is_natural(1:2)  # FALSE: wrong length
+is_natural(1:2)  # FALSE: length '2' instead of '1'
+#> Warning: Input '1:2' to argument 'x' has length '2' instead of '1'.
+#> This invalid input occurred in the call 'is_natural(x = 1:2)'
 #> [1] FALSE
 all_natural(1:2) # TRUE
 #> [1] TRUE
-is_natural("a")  # FALSE: wrong type
+is_natural("a")  # FALSE: type 'character' instead of 'numeric'
+#> Warning: Input '"a"' to argument 'x' has type 'character' instead of being 'numeric'.
+#> This invalid input occurred in the call 'is_natural(x = "a")'
 #> [1] FALSE
 
 # Zero is considered a natural number if 'include_zero' is TRUE:
-is_natural(1e-9, include_zero = FALSE) # FALSE
+is_natural(1e-9, include_zero = FALSE) # FALSE: 'include_zero' is 'FALSE'
+#> Warning: Input '1e-09' to argument 'x' contains values that are smaller than '0.5' while 'include_zero' is 'FALSE', or values that are larger than '.Machine$integer.max'.
+#> This invalid input occurred in the call 'is_natural(x = 1e-09, include_zero = FALSE)'
 #> [1] FALSE
 is_natural(1e-9, include_zero = TRUE)  # TRUE
 #> [1] TRUE
-is_natural(-1e-9, include_zero = TRUE) # FALSE: wrong sign
+is_natural(-1e-9, include_zero = TRUE) # FALSE: values that are smaller than '0'
+#> Warning: Input '-1e-09' to argument 'x' contains values that are smaller than '0', or values that are larger than '.Machine$integer.max'.
+#> This invalid input occurred in the call 'is_natural(x = -1e-09, include_zero = TRUE)'
 #> [1] FALSE
 
 # Zero-length input
-is_natural(integer(0), allow_zerolength = FALSE) # FALSE
+is_natural(integer(0), allow_zerolength = FALSE) # FALSE: length '0'
+#> Warning: Input 'integer(0)' to argument 'x' has length '0' while 'allow_zerolength' is 'FALSE'.
+#> This invalid input occurred in the call 'is_natural(x = integer(0), allow_zerolength = FALSE)'
 #> [1] FALSE
 is_natural(integer(0), allow_zerolength = TRUE)  # TRUE
 #> [1] TRUE
-is_natural(numeric(0), allow_zerolength = FALSE) # FALSE
+is_natural(numeric(0), allow_zerolength = FALSE) # FALSE: length '0'
+#> Warning: Input 'numeric(0)' to argument 'x' has length '0' while 'allow_zerolength' is 'FALSE'.
+#> This invalid input occurred in the call 'is_natural(x = numeric(0), allow_zerolength = FALSE)'
 #> [1] FALSE
 is_natural(numeric(0), allow_zerolength = TRUE)  # TRUE
 #> [1] TRUE
-is_natural(logical(0), allow_zerolength = TRUE)  # FALSE: wrong type
+is_natural(logical(0), allow_zerolength = TRUE)  # FALSE: type 'logical'
+#> Warning: Input 'logical(0)' to argument 'x' has type 'logical' instead of being 'numeric'.
+#> This invalid input occurred in the call 'is_natural(x = logical(0), allow_zerolength = TRUE)'
 #> [1] FALSE
-is_natural(NULL, allow_zerolength = TRUE)        # FALSE: wrong type
+is_natural(NULL, allow_zerolength = TRUE)        # FALSE: type 'NULL'
+#> Warning: Input 'NULL' to argument 'x' has type 'NULL' instead of being 'numeric'.
+#> This invalid input occurred in the call 'is_natural(x = NULL, allow_zerolength = TRUE)'
+#> [1] FALSE
+
+# Data frames and matrices return FALSE
+all_natural(data.frame(1:3)) # FALSE: type 'list' instead of 'numeric'
+#> Warning: Input 'structure(list(X1.3 = 1:3), class = "data.frame", row.names = c(NA, -3L))' to argument 'x' has type 'list' instead of being 'numeric'.
+#> This invalid input occurred in the call 'all_natural(x = data.frame(1:3))'
+#> [1] FALSE
+all_natural(matrix(1:3)) # FALSE: dimensions (3, 1) instead of 'NULL'
+#> Warning: Input 'structure(1:3, dim = c(3L, 1L))' to argument 'x' has dimensions 'c(3L, 1L)' instead of 'NULL'.
+#> This invalid input occurred in the call 'all_natural(x = matrix(1:3))'
 #> [1] FALSE
 
 # make_natural()
 make_natural(5 + 1e-9) # 5L
 #> [1] 5
-try(make_natural(5 + 1e-7)) # error: checkinput::is_natural(5 + 1e-07) is not TRUE
+try(make_natural(5 + 1e-7)) # error: values that differ too much from the natural numbers
+#> Warning: Input '5.0000001' to argument 'x' contains values that differ too much from the natural numbers.
+#> This invalid input occurred in the call 'make_natural(x = 5 + 1e-07)'
 #> Error in make_natural(5 + 1e-07) : 
 #>   checkinput::is_natural(5 + 1e-07) is not TRUE
-try(make_natural(c(3, 5 + 1e-9), all = FALSE)) # error: wrong length
+try(make_natural(c(3, 5 + 1e-9), all = FALSE)) # error: length '2' instead of '1'
+#> Warning: Input 'c(3, 5.000000001)' to argument 'x' has length '2' instead of '1'.
+#> This invalid input occurred in the call 'make_natural(x = c(3, 5 + 1e-09), all = FALSE)'
 #> Error in make_natural(c(3, 5 + 1e-09), all = FALSE) : 
 #>   checkinput::is_natural(c(3, 5 + 1e-09)) is not TRUE
 make_natural(c(3, 5 + 1e-9), all = TRUE) # c(3L, 5L)
@@ -276,15 +326,25 @@ make_natural(c(3, 5 + 1e-9), all = TRUE) # c(3L, 5L)
 
 # Handling of large numbers
 large_double <- .Machine$integer.max + 1
-is_natural(large_double) # FALSE
+is_natural(large_double) # FALSE: values that are larger than '.Machine$integer.max'
+#> Warning: Input '2147483648' to argument 'x' contains values that are smaller than '0.5' while 'include_zero' is 'FALSE', or values that are larger than '.Machine$integer.max'.
+#> This invalid input occurred in the call 'is_natural(x = large_double)'
 #> [1] FALSE
 try(make_natural(c(4, large_double), all = TRUE))
+#> Warning: Input 'c(4, 2147483648)' to argument 'x' contains values that are smaller than '0.5' while 'include_zero' is 'FALSE', or values that are larger than '.Machine$integer.max'.
+#> This invalid input occurred in the call 'make_natural(x = c(4, large_double), all = TRUE)'
 #> Error in make_natural(c(4, large_double), all = TRUE) : 
 #>   checkinput::all_natural(c(4, large_double)) is not TRUE
-# error: checkinput::all_natural(c(4, large_double)) is not TRUE
-is_natural(Inf) # FALSE
+# Error: checkinput::all_natural(c(4, large_double)) is not TRUE
+# Warning: values that are larger than '.Machine$integer.max
+is_natural(Inf) # FALSE: values that are larger than '.Machine$integer.max'
+#> Warning: Input 'Inf' to argument 'x' contains values that are smaller than '0.5' while 'include_zero' is 'FALSE', or values that are larger than '.Machine$integer.max'.
+#> This invalid input occurred in the call 'is_natural(x = Inf)'
 #> [1] FALSE
 try(make_natural(Inf))
+#> Warning: Input 'Inf' to argument 'x' contains values that are smaller than '0.5' while 'include_zero' is 'FALSE', or values that are larger than '.Machine$integer.max'.
+#> This invalid input occurred in the call 'make_natural(x = Inf)'
 #> Error in make_natural(Inf) : checkinput::is_natural(Inf) is not TRUE
 # Error: checkinput::is_natural(Inf) is not TRUE
+# Warning: values that are larger than '.Machine$integer.max'
 ```

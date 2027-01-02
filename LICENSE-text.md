@@ -1,4 +1,4 @@
 # License
 
-    YEAR: 2026
+    YEAR: 2027
     COPYRIGHT HOLDER: checkinput authors

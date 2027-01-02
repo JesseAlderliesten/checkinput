@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">checkinput</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.10.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,40 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.0.0" id="checkinput-200">checkinput 2.0.0<a class="anchor" aria-label="anchor" href="#checkinput-200"></a></h2>
+<div class="section level4">
+<h4 id="breaking-changes-2-0-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-2-0-0"></a></h4>
+<ul><li>Check functions return on the first issue they encounter and issue a warning indicating what feature led them to return <code>FALSE</code>
+</li>
+<li>
+<code><a href="../reference/all_names.html">all_names()</a></code>:
+<ul><li>remove argument <code>allow_underscore</code>
+</li>
+<li>improve and simplify warnings: no longer propose assignment to a character string <code>"a" &lt;- make.names("a", ...)</code>; rephrase warning <code>are duplicated</code> to <code>occur more than once</code>; issue the same warning for names consisting of only dots and for names consisting of two dots followed by a number; show <code>""</code> in its original position without pointing out they are empty quotes</li>
+</ul></li>
+<li>
+<code><a href="../reference/is_path.html">is_path()</a></code>: more consistent warnings.</li>
+<li>
+<code><a href="../reference/is_zerolength.html">is_zerolength()</a></code>: gain argument <code>invert</code> to check that the length of <code>x</code> is <strong>not</strong> zero.</li>
+<li>
+<code><a href="../reference/paste_quoted.html">paste_quoted()</a></code>: use an updated version and move the full version to package <strong>progutils</strong>.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="added-functions-2-0-0">Added functions<a class="anchor" aria-label="anchor" href="#added-functions-2-0-0"></a></h4>
+<ul><li>
+<code><a href="../reference/is_number.html">all_positive()</a></code> analogous to <code><a href="../reference/is_number.html">is_positive()</a></code>
+</li>
+<li>
+<code><a href="../reference/has_dim.html">has_dim()</a></code> to check that <code>x</code> has the correct dimensions, or has no dimensions</li>
+<li>
+<code><a href="../reference/has_type.html">has_type()</a></code> to check that <code>x</code> has the correct type, also allowing ‘types’ <code>numeric</code> and <code>factor</code>.</li>
+<li>
+<code><a href="../reference/is_factor.html">is_factor()</a></code> to check that <code>x</code> is a valid factor with only allowed values in its levels.</li>
+<li>
+<code><a href="../reference/warn_invalid.html">warn_invalid()</a></code> to indicate what feature of the input is invalid.</li>
+</ul></div>
+</div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.10.0" id="checkinput-1100">checkinput 1.10.0<a class="anchor" aria-label="anchor" href="#checkinput-1100"></a></h2>
 <div class="section level4">
 <h4 id="breaking-changes-1-10-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-10-0"></a></h4>
@@ -52,7 +86,7 @@
 <li>
 <code><a href="../reference/is_path.html">is_path()</a></code>: no longer warn about relative path of the form <code>D:path</code> or <code>d:path</code>: the alternatives <code>D:./path</code> or <code>d:./path</code> suggested by the ‘Note’ in <code><a href="https://rdrr.io/r/base/files.html" class="external-link">file.create()</a></code> are themselves not valid according to <code><a href="../reference/is_path.html">is_path()</a></code>.</li>
 <li>
-<code><a href="../reference/paste_quoted.html">paste_quoted()</a></code>: lists (including data frames) and matrices are valid input to <code>x</code>. Use the <code>type</code> instead of the <code>class</code> for zero-length input and <code>NA</code>s, consistent with <code>progutils::vect_to_char()</code>. Update warning messages. Remove obsolete part of documentation about error on extraneous arguments.</li>
+<code><a href="../reference/paste_quoted.html">paste_quoted()</a></code>: lists (including data frames) and matrices are valid input to <code>x</code>. Use the <code>type</code> instead of the <code>class</code> for zero-length input and <code>NA</code>s, consistent with <code>progutils::vect_to_char()</code>. Update warnings. Remove obsolete part of documentation about error on extraneous arguments.</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -85,7 +119,7 @@
 <ul><li>
 <code><a href="../reference/is_natural.html">is_natural()</a></code>, <code><a href="../reference/is_natural.html">all_natural()</a></code>, and <code><a href="../reference/is_natural.html">make_natural()</a></code>: values are larger than <code>.Machine$integer.max</code> are considered natural numbers if they differ less than <code>tol</code> from those numbers instead of considered not to be natural numbers. <code><a href="../reference/is_natural.html">make_natural()</a></code> returns <code>x</code> containing such large values as type <code>double</code> if the added argument <code>large_as_double</code> is <code>TRUE</code> and coerces them to <code>NA_integer_</code> if <code>large_as_double</code> is <code>FALSE</code>, both with a warning.</li>
 <li>
-<code><a href="../reference/is_logical.html">is_logical()</a></code>: show valid values more clearly inside <code><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot()</a></code> (which changes the error messages).</li>
+<code><a href="../reference/is_logical.html">is_logical()</a></code>: show valid values more clearly inside <code><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot()</a></code> (which changes the errors).</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -264,7 +298,7 @@
 <div class="section level4">
 <h4 id="added-functions-0-3-0">Added functions<a class="anchor" aria-label="anchor" href="#added-functions-0-3-0"></a></h4>
 <ul><li>
-<code><a href="../reference/is_natural.html">make_natural()</a></code>: use <code><a href="../reference/is_natural.html">is_natural()</a></code> or <code><a href="../reference/is_natural.html">all_natural()</a></code> to round values, while throwing an error if appropriate. Use <code>deparse1(substitute(x))</code> to get the offending values instead of literal <code>'x'</code> in error messages.</li>
+<code><a href="../reference/is_natural.html">make_natural()</a></code>: use <code><a href="../reference/is_natural.html">is_natural()</a></code> or <code><a href="../reference/is_natural.html">all_natural()</a></code> to round values, while throwing an error if appropriate. Use <code>deparse1(substitute(x))</code> to get the offending values instead of literal <code>'x'</code> in errors.</li>
 </ul></div>
 </div>
     <div class="section level2">

@@ -1,81 +1,47 @@
 # Quote and Concatenate to a String
 
-Quote elements of a vector and concatenate the result to a single
-character string.
+Quote elements of a vector and concatenate the result to a character
+string.
 
 ## Usage
 
 ``` r
-paste_quoted(x, collapse = ", ")
+paste_quoted(x)
 ```
 
 ## Arguments
 
 - x:
 
-  Object to be converted to a single character string.
-
-- collapse:
-
-  Non-empty [character
-  string](https://jessealderliesten.github.io/checkinput/reference/all_characters.md)
-  used to separate the quoted elements of `x`.
+  Object to be converted to a character string.
 
 ## Value
 
 A character string consisting of the elements of `x` surrounded by
-single quotes, separated by the string given in `collapse`. See
-'Details' on the handling of some special values in `x`.
+single quotes, separated by commas.
 
 ## Details
 
-[Lists](https://rdrr.io/r/base/list.html), objects with
-non-[NULL](https://rdrr.io/r/base/NULL.html)
-[dimensions](https://rdrr.io/r/base/dim.html), and
-[factors](https://rdrr.io/r/base/factor.html) are converted to a
-character vector through
-[`as.vector(x = x, mode = "character")`](https://rdrr.io/r/base/vector.html),
-with a warning unless `x` is a
-[factor](https://rdrr.io/r/base/factor.html) and the coercion occurs
-silently.
+Empty quotes (`""`) and zero-length objects are modified to show which
+kind of object is involved instead of showing empty line.
 
-Some values are handled specially to print clearer:
+[`NA`](https://rdrr.io/r/base/NA.html)s other than
+[`NaN`](https://rdrr.io/r/base/is.finite.html) are modified to show
+which kind of `NA` is involved instead of showing `NA` for any type of
+`NA`, except when `NA`s occur in
+[factors](https://rdrr.io/r/base/factor.html) which **are** shown as
+`NA`.
 
-- `NULL` is returned as `"'NULL'"`
-
-- non-`NULL` zero-length objects are returned as `"'<type>(0)'"`, e.g.,
-  `"'character(0)'"`; for `numeric(0)` this is `"'double(0)'"` and for
-  `"factor()"` this is `integer(0)`
-
-- logical `NA` is returned as `"'NA'"`
-
-- non-logical `NA` is returned as `"'NA_<type>_'"` (e.g.,
-  `"'NA_integer_'"`; for `NA_real_` this is `"'NA_double_'"` and for
-  `NA`s in [factors](https://rdrr.io/r/base/factor.html) this is
-  `"'NA_character_'"`)
-
-- `""` is returned as `'""'`
-
-## Notes
-
-[names](https://rdrr.io/r/base/names.html) and
-[dimnames](https://rdrr.io/r/base/dimnames.html) of `x` are dropped,
-with a [warning](https://rdrr.io/r/base/warning.html) suggesting to use
-[`progutils::vect_to_char(x)`](https://jessealderliesten.github.io/progutils/reference/vect_to_char.html)
-to preserve names. Use [`unname()`](https://rdrr.io/r/base/unname.html)
-on named `x` to prevent such warnings.
+The handling of factors **might change** in future releases.
 
 ## See also
 
-[`Quotes`](https://rdrr.io/r/base/Quotes.html) and
-[`sQuote()`](https://rdrr.io/r/base/sQuote.html) for documentation on
-quotes; [`toString()`](https://rdrr.io/r/base/toString.html) which is
-shorthand for `paste(x, collapse = ", ")`;
-[`paste0()`](https://rdrr.io/r/base/paste.html);
-[`progutils::unpaste_unquote()`](https://jessealderliesten.github.io/progutils/reference/unpaste_unquote)
-for the approximate opposite of `paste_quoted()`;
-[`progutils::vect_to_char(x)`](https://jessealderliesten.github.io/progutils/reference/vect_to_char.html)
-to preserve names and round values of numeric `x`
+[`progutils::paste_quoted()`](https://jessealderliesten.github.io/progutils/reference/paste_quoted.html)
+for a fuller version of this function.
+
+Other collections of utility functions:
+[`is_natural()`](https://jessealderliesten.github.io/checkinput/reference/is_natural.md),
+[`warn_invalid()`](https://jessealderliesten.github.io/checkinput/reference/warn_invalid.md)
 
 ## Examples
 
@@ -83,35 +49,42 @@ to preserve names and round values of numeric `x`
 paste_quoted(c(3, 4)) # "'3', '4'"
 #> [1] "'3', '4'"
 
-# Handling of special values
-paste_quoted(NULL) # "'NULL'"
-#> [1] "'NULL'"
-paste_quoted(NA_character_) # "'NA_character_'"
-#> [1] "'NA_character_'"
-paste_quoted(NA_real_) # "'NA_double_'"
-#> [1] "'NA_double_'"
-paste_quoted(numeric(0)) # "'double(0)'"
-#> [1] "'double(0)'"
+# Nicer handling of special values
+message(paste_quoted(NULL))       # 'NULL'
+#> 'NULL'
+message(NULL)                     # <empty>
+#> 
+message(paste_quoted(logical(0))) # 'logical(0)'
+#> 'logical(0)'
+message(logical(0))               # <empty>
+#> 
+message(paste_quoted(""))         # '""'
+#> '""'
+message("")                       # <empty>
+#> 
+message(paste_quoted(NA))         # 'NA'
+#> 'NA'
+message(NA)                       # 'NA'
+#> NA
+message(paste_quoted(NA_real_))   # 'NA_real_'
+#> 'NA_real_'
+message(NA_real_)                 # 'NA'
+#> NA
 
-# Warns about dropping names:
-paste_quoted(c(a = 3, b = 4)) # "'3', '4'"
-#> Warning: 'x' has names, these will be discarded. Use progutils::vect_to_char(x)
-#> instead of paste_quoted(x) to preserve names of 'x'.
-#> [1] "'3', '4'"
+# NAs in factors are all shown as 'NA', irrespective of their type
+message(paste_quoted(as.factor(c("a", NA_character_, "a"))))
+#> 'a', 'NA', 'a'
+# 'a', 'NA', 'a'
+message(paste_quoted(as.factor(c(1, NA_real_, 1))))
+#> '1', 'NA', '1'
+# '1', 'NA', '1'
+message(paste_quoted(as.factor(c(TRUE, NA))))
+#> 'TRUE', 'NA'
+# 'TRUE', 'NA'
 
-# separate '3' and '4' by a newline:
-paste_quoted(c(3, 4), collapse = "\n") # "'3'\n'4'"
-#> [1] "'3'\n'4'"
-
-# data frames and matrices in 'x' lead to warnings about discarding
-# dimnames and using as.vector(x, mode = "character")
-x_df <- data.frame(a = c(3.14, 6.28), b = 1:2)
-paste_quoted(x_df) # "'c(3.14, 6.28)', '1:2'"
-#> Warning: 'x' has dimnames, these will be discarded.
-#> Warning: Used as.vector(x, mode = "character") to convert 'x' of type list to a vector
-#> [1] "'c(3.14, 6.28)', '1:2'"
-paste_quoted(as.matrix(x_df)) # "'3.14', '6.28', '1', '2'"
-#> Warning: 'x' has dimnames, these will be discarded.
-#> Warning: Used as.vector(x, mode = "character") to convert 'x' of type double to a vector
-#> [1] "'3.14', '6.28', '1', '2'"
+# Zero-length input to factors shows the complete structure:
+message(paste_quoted(as.factor(logical(0))))
+#> 'structure(integer(0), levels = character(0), class = "factor")'
+# 'structure(integer(0), levels = character(0), class = "factor")'
+# which is verbose but correct, see dput(as.factor(logical(0))).
 ```

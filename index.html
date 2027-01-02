@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">checkinput</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.10.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -88,7 +88,7 @@
 <span>            <span class="fu"><a href="reference/is_number.html">is_nonnegative</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>, <span class="fu"><a href="reference/all_characters.html">all_characters</a></span><span class="op">(</span><span class="va">hobbies</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>name <span class="op">=</span> <span class="va">name</span>, age <span class="op">=</span> <span class="va">age</span>, hobbies <span class="op">=</span> <span class="va">hobbies</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<p>The checks inside <code><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot()</a></code> ensure that <code>name</code> contains a single character string that might be empty (<code>""</code>) or <code>NA</code>; <code>age</code> contains a single non-negative number; <code>hobbies</code> contains at least one character string and does not contain empty strings or <code>NA</code>s.</p>
+<p>The checks inside <code><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot()</a></code> ensure that <code>name</code> contains a single character string that might be empty (<code>""</code>) or <code>NA_character_</code>; <code>age</code> contains a single non-negative number; <code>hobbies</code> contains at least one character string and does not contain empty strings or <code>NA</code>s.</p>
 <p>The base R equivalent of <code>list_hobbies()</code> would require much more code to check the input, increasing the chance of coding errors and making it more difficult to read:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">list_hobbies_base</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">name</span>, <span class="va">age</span>, <span class="va">hobbies</span><span class="op">)</span> <span class="op">{</span></span>
@@ -113,13 +113,17 @@
 <span><span class="va">baby_base</span> <span class="op">&lt;-</span> <span class="fu">list_hobbies_base</span><span class="op">(</span>name <span class="op">=</span> <span class="st">""</span>, age <span class="op">=</span> <span class="fl">0</span>, hobbies <span class="op">=</span> <span class="va">hobbies_baby</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">baby_checkinput</span>, <span class="va">baby_base</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
-<p>When a check fails, error messages indicate the offending arguments:</p>
+<p>When a check fails, an error indicates the offending argument, and a warning indicates what feature of the input should be adjusted to make the test pass:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/JesseAlderliesten/checkinput" class="external-link">checkinput</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">list_hobbies</span><span class="op">(</span>name <span class="op">=</span> <span class="st">"John"</span>, age <span class="op">=</span> <span class="fl">25</span>, hobbies <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">hobbies_John</span>, <span class="st">""</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: Input 'c("books", "construction sets", "")' to argument 'x' contains empty characters while 'allow_empty' is 'FALSE'.</span></span>
+<span><span class="co">#&gt; This invalid input occurred in the call 'all_characters(x = hobbies)'</span></span>
 <span><span class="co">#&gt; Error in list_hobbies(name = "John", age = 25, hobbies = c(hobbies_John,  : </span></span>
 <span><span class="co">#&gt;   all_characters(hobbies) is not TRUE</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">list_hobbies</span><span class="op">(</span>name <span class="op">=</span> <span class="st">""</span>, age <span class="op">=</span> <span class="op">-</span><span class="fl">1</span>, hobbies <span class="op">=</span> <span class="va">hobbies_baby</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: Input '-1' to argument 'x' contains negative numbers.</span></span>
+<span><span class="co">#&gt; This invalid input occurred in the call 'is_nonnegative(x = age)'</span></span>
 <span><span class="co">#&gt; Error in list_hobbies(name = "", age = -1, hobbies = hobbies_baby) : </span></span>
 <span><span class="co">#&gt;   is_nonnegative(age) is not TRUE</span></span></code></pre></div>
 </div>
@@ -132,20 +136,26 @@
 </li>
 <li>logical values: <code><a href="reference/is_logical.html">is_logical()</a></code>
 </li>
+<li>factors: <code><a href="reference/is_factor.html">is_factor()</a></code>
+</li>
 <li>characters: <code><a href="reference/all_characters.html">is_character()</a></code>, <code><a href="reference/all_characters.html">all_characters()</a></code>, <code><a href="reference/is_path.html">is_path()</a></code>, <code><a href="reference/all_names.html">all_names()</a></code>
 </li>
-<li>numbers: <code><a href="reference/is_number.html">is_number()</a></code>, <code><a href="reference/is_number.html">all_numbers()</a></code>, <code><a href="reference/is_number.html">is_nonnegative()</a></code>, <code><a href="reference/is_number.html">all_nonnegative()</a></code>, <code><a href="reference/is_number.html">is_positive()</a></code>, <code><a href="reference/is_natural.html">is_natural()</a></code>, <code><a href="reference/is_natural.html">all_natural()</a></code>
+<li>numbers: <code><a href="reference/is_number.html">is_number()</a></code>, <code><a href="reference/is_number.html">all_numbers()</a></code>, <code><a href="reference/is_number.html">is_nonnegative()</a></code>, <code><a href="reference/is_number.html">all_nonnegative()</a></code>, <code><a href="reference/is_number.html">is_positive()</a></code>, <code><a href="reference/is_number.html">all_positive()</a></code>, <code><a href="reference/is_natural.html">is_natural()</a></code>, <code><a href="reference/is_natural.html">all_natural()</a></code>
+</li>
+<li>any object: <code><a href="reference/has_dim.html">has_dim()</a></code>, <code><a href="reference/has_type.html">has_type()</a></code>
 </li>
 </ul>
-<p>The check functions return either <code>TRUE</code> or <code>FALSE</code> and do <strong>not</strong> throw errors for any input to <code>x</code>. Errors <strong>are</strong> thrown about invalid input to other arguments, e.g., when a value other than <code>TRUE</code> or <code>FALSE</code> is used for argument <code>allow_NA</code>. In addition, check functions <code><a href="reference/all_names.html">all_names()</a></code> and <code><a href="reference/is_path.html">is_path()</a></code> issue warnings when they return <code>FALSE</code>, indicating what feature of the input led them to return <code>FALSE</code>.</p>
+<p>The check functions return either <code>TRUE</code> or <code>FALSE</code> and do <strong>not</strong> throw errors for any input to <code>x</code>. Errors <strong>are</strong> thrown about invalid input to other arguments, e.g., when a value other than <code>TRUE</code> or <code>FALSE</code> is used for argument <code>allow_NA</code>. In addition, the check functions issue warnings when returning <code>FALSE</code>, indicating what feature of the input led them to return <code>FALSE</code> and how that should be adjusted to make them return <code>TRUE</code>.</p>
 <p><strong>checkinput</strong> also contains utility-functions:</p>
 <ul>
 <li>
-<code><a href="reference/is_natural.html">make_natural()</a></code> which returns a natural number if the input is nearly equal to such a number</li>
+<code><a href="reference/is_natural.html">make_natural()</a></code> which returns a natural number if the input is nearly equal to such a number. <code>make_natural(x)</code> <strong>does</strong> throw an error if <code>x</code> is not a natural number according to <code>is_natural(x)</code> or <code>all_natural(x)</code>
+</li>
 <li>
 <code><a href="reference/paste_quoted.html">paste_quoted()</a></code> to concatenate input to a character string with quoted elements</li>
+<li>
+<code><a href="reference/warn_invalid.html">warn_invalid()</a></code> to indicate what part of the input is invalid and explain how that should be adjusted</li>
 </ul>
-<p><code>make_natural(x)</code> <strong>does</strong> throw an error if <code>x</code> is not a natural number according to <code>is_natural(x)</code> or <code>all_natural(x)</code>. In addition, <code><a href="reference/paste_quoted.html">paste_quoted()</a></code> issues a warning if <code>x</code> contains names or dimnames, or has to be coerced to a character vector.</p>
 </div>
 <div class="section level2">
 <h2 id="vignettes">Vignettes<a class="anchor" aria-label="anchor" href="#vignettes"></a>
@@ -163,16 +173,16 @@
 </h2>
 <div class="sourceCode" id="cb6"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>To cite package <span class="st">'checkinput'</span> <span class="cf">in</span> publications use<span class="sc">:</span></span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  Alderliesten <span class="fu">J</span> (<span class="dv">2026</span>). _checkinput<span class="sc">:</span> Check Function Input_. R package</span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  version <span class="dv">1</span>.<span class="fl">10.0</span>, <span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>github.com<span class="sc">/</span>JesseAlderliesten<span class="sc">/</span>checkinput<span class="sc">&gt;</span>.</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  Alderliesten <span class="fu">J</span> (<span class="dv">2027</span>). _checkinput<span class="sc">:</span> Check Function Input_. R package</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  version <span class="dv">2</span>.<span class="fl">0.0</span>, <span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>github.com<span class="sc">/</span>JesseAlderliesten<span class="sc">/</span>checkinput<span class="sc">&gt;</span>.</span>
 <span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a></span>
 <span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>A BibTeX entry <span class="cf">for</span> LaTeX users is</span>
 <span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a></span>
 <span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>  <span class="sc">@</span>Manual{,</span>
 <span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>    title <span class="ot">=</span> {checkinput<span class="sc">:</span> Check Function Input},</span>
 <span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>    author <span class="ot">=</span> {Jesse Alderliesten},</span>
-<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>    year <span class="ot">=</span> {<span class="dv">2026</span>},</span>
-<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>    note <span class="ot">=</span> {R package version <span class="dv">1</span>.<span class="fl">10.0</span>},</span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>    year <span class="ot">=</span> {<span class="dv">2027</span>},</span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>    note <span class="ot">=</span> {R package version <span class="dv">2</span>.<span class="fl">0.0</span>},</span>
 <span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a>    url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>github.com<span class="sc">/</span>JesseAlderliesten<span class="sc">/</span>checkinput},</span>
 <span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>  }</span></code></pre></div>
 </div>

@@ -70,6 +70,8 @@ library(checkinput)
 
 x <- 1:3
 all_characters(x)
+#> Warning: Input '1:3' to argument 'x' is numeric with type 'integer' instead of 'character'.
+#> This invalid input occurred in the call 'all_characters(x = x)'
 #> [1] FALSE
 
 y <- letters[x]
@@ -79,8 +81,12 @@ all_characters(y)
 all_characters(c(x, y)) # TRUE, even though 'x' is numeric!
 #> [1] TRUE
 all_characters(x) && all_characters(y)
+#> Warning: Input '1:3' to argument 'x' is numeric with type 'integer' instead of 'character'.
+#> This invalid input occurred in the call 'all_characters(x = x)'
 #> [1] FALSE
 all(unlist(lapply(X = list(x, y), FUN = all_characters)))
+#> Warning: Input '1:3' to argument 'x' is numeric with type 'integer' instead of 'character'.
+#> This invalid input occurred in the call 'FUN(x = X[[i]])'
 #> [1] FALSE
 
 z <- list("a", 2, "c")
@@ -106,6 +112,8 @@ lapply(X = z, class)
 all_characters(unlist(z))
 #> [1] TRUE
 all(unlist(lapply(X = z, FUN = all_characters)))
+#> Warning: Input '2' to argument 'x' is numeric with type 'double' instead of 'character'.
+#> This invalid input occurred in the call 'FUN(x = X[[i]])'
 #> [1] FALSE
 ```
 
@@ -189,13 +197,13 @@ multiple classes.
     #> [1] stats     graphics  grDevices utils     datasets  methods   base     
     #> 
     #> other attached packages:
-    #> [1] checkinput_1.10.0
+    #> [1] checkinput_2.0.0
     #> 
     #> loaded via a namespace (and not attached):
     #>  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0    
-    #>  [5] xfun_0.63         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  
-    #>  [9] rmarkdown_2.32    lifecycle_1.0.5   cli_3.6.6         sass_0.5.0       
-    #> [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.5
-    #> [17] compiler_4.6.2    tools_4.6.2       ragg_1.5.2        bslib_0.12.0     
-    #> [21] evaluate_1.0.5    yaml_2.3.12       otel_0.3.0        jsonlite_2.0.0   
+    #>  [5] xfun_0.64         cachem_1.1.0      knitr_1.53        htmltools_0.5.9  
+    #>  [9] rmarkdown_2.33    lifecycle_1.0.5   cli_3.6.6         sass_0.5.0       
+    #> [13] pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4   systemfonts_1.3.6
+    #> [17] compiler_4.6.2    tools_4.6.2       ragg_1.6.0        bslib_0.12.0     
+    #> [21] evaluate_1.0.5    yaml_2.3.12       otel_0.3.0        jsonlite_2.1.0   
     #> [25] rlang_1.3.0       fs_2.1.0

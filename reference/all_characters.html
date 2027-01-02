@@ -9,7 +9,7 @@ with only allowed values."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">checkinput</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.10.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,7 +42,7 @@ with only allowed values."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Check that x is Character</h1>
-      <small class="dont-index">Source: <a href="https://github.com/JesseAlderliesten/checkinput/blob/main/R/all_characters.R" class="external-link"><code>R/all_characters.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/JesseAlderliesten/checkinput/blob/main/R/is_character.R" class="external-link"><code>R/is_character.R</code></a></small>
       <div class="d-none name"><code>all_characters.Rd</code></div>
     </div>
 
@@ -57,14 +57,18 @@ with only allowed values.</p>
 <span>  <span class="va">x</span>,</span>
 <span>  allow_empty <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  allow_zerolength <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  allow_NA <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  allow_NA <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  arg <span class="op">=</span> <span class="st">"x"</span>,</span>
+<span>  call <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/match.call.html" class="external-link">match.call</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">is_character</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  allow_empty <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  allow_zerolength <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  allow_NA <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  allow_NA <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  arg <span class="op">=</span> <span class="st">"x"</span>,</span>
+<span>  call <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/match.call.html" class="external-link">match.call</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -86,7 +90,19 @@ with only allowed values.</p>
 
 
 <dt id="arg-allow-na">allow_NA<a class="anchor" aria-label="anchor" href="#arg-allow-na"></a></dt>
-<dd><p><code>TRUE</code> or <code>FALSE</code>: allow <code><a href="https://rdrr.io/r/base/NA.html" class="external-link">NA</a></code> of the correct type in <code>x</code>?</p></dd>
+<dd><p><code>TRUE</code> or <code>FALSE</code>: allow <code><a href="https://rdrr.io/r/base/NA.html" class="external-link">NA</a></code> of the correct
+<a href="https://rdrr.io/r/base/typeof.html" class="external-link">type</a> in <code>x</code>?</p></dd>
+
+
+<dt id="arg-arg">arg<a class="anchor" aria-label="anchor" href="#arg-arg"></a></dt>
+<dd><p>the name of the argument the invalid input was supplied to.</p></dd>
+
+
+<dt id="arg-call">call<a class="anchor" aria-label="anchor" href="#arg-call"></a></dt>
+<dd><p>the call that generated the invalid input. This is intended to be
+the call that was entered by the user instead of the final call in which
+invalid input was encountered. <strong>No</strong> warning is issued when invalid input is
+encountered but <code>call</code> is <a href="https://rdrr.io/r/base/NULL.html" class="external-link">NULL</a>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -96,7 +112,7 @@ with only allowed values.</p>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p><code>is_character()</code> and <code>all_characters()</code> return <code>TRUE</code> for empty strings
-(<code>""</code>) if <code>allow_empty</code> is <code>TRUE</code>, and for <code>NA_character_</code> if <code>allow_NA</code> is
+(<code>""</code>) if <code>allow_empty</code> is <code>TRUE</code>, and for <code><a href="https://rdrr.io/r/base/NA.html" class="external-link">NA_character_</a></code> if <code>allow_NA</code> is
 <code>TRUE</code>. They return <code>FALSE</code> for <a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a>s, see the last <code>Example</code>.</p>
 <p><code>is_character()</code> returns <code>TRUE</code> for <code>x</code> with length one and <code>all_characters()</code>
 returns <code>TRUE</code> for <code>x</code> with length larger than zero. Both functions return
@@ -104,32 +120,48 @@ returns <code>TRUE</code> for <code>x</code> with length larger than zero. Both 
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p>Other collections of checks on type and length:
-<code><a href="all_names.html">all_names()</a></code>,
+    <div class="dont-index"><p>Other collections of checks on type:
+<code><a href="has_type.html">has_type()</a></code>,
+<code><a href="is_factor.html">is_factor()</a></code>,
 <code><a href="is_logical.html">is_logical()</a></code>,
-<code><a href="is_natural.html">is_natural()</a></code>,
-<code><a href="is_number.html">is_number()</a></code>,
-<code><a href="is_path.html">is_path()</a></code>,
-<code><a href="is_zerolength.html">is_zerolength()</a></code></p></div>
+<code><a href="is_number.html">is_number()</a></code></p></div>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">is_character</span><span class="op">(</span><span class="st">"a"</span><span class="op">)</span> <span class="co"># TRUE</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
-<span class="r-in"><span><span class="fu">is_character</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"b"</span><span class="op">)</span><span class="op">)</span> <span class="co"># FALSE: incorrect length</span></span></span>
+<span class="r-in"><span><span class="fu">is_character</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"b"</span><span class="op">)</span><span class="op">)</span> <span class="co"># FALSE: length '2' instead of '1'</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Input 'c("a", "b")' to argument 'x' has length '2' instead of '1'.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> This invalid input occurred in the call 'is_character(x = c("a", "b"))'</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-in"><span><span class="fu">all_characters</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"b"</span><span class="op">)</span><span class="op">)</span> <span class="co"># TRUE</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
-<span class="r-in"><span><span class="fu">is_character</span><span class="op">(</span><span class="fl">1</span><span class="op">)</span> <span class="co"># FALSE: incorrect type</span></span></span>
+<span class="r-in"><span><span class="fu">is_character</span><span class="op">(</span><span class="fl">2</span><span class="op">)</span> <span class="co"># FALSE: type 'double' instead of 'character'</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Input '2' to argument 'x' is numeric with type 'double' instead of 'character'.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> This invalid input occurred in the call 'is_character(x = 2)'</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
-<span class="r-in"><span><span class="fu">is_character</span><span class="op">(</span><span class="cn">NA_character_</span>, allow_NA <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="co"># FALSE</span></span></span>
+<span class="r-in"><span><span class="fu">is_character</span><span class="op">(</span><span class="cn">NA_character_</span>, allow_NA <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="co"># FALSE: 'NA' while 'allow_NA' is 'FALSE'</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Input 'NA_character_' to argument 'x' contains 'NA' while 'allow_NA' is 'FALSE'.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> This invalid input occurred in the call 'is_character(x = NA_character_, allow_NA = FALSE)'</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-in"><span><span class="fu">is_character</span><span class="op">(</span><span class="cn">NA_character_</span>, allow_NA <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="co"># TRUE</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
-<span class="r-in"><span><span class="fu">is_character</span><span class="op">(</span><span class="cn">NA</span>, allow_NA <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="co"># FALSE: incorrect type</span></span></span>
+<span class="r-in"><span><span class="fu">is_character</span><span class="op">(</span><span class="cn">NA</span>, allow_NA <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="co"># FALSE: type 'logical' instead of 'character'</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Input 'NA' to argument 'x' has type 'logical' instead of 'character'.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> This invalid input occurred in the call 'is_character(x = NA, allow_NA = TRUE)'</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
-<span class="r-in"><span><span class="fu">is_character</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="st">"n"</span><span class="op">)</span><span class="op">)</span> <span class="co"># FALSE: incorrect type</span></span></span>
+<span class="r-in"><span><span class="fu">is_character</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="st">"a"</span><span class="op">)</span><span class="op">)</span> <span class="co"># FALSE: type 'integer' instead of 'character'</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Input 'structure(1L, levels = "a", class = "factor")' to argument 'x' is a factor instead of having type 'character'.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> This invalid input occurred in the call 'is_character(x = factor("a"))'</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
+<span class="r-in"><span><span class="fu">all_characters</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span><span class="st">"a"</span><span class="op">)</span><span class="op">)</span> <span class="co"># FALSE: type 'list' instead of 'character'</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Input 'structure(list(X.a. = "a"), class = "data.frame", row.names = c(NA, -1L))' to argument 'x' has type 'list' instead of 'character'.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> This invalid input occurred in the call 'all_characters(x = data.frame("a"))'</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
+<span class="r-in"><span><span class="fu">all_characters</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="st">"a"</span><span class="op">)</span><span class="op">)</span> <span class="co"># FALSE: dimensions (1, 1) instead of 'NULL'</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Input 'structure("a", dim = c(1L, 1L))' to argument 'x' has dimensions 'c(1L, 1L)' instead of 'NULL'.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> This invalid input occurred in the call 'all_characters(x = matrix("a"))'</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

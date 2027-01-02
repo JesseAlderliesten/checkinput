@@ -1,5 +1,44 @@
 # Changelog
 
+## checkinput 2.0.0
+
+#### Breaking changes
+
+- Check functions return on the first issue they encounter and issue a
+  warning indicating what feature led them to return `FALSE`
+- [`all_names()`](https://jessealderliesten.github.io/checkinput/reference/all_names.md):
+  - remove argument `allow_underscore`
+  - improve and simplify warnings: no longer propose assignment to a
+    character string `"a" <- make.names("a", ...)`; rephrase warning
+    `are duplicated` to `occur more than once`; issue the same warning
+    for names consisting of only dots and for names consisting of two
+    dots followed by a number; show `""` in its original position
+    without pointing out they are empty quotes
+- [`is_path()`](https://jessealderliesten.github.io/checkinput/reference/is_path.md):
+  more consistent warnings.
+- [`is_zerolength()`](https://jessealderliesten.github.io/checkinput/reference/is_zerolength.md):
+  gain argument `invert` to check that the length of `x` is **not**
+  zero.
+- [`paste_quoted()`](https://jessealderliesten.github.io/checkinput/reference/paste_quoted.md):
+  use an updated version and move the full version to package
+  **progutils**.
+
+#### Added functions
+
+- [`all_positive()`](https://jessealderliesten.github.io/checkinput/reference/is_number.md)
+  analogous to
+  [`is_positive()`](https://jessealderliesten.github.io/checkinput/reference/is_number.md)
+- [`has_dim()`](https://jessealderliesten.github.io/checkinput/reference/has_dim.md)
+  to check that `x` has the correct dimensions, or has no dimensions
+- [`has_type()`](https://jessealderliesten.github.io/checkinput/reference/has_type.md)
+  to check that `x` has the correct type, also allowing ‘types’
+  `numeric` and `factor`.
+- [`is_factor()`](https://jessealderliesten.github.io/checkinput/reference/is_factor.md)
+  to check that `x` is a valid factor with only allowed values in its
+  levels.
+- [`warn_invalid()`](https://jessealderliesten.github.io/checkinput/reference/warn_invalid.md)
+  to indicate what feature of the input is invalid.
+
 ## checkinput 1.10.0
 
 #### Breaking changes
@@ -16,9 +55,8 @@
 - [`paste_quoted()`](https://jessealderliesten.github.io/checkinput/reference/paste_quoted.md):
   lists (including data frames) and matrices are valid input to `x`. Use
   the `type` instead of the `class` for zero-length input and `NA`s,
-  consistent with `progutils::vect_to_char()`. Update warning messages.
-  Remove obsolete part of documentation about error on extraneous
-  arguments.
+  consistent with `progutils::vect_to_char()`. Update warnings. Remove
+  obsolete part of documentation about error on extraneous arguments.
 
 ## checkinput 1.9.1
 
@@ -68,7 +106,7 @@
 - [`is_logical()`](https://jessealderliesten.github.io/checkinput/reference/is_logical.md):
   show valid values more clearly inside
   [`stopifnot()`](https://rdrr.io/r/base/stopifnot.html) (which changes
-  the error messages).
+  the errors).
 
 ## checkinput 1.6.0
 
@@ -290,7 +328,7 @@
   [`all_natural()`](https://jessealderliesten.github.io/checkinput/reference/is_natural.md)
   to round values, while throwing an error if appropriate. Use
   `deparse1(substitute(x))` to get the offending values instead of
-  literal `'x'` in error messages.
+  literal `'x'` in errors.
 
 ## checkinput 0.2.0
 

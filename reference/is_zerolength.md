@@ -1,11 +1,12 @@
 # Check that x is a Zero-Length Object
 
-Check that `x` is a Zero-Length Object
+Check that the length of `x` is zero, or, if `invert` is `TRUE`, that
+the length of `x` is **not** zero.
 
 ## Usage
 
 ``` r
-is_zerolength(x)
+is_zerolength(x, invert = FALSE, arg = "x", call = match.call())
 ```
 
 ## Arguments
@@ -14,9 +15,25 @@ is_zerolength(x)
 
   object to check.
 
+- invert:
+
+  check that `x` is **not** a zero-length object?
+
+- arg:
+
+  the name of the argument the invalid input was supplied to.
+
+- call:
+
+  the call that generated the invalid input. This is intended to be the
+  call that was entered by the user instead of the final call in which
+  invalid input was encountered. **No** warning is issued when invalid
+  input is encountered but `call` is
+  [NULL](https://rdrr.io/r/base/NULL.html).
+
 ## Value
 
-`TRUE` or `FALSE` indicating if `x` is a zero-length object.
+`TRUE` or `FALSE`
 
 ## Notes
 
@@ -48,10 +65,10 @@ Although zero-length objects are discarded when combined into a vector
 with other values, their types **are** taken into account for type
 coercion, see the vignette *Type coercion*:
 [`vignette("type_coercion", package = "checkinput")`](https://jessealderliesten.github.io/checkinput/articles/type_coercion.html).
-For example, numeric `314` will be coerced to character `"314"` when it
-is combined into a vector with zero-length `character(0)`, such that
-`c(314, character(0))` results in the character string `"314"`, **not**
-in the numeric value `314`.
+For example, the numeric vector `314` will be coerced to the character
+vector `"314"` when it is combined into a vector with zero-length
+`character(0)`, such that `c(314, character(0))` results in the
+character vector `"314"`, **not** in the numeric vector `314`.
 
 `all(logical(0))` returns `TRUE`, see the 'Note' in
 [`all()`](https://rdrr.io/r/base/all.html). This is also the case for
@@ -63,13 +80,8 @@ in the numeric value `314`.
 Vignette *Type coercion*:
 [`vignette("type_coercion", package = "checkinput")`](https://jessealderliesten.github.io/checkinput/articles/type_coercion.md).
 
-Other collections of checks on type and length:
-[`all_characters()`](https://jessealderliesten.github.io/checkinput/reference/all_characters.md),
-[`all_names()`](https://jessealderliesten.github.io/checkinput/reference/all_names.md),
-[`is_logical()`](https://jessealderliesten.github.io/checkinput/reference/is_logical.md),
-[`is_natural()`](https://jessealderliesten.github.io/checkinput/reference/is_natural.md),
-[`is_number()`](https://jessealderliesten.github.io/checkinput/reference/is_number.md),
-[`is_path()`](https://jessealderliesten.github.io/checkinput/reference/is_path.md)
+Other collections of checks on length and dimensions:
+[`has_dim()`](https://jessealderliesten.github.io/checkinput/reference/has_dim.md)
 
 ## Examples
 
@@ -79,7 +91,27 @@ is_zerolength(x = character(0)) # TRUE
 is_zerolength(x = NULL) # TRUE
 #> [1] TRUE
 is_zerolength(x = 0) # FALSE
+#> Warning: Input '0' to argument 'x' has length 1 instead of zero: '0'.
+#> This invalid input occurred in the call 'is_zerolength(x = 0)'
 #> [1] FALSE
+is_zerolength(x = "") # FALSE
+#> Warning: Input '""' to argument 'x' has length 1 instead of zero: '""'.
+#> This invalid input occurred in the call 'is_zerolength(x = "")'
+#> [1] FALSE
+
+is_zerolength(x = character(0), invert = TRUE) # FALSE
+#> Warning: Input 'character(0)' to argument 'x' has length 0 instead of non-zero: 'character(0)'.
+#> This invalid input occurred in the call 'is_zerolength(x = character(0), invert = TRUE)'
+#> [1] FALSE
+is_zerolength(x = NULL, invert = TRUE) # FALSE
+#> Warning: Input 'NULL' to argument 'x' has length 0 instead of non-zero: 'NULL'.
+#> This invalid input occurred in the call 'is_zerolength(x = NULL, invert = TRUE)'
+#> [1] FALSE
+is_zerolength(x = 0, invert = TRUE) # TRUE
+#> [1] TRUE
+is_zerolength(x = "", invert = TRUE) # TRUE
+#> [1] TRUE
+
 df <- data.frame(a = 314)
 zerorow_df <- df[numeric(0), , drop = FALSE]
 # A matrix with zero rows *is* a zero-length object
@@ -87,6 +119,8 @@ is_zerolength(x = as.matrix(zerorow_df))
 #> [1] TRUE
 # A dataframe with zero rows is *not* a zero-length object
 is_zerolength(x = zerorow_df)
+#> Warning: Input 'structure(list(a = numeric(0)), row.names = integer(0), class = "data.frame")' to argument 'x' has length 1 instead of zero: ''.
+#> This invalid input occurred in the call 'is_zerolength(x = zerorow_df)'
 #> [1] FALSE
 
 # Zero-length objects affect type coercion.
